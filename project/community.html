@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Support - FUTURE GOAL HUB</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .community-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .community-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .community-header h1 {
+            font-size: 2.5rem;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .community-header p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+        }
+
+        /* Community Types Selection */
+        .community-types-section {
+            margin-bottom: 60px;
+        }
+
+        .community-types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .community-type-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border: 2px solid transparent;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .community-type-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.2);
+            border-color: var(--primary-color);
+        }
+
+        .community-type-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .community-type-card h3 {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .community-type-card p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .member-count {
+            display: inline-block;
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary-color);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        /* Members View */
+        .members-view-section {
+            display: none;
+        }
+
+        .members-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .back-to-types {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .back-to-types:hover {
+            transform: scale(1.05);
+        }
+
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .member-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .member-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.2);
+        }
+
+        .member-cover {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            height: 120px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            position: relative;
+        }
+
+        .member-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: white;
+            border: 4px solid white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            position: absolute;
+            bottom: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .member-content {
+            padding: 50px 20px 20px;
+            text-align: center;
+        }
+
+        .member-name {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .member-title {
+            font-size: 0.9rem;
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .member-description {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 15px;
+            line-height: 1.5;
+            min-height: 40px;
+        }
+
+        .member-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        .skill-tag {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary-color);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .member-stats {
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 0;
+            border-top: 1px solid #f0f0f0;
+            border-bottom: 1px solid #f0f0f0;
+            margin-bottom: 15px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+
+        .member-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-follow {
+            flex: 1;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-follow:hover {
+            transform: scale(1.05);
+        }
+
+        .btn-follow.following {
+            background: #f0f0f0;
+            color: var(--primary-color);
+        }
+
+        .btn-connect {
+            flex: 1;
+            background: white;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            padding: 8px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-connect:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-connect.connected {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .members-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 15px;
+            }
+
+            .community-types-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i> FUTURE GOAL HUB
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="learning.html">Learn</a></li>
+            <li><a href="course.html">Courses</a></li>
+            <li><a href="index.html#roadmap">Roadmap</a></li>
+            <li><a href="index.html#guidance">Guidance</a></li>
+        </ul>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <div class="community-container">
+        <div class="community-header">
+            <h1><i class="fas fa-users"></i> Community Support</h1>
+            <p>Connect with peers, mentors, and professionals in your field</p>
+        </div>
+
+        <!-- Community Types Selection -->
+        <section class="community-types-section" id="types-view">
+            <h2>Select Community Type</h2>
+            <p class="section-subtitle">Choose the community that matches your interests</p>
+            
+            <div class="community-types-grid">
+                <div class="community-type-card" data-type="software">
+                    <div class="community-type-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>Software Development</h3>
+                    <p>Connect with programmers and developers</p>
+                    <span class="member-count">450+ Members</span>
+                </div>
+
+                <div class="community-type-card" data-type="hardware">
+                    <div class="community-type-icon">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <h3>Hardware & IoT</h3>
+                    <p>Join electronics and hardware enthusiasts</p>
+                    <span class="member-count">280+ Members</span>
+                </div>
+
+                <div class="community-type-card" data-type="soft-skills">
+                    <div class="community-type-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Soft Skills</h3>
+                    <p>Improve communication and leadership</p>
+                    <span class="member-count">320+ Members</span>
+                </div>
+
+                <div class="community-type-card" data-type="innovation">
+                    <div class="community-type-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>Innovation & Startup</h3>
+                    <p>Collaborate with innovators and entrepreneurs</p>
+                    <span class="member-count">210+ Members</span>
+                </div>
+
+                <div class="community-type-card" data-type="learning">
+                    <div class="community-type-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3>Learning & Academics</h3>
+                    <p>Study groups and academic discussions</p>
+                    <span class="member-count">580+ Members</span>
+                </div>
+
+                <div class="community-type-card" data-type="connect">
+                    <div class="community-type-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h3>General Networking</h3>
+                    <p>Meet professionals and share experiences</p>
+                    <span class="member-count">890+ Members</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Members View -->
+        <section class="members-view-section" id="members-view">
+            <div class="members-header">
+                <button class="back-to-types" id="back-to-types-btn">
+                    <i class="fas fa-arrow-left"></i> Back
+                </button>
+                <h2 id="members-title"></h2>
+                <div></div>
+            </div>
+
+            <div class="members-grid" id="members-grid">
+                <!-- Members will be populated here -->
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 FUTURE GOAL HUB. All rights reserved. | Empowering Careers, Guiding Futures</p>
+    </footer>
+
+    <script>
+        // Community Members Data
+        const communityMembers = {
+            software: [
+                {
+                    id: 1,
+                    name: 'Raj Kumar',
+                    title: 'Full Stack Developer',
+                    avatar: '👨‍💻',
+                    description: '5+ years in web development, passionate about React and Node.js',
+                    skills: ['React', 'Node.js', 'MongoDB', 'AWS'],
+                    followers: 342,
+                    projects: 12,
+                    connections: 528
+                },
+                {
+                    id: 2,
+                    name: 'Priya Sharma',
+                    title: 'Senior Software Engineer',
+                    avatar: '👩‍💻',
+                    description: 'Expert in system design and cloud architecture',
+                    skills: ['Python', 'Java', 'Kubernetes', 'Microservices'],
+                    followers: 456,
+                    projects: 18,
+                    connections: 723
+                },
+                {
+                    id: 3,
+                    name: 'Amit Patel',
+                    title: 'Mobile App Developer',
+                    avatar: '📱',
+                    description: 'Building iOS and Android apps with Flutter',
+                    skills: ['Flutter', 'Swift', 'Kotlin', 'Firebase'],
+                    followers: 278,
+                    projects: 9,
+                    connections: 412
+                },
+                {
+                    id: 4,
+                    name: 'Sarah Johnson',
+                    title: 'DevOps Engineer',
+                    avatar: '🔧',
+                    description: 'CI/CD pipelines and infrastructure automation',
+                    skills: ['Docker', 'Jenkins', 'AWS', 'Terraform'],
+                    followers: 321,
+                    projects: 14,
+                    connections: 589
+                },
+                {
+                    id: 5,
+                    name: 'Vikram Singh',
+                    title: 'Backend Developer',
+                    avatar: '⚙️',
+                    description: 'Scaling systems and database optimization',
+                    skills: ['Go', 'PostgreSQL', 'Redis', 'gRPC'],
+                    followers: 289,
+                    projects: 11,
+                    connections: 445
+                },
+                {
+                    id: 6,
+                    name: 'Anjali Desai',
+                    title: 'Frontend Developer',
+                    avatar: '🎨',
+                    description: 'UI/UX focused developer with design skills',
+                    skills: ['Vue.js', 'Tailwind CSS', 'Figma', 'WebGL'],
+                    followers: 334,
+                    projects: 16,
+                    connections: 502
+                }
+            ],
+            hardware: [
+                {
+                    id: 7,
+                    name: 'Rohan Kapoor',
+                    title: 'Embedded Systems Engineer',
+                    avatar: '🔌',
+                    description: 'Designing embedded systems and microcontrollers',
+                    skills: ['Arduino', 'ARM', 'C++', 'RTOS'],
+                    followers: 245,
+                    projects: 8,
+                    connections: 356
+                },
+                {
+                    id: 8,
+                    name: 'Neha Verma',
+                    title: 'IoT Specialist',
+                    avatar: '📡',
+                    description: 'IoT solutions and sensor networks expert',
+                    skills: ['IoT', 'Raspberry Pi', 'MQTT', 'AWS IoT'],
+                    followers: 198,
+                    projects: 6,
+                    connections: 289
+                },
+                {
+                    id: 9,
+                    name: 'Arjun Reddy',
+                    title: 'Electronics Engineer',
+                    avatar: '⚡',
+                    description: 'PCB design and circuit optimization',
+                    skills: ['KiCAD', 'FPGA', 'Verilog', 'Signal Processing'],
+                    followers: 267,
+                    projects: 10,
+                    connections: 421
+                },
+                {
+                    id: 10,
+                    name: 'Lisa Chen',
+                    title: 'Robotics Enthusiast',
+                    avatar: '🤖',
+                    description: 'Building autonomous robots and drones',
+                    skills: ['Robotics', 'ROS', 'Python', 'Control Systems'],
+                    followers: 312,
+                    projects: 13,
+                    connections: 478
+                }
+            ],
+            'soft-skills': [
+                {
+                    id: 11,
+                    name: 'Deepak Verma',
+                    title: 'Communication Coach',
+                    avatar: '🎤',
+                    description: 'Help professionals improve their presentation skills',
+                    skills: ['Public Speaking', 'Coaching', 'Mentoring', 'EI'],
+                    followers: 523,
+                    projects: 7,
+                    connections: 634
+                },
+                {
+                    id: 12,
+                    name: 'Meera Singh',
+                    title: 'HR & Leadership Mentor',
+                    avatar: '👔',
+                    description: '10+ years in HR, helping professionals grow',
+                    skills: ['Leadership', 'HR', 'Team Building', 'Coach'],
+                    followers: 612,
+                    projects: 5,
+                    connections: 856
+                },
+                {
+                    id: 13,
+                    name: 'Karan Malhotra',
+                    title: 'Career Counselor',
+                    avatar: '🧭',
+                    description: 'Guiding students for career transitions',
+                    skills: ['Counseling', 'Career Planning', 'Negotiation', 'Branding'],
+                    followers: 445,
+                    projects: 9,
+                    connections: 567
+                },
+                {
+                    id: 14,
+                    name: 'Sophia Williams',
+                    title: 'Business Skills Trainer',
+                    avatar: '📊',
+                    description: 'Teaching business acumen and decision-making',
+                    skills: ['Business', 'Strategy', 'Analytics', 'Leadership'],
+                    followers: 389,
+                    projects: 8,
+                    connections: 501
+                }
+            ],
+            innovation: [
+                {
+                    id: 15,
+                    name: 'Arun Nair',
+                    title: 'Startup Founder',
+                    avatar: '🚀',
+                    description: 'Founded 2 tech startups, now mentoring entrepreneurs',
+                    skills: ['Entrepreneurship', 'Fundraising', 'Strategy', 'Product'],
+                    followers: 678,
+                    projects: 15,
+                    connections: 834
+                },
+                {
+                    id: 16,
+                    name: 'Divya Prabhu',
+                    title: 'Product Manager',
+                    avatar: '💡',
+                    description: 'Building innovative products at tech companies',
+                    skills: ['Product Management', 'Innovation', 'UX', 'Analytics'],
+                    followers: 534,
+                    projects: 11,
+                    connections: 723
+                },
+                {
+                    id: 17,
+                    name: 'Marco Silva',
+                    title: 'Innovation Consultant',
+                    avatar: '🔍',
+                    description: 'Helping businesses innovate and scale',
+                    skills: ['Consulting', 'Innovation', 'Growth', 'Strategy'],
+                    followers: 456,
+                    projects: 12,
+                    connections: 645
+                },
+                {
+                    id: 18,
+                    name: 'Tanya Kapoor',
+                    title: 'Tech Entrepreneur',
+                    avatar: '💼',
+                    description: 'Building SaaS products and supporting founders',
+                    skills: ['SaaS', 'Growth Hacking', 'Fundraising', 'Tech'],
+                    followers: 389,
+                    projects: 8,
+                    connections: 534
+                }
+            ],
+            learning: [
+                {
+                    id: 19,
+                    name: 'Professor Gupta',
+                    title: 'Math Educator',
+                    avatar: '📐',
+                    description: 'Teaching advanced mathematics and problem solving',
+                    skills: ['Mathematics', 'Teaching', 'Competitive Exams', 'Coaching'],
+                    followers: 721,
+                    projects: 20,
+                    connections: 945
+                },
+                {
+                    id: 20,
+                    name: 'Dr. Rahul Joshi',
+                    title: 'Science Educator',
+                    avatar: '🔬',
+                    description: 'Physics professor helping students excel',
+                    skills: ['Physics', 'Research', 'Teaching', 'Experiments'],
+                    followers: 634,
+                    projects: 18,
+                    connections: 812
+                },
+                {
+                    id: 21,
+                    name: 'Maya Deshmukh',
+                    title: 'Language Expert',
+                    avatar: '📚',
+                    description: 'English and communication skills specialist',
+                    skills: ['English', 'Writing', 'Speaking', 'Coaching'],
+                    followers: 512,
+                    projects: 14,
+                    connections: 678
+                },
+                {
+                    id: 22,
+                    name: 'Ravi Sharma',
+                    title: 'Computer Science Mentor',
+                    avatar: '💻',
+                    description: 'Guiding students in CS fundamentals',
+                    skills: ['CS', 'Algorithms', 'Mentoring', 'Teaching'],
+                    followers: 478,
+                    projects: 16,
+                    connections: 612
+                },
+                {
+                    id: 23,
+                    name: 'Anjum Khan',
+                    title: 'Study Group Leader',
+                    avatar: '👥',
+                    description: 'Organizing study groups for competitive exams',
+                    skills: ['Group Study', 'Mentoring', 'Exams', 'Accountability'],
+                    followers: 345,
+                    projects: 10,
+                    connections: 489
+                }
+            ],
+            connect: [
+                {
+                    id: 24,
+                    name: 'Vikash Singh',
+                    title: 'Senior Manager - Tech',
+                    avatar: '👨‍✈️',
+                    description: 'Tech industry veteran, available for mentoring',
+                    skills: ['Management', 'Tech', 'Mentoring', 'Strategy'],
+                    followers: 834,
+                    projects: 22,
+                    connections: 1205
+                },
+                {
+                    id: 25,
+                    name: 'Nisha Kapoor',
+                    title: 'Business Analyst',
+                    avatar: '📈',
+                    description: 'Helping professionals transition to analytics',
+                    skills: ['Analytics', 'Business', 'SQL', 'Power BI'],
+                    followers: 567,
+                    projects: 13,
+                    connections: 756
+                },
+                {
+                    id: 26,
+                    name: 'Ahmed Hassan',
+                    title: 'Data Science Lead',
+                    avatar: '📊',
+                    description: 'Machine learning expert open for collaboration',
+                    skills: ['Data Science', 'ML', 'Python', 'Analytics'],
+                    followers: 723,
+                    projects: 17,
+                    connections: 934
+                },
+                {
+                    id: 27,
+                    name: 'Clara Martinez',
+                    title: 'Cloud Architect',
+                    avatar: '☁️',
+                    description: 'AWS certified architect, helping teams scale',
+                    skills: ['AWS', 'Cloud', 'Architecture', 'DevOps'],
+                    followers: 612,
+                    projects: 15,
+                    connections: 823
+                },
+                {
+                    id: 28,
+                    name: 'Sameer Gupta',
+                    title: 'Project Manager',
+                    avatar: '📋',
+                    description: 'Agile expert, mentoring young managers',
+                    skills: ['Agile', 'Management', 'Scrum', 'Leadership'],
+                    followers: 489,
+                    projects: 12,
+                    connections: 634
+                },
+                {
+                    id: 29,
+                    name: 'Elena Voznesenskaya',
+                    title: 'UX/UI Designer',
+                    avatar: '🎭',
+                    description: 'Design thinking and user experience expert',
+                    skills: ['UX/UI', 'Design', 'Figma', 'User Research'],
+                    followers: 567,
+                    projects: 14,
+                    connections: 712
+                }
+            ]
+        };
+
+        const typeNames = {
+            software: 'Software Development Community',
+            hardware: 'Hardware & IoT Community',
+            'soft-skills': 'Soft Skills Development',
+            innovation: 'Innovation & Startup Community',
+            learning: 'Learning & Academics',
+            connect: 'General Networking'
+        };
+
+        // Handle community type selection
+        document.querySelectorAll('.community-type-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const type = this.getAttribute('data-type');
+                showMembers(type);
+            });
+        });
+
+        // Show members based on type
+        function showMembers(type) {
+            const members = communityMembers[type] || [];
+            const typesView = document.getElementById('types-view');
+            const membersView = document.getElementById('members-view');
+            const membersGrid = document.getElementById('members-grid');
+            const membersTitle = document.getElementById('members-title');
+
+            // Update title
+            membersTitle.textContent = typeNames[type];
+
+            // Clear and populate members grid
+            membersGrid.innerHTML = '';
+            members.forEach((member, index) => {
+                const memberCard = document.createElement('div');
+                memberCard.className = 'member-card';
+                memberCard.style.animationDelay = `${index * 0.1}s`;
+                memberCard.innerHTML = `
+                    <div class="member-cover"></div>
+                    <div class="member-avatar">${member.avatar}</div>
+                    <div class="member-content">
+                        <div class="member-name">${member.name}</div>
+                        <div class="member-title">${member.title}</div>
+                        <div class="member-description">${member.description}</div>
+                        
+                        <div class="member-skills">
+                            ${member.skills.map(skill => `<span class="skill-tag">${skill}</span>`).join('')}
+                        </div>
+                        
+                        <div class="member-stats">
+                            <div class="stat">
+                                <div class="stat-number">${member.followers}</div>
+                                <div class="stat-label">Followers</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-number">${member.projects}</div>
+                                <div class="stat-label">Projects</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-number">${member.connections}</div>
+                                <div class="stat-label">Connections</div>
+                            </div>
+                        </div>
+                        
+                        <div class="member-actions">
+                            <button class="btn-follow" data-member-id="${member.id}">
+                                <i class="fas fa-heart"></i> Follow
+                            </button>
+                            <button class="btn-connect" data-member-id="${member.id}">
+                                <i class="fas fa-user-plus"></i> Connect
+                            </button>
+                        </div>
+                    </div>
+                `;
+                membersGrid.appendChild(memberCard);
+
+                // Add follow button listeners
+                memberCard.querySelector('.btn-follow').addEventListener('click', function() {
+                    this.classList.toggle('following');
+                    this.innerHTML = this.classList.contains('following') 
+                        ? '<i class="fas fa-heart"></i> Following' 
+                        : '<i class="fas fa-heart"></i> Follow';
+                });
+
+                // Add connect button listeners
+                memberCard.querySelector('.btn-connect').addEventListener('click', function() {
+                    this.classList.toggle('connected');
+                    this.innerHTML = this.classList.contains('connected') 
+                        ? '<i class="fas fa-check"></i> Connected' 
+                        : '<i class="fas fa-user-plus"></i> Connect';
+                });
+            });
+
+            // Show members view, hide types view
+            typesView.style.display = 'none';
+            membersView.style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Back to types button
+        document.getElementById('back-to-types-btn').addEventListener('click', () => {
+            document.getElementById('types-view').style.display = 'block';
+            document.getElementById('members-view').style.display = 'none';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>

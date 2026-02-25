@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Opportunities - FUTURE GOAL HUB</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { font-family: Arial, Helvetica, sans-serif; }
+        .jobs-page { min-height: 100vh; padding: 40px 20px; background: linear-gradient(135deg,#f8f9ff 0%, #e8f0ff 100%); }
+        .jobs-container { max-width: 1100px; margin: 0 auto; }
+        .back-btn { display:inline-block; margin-bottom:20px; padding:10px 18px; background:white; color:#667eea; border-radius:25px; text-decoration:none; box-shadow:0 6px 18px rgba(102,126,234,0.15); }
+        .jobs-header { text-align:center; margin-bottom:30px; }
+        .jobs-header h1 { color:#333; font-size:2.4em; }
+        .jobs-header p { color:#555; }
+        .search-row { display:flex; gap:12px; margin-bottom:25px; }
+        .search-row input, .search-row select { flex:1; padding:12px 14px; border-radius:10px; border:1px solid #ddd; }
+        .search-row button { padding:12px 18px; background:linear-gradient(135deg,#667eea,#764ba2); color:white; border:none; border-radius:10px; cursor:pointer; }
+        .jobs-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px; }
+        .job-card { background:white; border-radius:14px; padding:20px; box-shadow:0 10px 30px rgba(0,0,0,0.08); transition:transform .25s, box-shadow .25s; cursor:pointer; }
+        .job-card:hover { transform:translateY(-8px); box-shadow:0 18px 40px rgba(102,126,234,0.15); }
+        .job-title { font-weight:700; color:#222; margin-bottom:6px; }
+        .job-company { color:#667eea; font-weight:600; margin-bottom:10px; }
+        .job-meta { color:#666; font-size:.9em; margin-bottom:10px; }
+        .job-desc { color:#555; font-size:.95em; line-height:1.5; }
+        .apply-row { display:flex; justify-content:space-between; align-items:center; margin-top:14px; }
+        .apply-btn { background:linear-gradient(135deg,#ff6b6b,#ff8e8e); color:white; padding:10px 14px; border-radius:10px; border:none; cursor:pointer; }
+        .external-links { margin-top:20px; text-align:center; }
+        .external-links a { margin:6px; display:inline-block; padding:10px 16px; background:white; border-radius:12px; color:#667eea; text-decoration:none; box-shadow:0 6px 18px rgba(0,0,0,0.06); }
+        @media (max-width:600px){ .search-row{flex-direction:column;} }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo"><i class="fas fa-graduation-cap"></i> FUTURE GOAL HUB</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="learning.html">Learn</a></li>
+            <li><a href="course.html">Courses</a></li>
+            <li><a href="work.html">Work</a></li>
+            <li><a href="index.html#roadmap">Roadmap</a></li>
+            <li><a href="guidance.html">Guidance</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="jobs-page">
+        <div class="jobs-container">
+            <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Home</a>
+            <div class="jobs-header">
+                <h1>Job Opportunities</h1>
+                <p>Explore curated job listings similar to what you'd find on portals like Naukri and LinkedIn.</p>
+            </div>
+
+            <div class="search-row">
+                <input id="searchInput" placeholder="Search by role, company or skill">
+                <select id="locationSelect"><option value="">All Locations</option><option>Chennai</option><option>Bengaluru</option><option>Hyderabad</option><option>Mumbai</option></select>
+                <button onclick="filterJobs()">Search</button>
+            </div>
+
+            <div class="jobs-grid" id="jobsGrid">
+                <!-- Sample job cards (populate via JS) -->
+            </div>
+
+            <div class="external-links">
+                <a href="https://www.naukri.com" target="_blank"><i class="fas fa-external-link-alt"></i> Search on Naukri</a>
+                <a href="https://www.linkedin.com/jobs" target="_blank"><i class="fas fa-external-link-alt"></i> Search on LinkedIn</a>
+                <a href="https://www.glassdoor.co.in" target="_blank"><i class="fas fa-external-link-alt"></i> Search on Glassdoor</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const jobs = [
+            { title:'Software Developer', company:'Innovatech Solutions', location:'Chennai', type:'Full-time', salary:'₹3-8 LPA', desc:'Work on web applications using JavaScript/Node.js.' },
+            { title:'Embedded Systems Engineer', company:'ElectroWorks', location:'Bengaluru', type:'Full-time', salary:'₹4-10 LPA', desc:'Develop firmware for IoT devices and sensors.' },
+            { title:'Data Analyst', company:'Insight Analytics', location:'Hyderabad', type:'Contract', salary:'₹3-6 LPA', desc:'Analyze datasets and build dashboards using SQL/Python.' },
+            { title:'Cloud Engineer', company:'SkyStack', location:'Chennai', type:'Full-time', salary:'₹6-14 LPA', desc:'Design and maintain cloud infrastructure on AWS.' },
+            { title:'QA Engineer', company:'TestRight', location:'Mumbai', type:'Full-time', salary:'₹3-7 LPA', desc:'Automate test suites and ensure high quality releases.' },
+            { title:'AI/ML Intern', company:'DeepLearn Lab', location:'Bengaluru', type:'Internship', salary:'Stipend', desc:'Support ML research and model prototyping.' }
+        ];
+
+        function renderJobs(list){
+            const grid = document.getElementById('jobsGrid');
+            grid.innerHTML = '';
+            list.forEach(job => {
+                const card = document.createElement('div');
+                card.className = 'job-card';
+                card.innerHTML = `
+                    <div class="job-title">${job.title}</div>
+                    <div class="job-company">${job.company} • ${job.location}</div>
+                    <div class="job-meta">${job.type} • ${job.salary}</div>
+                    <div class="job-desc">${job.desc}</div>
+                    <div class="apply-row">
+                        <button class="apply-btn" onclick="applyJob('${job.title}','${job.company}')">Apply</button>
+                        <a href="https://www.naukri.com/search?q=${encodeURIComponent(job.title)}" target="_blank" style="color:#667eea;text-decoration:none;font-weight:600;">See similar</a>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterJobs(){
+            const q = document.getElementById('searchInput').value.toLowerCase();
+            const loc = document.getElementById('locationSelect').value;
+            const filtered = jobs.filter(j => {
+                const matchesQ = !q || j.title.toLowerCase().includes(q) || j.company.toLowerCase().includes(q) || j.desc.toLowerCase().includes(q);
+                const matchesLoc = !loc || j.location === loc;
+                return matchesQ && matchesLoc;
+            });
+            renderJobs(filtered);
+        }
+
+        function applyJob(title, company){
+            alert('To apply for ' + title + ' at ' + company + ', please visit the company careers page or check external portals.');
+        }
+
+        // Initial render
+        renderJobs(jobs);
+    </script>
+</body>
+</html>

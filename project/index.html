@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FUTURE GOAL HUB - Career & Education Guidance</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i> FUTURE GOAL HUB
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="learning.html">Learn</a></li>
+            <li><a href="course.html">Courses</a></li>
+            <li><a href="work.html">Work</a></li>
+            <li><a href="#roadmap">Roadmap</a></li>
+            <li><a href="#guidance">Guidance</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Your Career Roadmap Starts Here</h1>
+            <p class="hero-subtitle">Personalized guidance for every student - From Higher Secondary to Job</p>
+            <button class="cta-button">Explore Your Path</button>
+        </div>
+        <div class="hero-animation">
+            <div class="floating-card card1">
+                <i class="fas fa-book"></i>
+                <span>Learn</span>
+            </div>
+            <div class="floating-card card2" onclick="window.location.href='practice.html'" style="cursor: pointer;">
+                <i class="fas fa-tasks"></i>
+                <span>Practice</span>
+            </div>
+            <div class="floating-card card3" onclick="window.location.href='work.html'" style="cursor: pointer;">
+                <i class="fas fa-briefcase"></i>
+                <span>Work</span>
+            </div>
+        </div>
+    </section>
+    <section class="category-section" id="guidance">
+        <h2>Choose Your Path</h2>
+        <p class="section-subtitle">Select your current educational level to get personalized guidance</p>
+        
+        <div class="category-container">
+            <div class="category-card" data-category="12">
+                <div class="category-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h3>Higher Secondary (Class 11-12)</h3>
+                <p>Foundation building and career exploration</p>
+                <span class="explore-btn">Explore →</span>
+            </div>
+
+            <div class="category-card" data-category="ug">
+                <div class="category-icon">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <h3>Undergraduate (B.Tech, B.Sc, B.Com)</h3>
+                <p>Skill development and internship guidance</p>
+                <span class="explore-btn">Explore →</span>
+            </div>
+
+            <div class="category-card" data-category="pg">
+                <div class="category-icon">
+                    <i class="fas fa-flask"></i>
+                </div>
+                <h3>Postgraduate (M.Tech, MBA, M.Sc)</h3>
+                <p>Specialization and advanced placement</p>
+                <span class="explore-btn">Explore →</span>
+            </div>
+
+            <div class="category-card" data-category="job" onclick="window.location.href='jobs.html'" style="cursor: pointer;">
+                <div class="category-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <h3>Job Seekers</h3>
+                <p>Placement preparation and career transition</p>
+                <span class="explore-btn">Explore →</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roadmap Section -->
+    <section class="roadmap-section" id="roadmap">
+        <h2>Career Roadmaps</h2>
+        <p class="section-subtitle">Step-by-step guidance for your career journey</p>
+
+        <!-- Roadmap for 12th -->
+        <div class="roadmap" id="roadmap-12" style="display: none;">
+            <h3>Higher Secondary Student Roadmap (Class 11-12)</h3>
+            <div class="timeline">
+                <div class="timeline-item" style="animation-delay: 0.1s;">
+                    <div class="timeline-marker">1</div>
+                    <div class="timeline-content">
+                        <h4>Self Assessment (Year 1)</h4>
+                        <p>Identify your interests: Science, Commerce, or Humanities</p>
+                        <ul>
+                            <li>Take aptitude tests</li>
+                            <li>Explore different fields</li>
+                            <li>Talk to professionals</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item" style="animation-delay: 0.2s;">
+                    <div class="timeline-marker">2</div>
+                    <div class="timeline-content">
+                        <h4>Skill Building (Year 1-2)</h4>
+                        <p>Build strong foundation in core subjects</p>
+                        <ul>
+                            <li>Master Mathematics & Science</li>
+                            <li>Improve English communication</li>
+                            <li>Learn coding basics</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item" style="animation-delay: 0.3s;">
+                    <div class="timeline-marker">3</div>
+                    <div class="timeline-content">
+                        <h4>Entrance Preparation (Year 2)</h4>
+                        <p>Prepare for competitive exams</p>
+                        <ul>
+                            <li>JEE, NEET, or State exams</li>
+                            <li>Join coaching if needed</li>
+                            <li>Practice mock tests</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item" style="animation-delay: 0.4s;">
+                    <div class="timeline-marker">4</div>
+                    <div class="timeline-content">
+                        <h4>College Selection</h4>
+                        <p>Choose right college and stream</p>
+                        <ul>
+                            <li>Research colleges</li>
+                            <li>Understand course curriculum</li>
+                            <li>Plan your future</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Roadmap for UG -->
+        <div class="roadmap" id="roadmap-ug" style="display: none;">
+            <h3>Undergraduate Student Roadmap</h3>
+            <div class="timeline">
+                <div class="timeline-item" style="animation-delay: 0.1s;">
+                    <div class="timeline-marker">1</div>
+                    <div class="timeline-content">
+                        <h4>Year 1: Foundations</h4>
+                        <p>Build strong academic and soft skills</p>
+                        <ul>
+                            <li>Excel in academics</li>
+                            <li>Join clubs and societies</li>
+                            <li>Develop communication skills</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item" style="animation-delay: 0.2s;">
+                    <div class="timeline-marker">2</div>
+                    <div class="timeline-content">
+                        <h4>Year 2: Skill Development</h4>
+                        <p>Learn industry-relevant technical skills</p>
+                        <ul>
+                            <li>Learn programming languages</li>
+                            <li>Competitive coding practice</li>
+                            <li>Start small projects</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item" style="animation-delay: 0.3s;">
+                    <div class="timeline-marker">3</div>
+                    <div class="timeline-content">
+                        <h4>Year 3: Internship & Projects</h4>
+                        <p>Gain real-world experience</p>
+                        <ul>
+                            <li>Apply for summer internships</li>
+                            <li>Build impressive portfolio</li>
+                            <li>Network with professionals</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item" style="animation-delay: 0.4s;">
+                    <div class="timeline-marker">4</div>
+                    <div class="timeline-content">
+                        <h4>Year 4: Placement Preparation</h4>
+                        <p>Prepare for final placements</p>
+                        <ul>
+                            <li>Interview preparation</li>
+                            <li>Aptitude & reasoning practice</li>
+                            <li>Mock interviews</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Roadmap for PG -->
+        <div class="roadmap" id="roadmap-pg" style="display: none;">
+            <h3>Postgraduate Student Roadmap</h3>
+            <div class="timeline">
+                <div class="timeline-item" style="animation-delay: 0.1s;">
+                    <div class="timeline-marker">1</div>
+                    <div class="timeline-content">
+                        <h4>Year 1: Specialization</h4>
+                        <p>Deep dive into your chosen field</p>
+                        <ul>
+                            <li>Master core concepts</li>
+                            <li>Engage in research</li>
+                            <li>Advanced coding/analysis</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item" style="animation-delay: 0.2s;">
+                    <div class="timeline-marker">2</div>
+                    <div class="timeline-content">
+                        <h4>Year 2: Research & Projects</h4>
+                        <p>Conduct meaningful research work</p>
+                        <ul>
+                            <li>Complete thesis/project</li>
+                            <li>Publish papers if possible</li>
+                            <li>Industry collaboration</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item" style="animation-delay: 0.3s;">
+                    <div class="timeline-marker">3</div>
+                    <div class="timeline-content">
+                        <h4>Final Year: Career Transition</h4>
+                        <p>Prepare for placements or further studies</p>
+                        <ul>
+                            <li>Campus placement drive</li>
+                            <li>PhD applications</li>
+                            <li>Industry collaborations</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item" style="animation-delay: 0.4s;">
+                    <div class="timeline-marker">4</div>
+                    <div class="timeline-content">
+                        <h4>Career Goals</h4>
+                        <p>Aim for senior positions</p>
+                        <ul>
+                            <li>Lead technical teams</li>
+                            <li>Entrepreneurship</li>
+                            <li>Consulting roles</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Roadmap for Job Seekers -->
+        <div class="roadmap" id="roadmap-job" style="display: none;">
+            <h3>Job Seeker's Roadmap</h3>
+            <div class="timeline">
+                <div class="timeline-item" style="animation-delay: 0.1s;">
+                    <div class="timeline-marker">1</div>
+                    <div class="timeline-content">
+                        <h4>Phase 1: Assessment (Week 1-2)</h4>
+                        <p>Evaluate your skills and experience</p>
+                        <ul>
+                            <li>Update resume/CV</li>
+                            <li>Identify skill gaps</li>
+                            <li>Define target roles</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item" style="animation-delay: 0.2s;">
+                    <div class="timeline-marker">2</div>
+                    <div class="timeline-content">
+                        <h4>Phase 2: Upskilling (Week 2-8)</h4>
+                        <p>Fill gaps and acquire new skills</p>
+                        <ul>
+                            <li>Online courses (Udemy, Coursera)</li>
+                            <li>Practice coding problems</li>
+                            <li>Learn in-demand tools</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item" style="animation-delay: 0.3s;">
+                    <div class="timeline-marker">3</div>
+                    <div class="timeline-content">
+                        <h4>Phase 3: Active Job Search (Week 8+)</h4>
+                        <p>Apply strategically and network</p>
+                        <ul>
+                            <li>Job portals (LinkedIn, Glassdoor)</li>
+                            <li>LinkedIn networking</li>
+                            <li>Attend job fairs</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item" style="animation-delay: 0.4s;">
+                    <div class="timeline-marker">4</div>
+                    <div class="timeline-content">
+                        <h4>Phase 4: Interview Success</h4>
+                        <p>Excel in interviews and negotiations</p>
+                        <ul>
+                            <li>Mock interviews</li>
+                            <li>Technical preparation</li>
+                            <li>Salary negotiation</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <h2>Why Choose FUTURE GOAL HUB?</h2>
+        <div class="features-grid">
+            <div class="feature-card" onclick="window.location.href='roadmap.html'" style="cursor: pointer;">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>Personalized Roadmaps</h3>
+                <p>Get customized career paths based on your educational level and goals</p>
+            </div>
+
+            <div class="feature-card" onclick="window.location.href='guidance.html'" style="cursor: pointer;">
+                <div class="feature-icon">
+                    <i class="fas fa-video"></i>
+                </div>
+                <h3>Expert Guidance</h3>
+                <p>Learn from industry professionals and successful alumni</p>
+            </div>
+
+            <div class="feature-card" onclick="window.location.href='course.html'" style="cursor: pointer;">
+                <div class="feature-icon">
+                    <i class="fas fa-code"></i>
+                </div>
+                <h3>Skill Courses</h3>
+                <p>Access curated courses on programming, soft skills, and more</p>
+            </div>
+
+            <div class="feature-card" onclick="window.location.href='community.html'" style="cursor: pointer;">
+                <div class="feature-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3>Community Support</h3>
+                <p>Connect with peers, mentors, and professionals</p>
+            </div>
+
+            <div class="feature-card" onclick="window.location.href='jobs.html'" style="cursor: pointer;">
+                <div class="feature-icon">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <h3>Job Opportunities</h3>
+                <p>Access exclusive job listings and placement assistance</p>
+            </div>
+
+            <div class="feature-card" onclick="window.location.href='certifications.html'" style="cursor: pointer;">
+                <div class="feature-icon">
+                    <i class="fas fa-certificate"></i>
+                </div>
+                <h3>Certifications</h3>
+                <p>Earn recognized certificates to boost your resume</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <h2>Get In Touch</h2>
+        <p>Have questions? We're here to help!</p>
+        <a href="contact.html" class="contact-btn">Contact Us</a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 FUTURE GOAL HUB. All rights reserved. | Empowering Careers, Guiding Futures</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

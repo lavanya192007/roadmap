@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personalized Career Roadmap - FUTURE GOAL HUB</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Roadmap Page Specific Styles */
+        .roadmap-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 20px;
+        }
+
+        .roadmap-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .roadmap-header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .roadmap-header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .roadmap-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Domain Selector */
+        .domain-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .domain-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .domain-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .domain-card:hover::before {
+            left: 100%;
+        }
+
+        .domain-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .domain-icon {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            color: #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .domain-card:hover .domain-icon {
+            transform: scale(1.2) rotateY(10deg);
+        }
+
+        .domain-card h3 {
+            font-size: 1.5rem;
+            color: #1e293b;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .domain-card p {
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+
+        /* Animated Roadmap Display */
+        .animated-roadmap {
+            display: none;
+            background: white;
+            border-radius: 20px;
+            padding: 50px 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            animation: slideInUp 0.6s ease-out;
+        }
+
+        .animated-roadmap.active {
+            display: block;
+        }
+
+        .roadmap-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .roadmap-title-back {
+            display: inline-block;
+            background: #f0f4ff;
+            color: #667eea;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            line-height: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .roadmap-title-back:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .roadmap-title h2 {
+            font-size: 2.5rem;
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+
+        .roadmap-title p {
+            color: #64748b;
+            font-size: 1.1rem;
+        }
+
+        /* Vertical Timeline */
+        .roadmap-timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .roadmap-timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+            animation: growDown 1s ease-out;
+        }
+
+        @keyframes growDown {
+            from {
+                height: 0;
+            }
+            to {
+                height: 100%;
+            }
+        }
+
+        .timeline-step {
+            margin-bottom: 50px;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .timeline-step:nth-child(1) { animation-delay: 0.2s; }
+        .timeline-step:nth-child(2) { animation-delay: 0.4s; }
+        .timeline-step:nth-child(3) { animation-delay: 0.6s; }
+        .timeline-step:nth-child(4) { animation-delay: 0.8s; }
+
+        .timeline-content {
+            width: calc(50% - 30px);
+            padding: 25px;
+            background: #f8fafc;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-step:nth-child(odd) .timeline-content {
+            margin-left: 0;
+            border-left: 4px solid #667eea;
+            border-right: none;
+        }
+
+        .timeline-step:nth-child(even) .timeline-content {
+            margin-left: 50%;
+            border-right: 4px solid #764ba2;
+            border-left: none;
+        }
+
+        .timeline-icon-wrapper {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+        }
+
+        .timeline-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+            }
+            50% {
+                box-shadow: 0 5px 30px rgba(102, 126, 234, 0.8);
+            }
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+        }
+
+        .timeline-content h4 {
+            color: #667eea;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .timeline-content p {
+            color: #64748b;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .timeline-content ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .timeline-content li {
+            color: #475569;
+            padding-left: 25px;
+            position: relative;
+            font-size: 0.95rem;
+        }
+
+        .timeline-content li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* Progress Indicator */
+        .progress-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 50px;
+            gap: 15px;
+        }
+
+        .progress-step {
+            flex: 1;
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            overflow: hidden;
+            animation: slideInRight 0.6s ease-out forwards;
+        }
+
+        .progress-step.active {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            animation: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .roadmap-page {
+                padding: 30px 15px;
+            }
+
+            .roadmap-header h1 {
+                font-size: 2rem;
+                margin-bottom: 15px;
+            }
+
+            .roadmap-header p {
+                font-size: 1rem;
+            }
+
+            .roadmap-timeline::before {
+                left: 10px;
+            }
+
+            .timeline-content {
+                width: calc(100% - 80px);
+                margin-left: 70px !important;
+                padding: 15px;
+            }
+
+            .timeline-icon-wrapper {
+                left: 10px;
+                transform: translateX(-50%);
+            }
+
+            .timeline-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+
+            .timeline-content h4 {
+                font-size: 1.1rem;
+            }
+
+            .timeline-content p {
+                font-size: 0.9rem;
+                margin-bottom: 10px;
+            }
+
+            .timeline-content li {
+                font-size: 0.85rem;
+            }
+
+            .domain-selector {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .domain-card {
+                padding: 20px;
+            }
+
+            .domain-icon {
+                font-size: 2.5rem;
+            }
+
+            .domain-card h3 {
+                font-size: 1.2rem;
+            }
+
+            .roadmap-title-back {
+                position: static;
+                transform: none;
+                margin-bottom: 20px;
+            }
+
+            .roadmap-title h2 {
+                font-size: 1.5rem;
+            }
+
+            .roadmap-title p {
+                font-size: 0.9rem;
+            }
+
+            .progress-indicator {
+                margin-bottom: 30px;
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .roadmap-page {
+                padding: 20px 10px;
+            }
+
+            .roadmap-header h1 {
+                font-size: 1.4rem;
+            }
+
+            .roadmap-header p {
+                font-size: 0.85rem;
+            }
+
+            .roadmap-container {
+                padding: 0;
+            }
+
+            .domain-selector {
+                gap: 10px;
+            }
+
+            .domain-card {
+                padding: 15px;
+                border-radius: 10px;
+            }
+
+            .domain-icon {
+                font-size: 2rem;
+                margin-bottom: 10px;
+            }
+
+            .domain-card h3 {
+                font-size: 1rem;
+            }
+
+            .domain-card p {
+                font-size: 0.75rem;
+            }
+
+            .timeline-content {
+                width: calc(100% - 60px);
+                margin-left: 50px !important;
+                padding: 12px;
+            }
+
+            .timeline-icon-wrapper {
+                left: 5px;
+            }
+
+            .timeline-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+
+            .timeline-content h4 {
+                font-size: 1rem;
+                gap: 5px;
+            }
+
+            .timeline-content p {
+                font-size: 0.8rem;
+            }
+
+            .timeline-content ul {
+                gap: 5px;
+            }
+
+            .timeline-content li {
+                font-size: 0.75rem;
+                padding-left: 20px;
+            }
+
+            .timeline-content li::before {
+                font-size: 0.9rem;
+            }
+
+            .roadmap-title h2 {
+                font-size: 1.2rem;
+            }
+
+            .roadmap-title p {
+                font-size: 0.8rem;
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                width: 0;
+            }
+            to {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i> FUTURE GOAL HUB
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="learning.html">Learn</a></li>
+            <li><a href="course.html">Courses</a></li>
+            <li><a href="work.html">Work</a></li>
+            <li><a href="index.html#roadmap">Roadmap</a></li>
+            <li><a href="index.html#guidance">Guidance</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <div class="roadmap-page">
+        <div class="roadmap-container">
+            <!-- Header -->
+            <div class="roadmap-header">
+                <h1>Your Personalized Career Roadmap</h1>
+                <p>Choose your educational level to see a creative, step-by-step career path</p>
+            </div>
+
+            <!-- Domain Selector -->
+            <div id="domainSelectorView">
+                <div class="domain-selector">
+                    <div class="domain-card" onclick="showRoadmapDisplay('12')">
+                        <div class="domain-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3>Higher Secondary</h3>
+                        <p>Class 11-12 foundation building</p>
+                    </div>
+
+                    <div class="domain-card" onclick="showRoadmapDisplay('ug')">
+                        <div class="domain-icon">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <h3>Undergraduate</h3>
+                        <p>B.Tech, B.Sc, B.Com</p>
+                    </div>
+
+                    <div class="domain-card" onclick="showRoadmapDisplay('pg')">
+                        <div class="domain-icon">
+                            <i class="fas fa-flask"></i>
+                        </div>
+                        <h3>Postgraduate</h3>
+                        <p>M.Tech, MBA, M.Sc</p>
+                    </div>
+
+                    <div class="domain-card" onclick="showRoadmapDisplay('job')">
+                        <div class="domain-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h3>Job Seeker</h3>
+                        <p>Career transition & placement</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Roadmap Display -->
+            <div id="roadmapDisplayView">
+                <!-- 12th Roadmap -->
+                <div class="animated-roadmap" id="roadmap-display-12">
+                    <div class="roadmap-title">
+                        <div class="roadmap-title-back" onclick="backToDomainSelector()">
+                            <i class="fas fa-arrow-left"></i>
+                        </div>
+                        <h2>Higher Secondary Student Roadmap</h2>
+                        <p>Class 11-12 • Foundation Building & Career Exploration</p>
+                    </div>
+
+                    <div class="progress-indicator">
+                        <div class="progress-step active"></div>
+                        <div class="progress-step active"></div>
+                        <div class="progress-step"></div>
+                        <div class="progress-step"></div>
+                    </div>
+
+                    <div class="roadmap-timeline">
+                        <div class="timeline-step">
+                            <div class="timeline-icon-wrapper">
+                                <div class="timeline-icon"><i class="fas fa-compass"></i></div>
+                            </div>
+                            <div class="timeline-content">
+                                <h4><i class="fas fa-star"></i> Self Assessment (Year 1)</h4>
+                                <p>Identify your interests: Science, Commerce, or Humanities</p>
+                                <ul>
+                                    <li>Take aptitude tests</li>
+                                    <li>Explore different fields</li>
+                                    <li>Talk to professionals</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="timeline-step">
+                            <div class="timeline-icon-wrapper">
+                                <div class="timeline-icon"><i class="fas fa-hammer"></i></div>
+                            </div>
+                            <div class="timeline-content">
+                                <h4><i class="fas fa-star"></i> Skill Building (Year 1-2)</h4>
+                                <p>Build strong foundation in core subjects</p>
+                                <ul>
+                                    <li>Master Mathematics & Science</li>
+                                    <li>Improve English communication</li>
+                                    <li>Learn coding basics</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="timeline-step">
+                            <div class="timeline-icon-wrapper">
+                                <div class="timeline-icon"><i class="fas fa-book"></i></div>
+                            </div>
+                            <div class="timeline-content">
+                                <h4><i class="fas fa-star"></i> Entrance Preparation (Year 2)</h4>
+                                <p>Prepare for competitive exams</p>
+                                <ul>
+                                    <li>JEE, NEET, or State exams</li>
+                                    <li>Join coaching if needed</li>
+                                    <li>Practice mock tests</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="timeline-step">
+                            <div class="timeline-icon-wrapper">
+                                <div class="timeline-icon"><i class="fas fa-graduation-cap"></i></div>
+                            </div>
+                            <div class="timeline-content">
+                                <h4><i class="fas fa-star"></i> College Selection</h4>
+                                <p>Choose right college and stream</p>
+                                <ul>
+                                    <li>Research colleges</li>
+                                    <li>Understand course curriculum</li>
+                                    <li>Plan your future</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UG Roadmap -->
+                <div class="animated-roadmap" id="roadmap-display-ug">
+                    <div class="roadmap-title">
+                        <div class="roadmap-title-back" onclick="backToDomainSelector()">
+                            <i class="fas fa-arrow-left"></i>
+                        </div>
+                        <h2>Undergraduate Student Roadmap</h2>
+                        <p>B.Tech • B.Sc • B.Com • Skill Development & Internship Guidance</p>
+                    </div>
+
+                    <div class="progress-indicator">
+                        <div class="progress-step active"></div>
+                        <div class="progress-step active"></div>
+                        <div class="progress-step active"></div>
+                        <div class="progress-step"></div>
+                    </div>
+
+                    <div class="roadmap-timeline">
+                        <div class="timeline-step">
+                            <div class="timeline-icon-wrapper">
+                                <div class="timeline-icon"><i class="fas fa-seedling"></i></div>
+                            </div>
+                            <div class="timeline-content">
+                                <h4><i class="fas fa-star"></i> Year 1: Foundations</h4>
+                                <p>Build strong academic and soft skills</p>
+                                <ul>
+                                    <li>Excel in academics</li>
+                                    <li>Join clubs and societies</li>
+                                    <li>Develop communication skills</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="timeline-step">
+                            <div class="timeline-icon-wrapper">
+                                <div class="timeline-icon"><i class="fas fa-wrench"></i></div>
+                            </div>
+                            <div class="timeline-content">
+                                <h4><i class="fas fa-star"></i> Year 2: Skill Development</h4>
+                                <p>Learn industry-relevant technical skills</p>
+                                <ul>
+                                    <li>Learn programming languages</li>
+                                    <li>Competitive coding practice</li>
+                                    <li>Start small projects</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="timeline-step">
+                            <div class="timeline-icon-wrapper">
+                                <div class="timeline-icon"><i class="fas fa-briefcase"></i></div>
+                            </div>
+                            <div class="timeline-content">
+                                <h4><i class="fas fa-star"></i> Year 3: Internship & Projects</h4>
+                                <p>Gain real-world experience</p>
+                                <ul>
+                                    <li>Apply for summer internships</li>
+                                    <li>Build impressive portfolio</li>
+                                    <li>Network with professionals</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="timeline-step">
+                            <div class="timeline-icon-wrapper">
+                                <div class="timeline-icon"><i class="fas fa-rocket"></i></div>
+                            </div>
+                            <div class="timeline-content">
+                                <h4><i class="fas fa-star"></i> Year 4: Placement Preparation</h4>
+                                <p>Prepare for final placements</p>
+                                <ul>
+                                    <li>Interview preparation</li>
+                                    <li>Aptitude & reasoning practice</li>
+                                    <li>Mock interviews</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PG Roadmap -->
+                <div class="animated-roadmap" id="roadmap-display-pg">
+                    <div class="roadmap-title">
+                        <div class="roadmap-title-back" onclick="backToDomainSelector()">
+                            <i class="fas fa-arrow-left"></i>
+                        </div>
+                        <h2>Postgraduate Student Roadmap</h2>
+                        <p>M.Tech • MBA • M.Sc • Specialization & Advanced Placement</p>
+                    </div>
+
+                    <div class="progress-indicator">
+                        <div class="progress-step active"></div>
+                        <div class="progress-step active"></div>
+                        <div class="progress-step active"></div>
+                        <div class="progress-step active"></div>
+                    </div>
+
+                    <div class="roadmap-timeline">
+                        <div class="timeline-step">
+                            <div class="timeline-icon-wrapper">
+                                <div class="timeline-icon"><i class="fas fa-microscope"></i></div>
+                            </div>
+                            <div class="timeline-content">
+                                <h4><i class="fas fa-star"></i> Year 1: Specialization</h4>
+                                <p>Deep dive into your chosen field</p>
+                                <ul>
+                                    <li>Master core concepts</li>
+                                    <li>Engage in research</li>
+                                    <li>Advanced coding/analysis</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="timeline-step">
+                            <div class="timeline-icon-wrapper">
+                                <div class="timeline-icon"><i class="fas fa-flask-vial"></i></div>
+                            </div>
+                            <div class="timeline-content">
+                                <h4><i class="fas fa-star"></i> Year 2: Research & Projects</h4>
+                                <p>Conduct meaningful research work</p>
+                                <ul>
+                                    <li>Complete thesis/project</li>
+                                    <li>Publish papers if possible</li>
+                                    <li>Industry collaboration</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="timeline-step">
+                            <div class="timeline-icon-wrapper">
+                                <div class="timeline-icon"><i class="fas fa-door-open"></i></div>
+                            </div>
+                            <div class="timeline-content">
+                                <h4><i class="fas fa-star"></i> Final Year: Career Transition</h4>
+                                <p>Prepare for placements or further studies</p>
+                                <ul>
+                                    <li>Campus placement drive</li>
+                                    <li>PhD applications</li>
+                                    <li>Industry collaborations</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="timeline-step">
+                            <div class="timeline-icon-wrapper">
+                                <div class="timeline-icon"><i class="fas fa-crown"></i></div>
+                            </div>
+                            <div class="timeline-content">
+                                <h4><i class="fas fa-star"></i> Career Goals</h4>
+                                <p>Aim for senior positions</p>
+                                <ul>
+                                    <li>Lead technical teams</li>
+                                    <li>Entrepreneurship</li>
+                                    <li>Consulting roles</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Job Seeker Roadmap -->
+                <div class="animated-roadmap" id="roadmap-display-job">
+                    <div class="roadmap-title">
+                        <div class="roadmap-title-back" onclick="backToDomainSelector()">
+                            <i class="fas fa-arrow-left"></i>
+                        </div>
+                        <h2>Job Seeker's Roadmap</h2>
+                        <p>Career Transition & Placement Preparation</p>
+                    </div>
+
+                    <div class="progress-indicator">
+                        <div class="progress-step active"></div>
+                        <div class="progress-step active"></div>
+                        <div class="progress-step active"></div>
+                        <div class="progress-step active"></div>
+                    </div>
+
+                    <div class="roadmap-timeline">
+                        <div class="timeline-step">
+                            <div class="timeline-icon-wrapper">
+                                <div class="timeline-icon"><i class="fas fa-clipboard-check"></i></div>
+                            </div>
+                            <div class="timeline-content">
+                                <h4><i class="fas fa-star"></i> Phase 1: Assessment (Week 1-2)</h4>
+                                <p>Evaluate your skills and experience</p>
+                                <ul>
+                                    <li>Update resume/CV</li>
+                                    <li>Identify skill gaps</li>
+                                    <li>Define target roles</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="timeline-step">
+                            <div class="timeline-icon-wrapper">
+                                <div class="timeline-icon"><i class="fas fa-brain"></i></div>
+                            </div>
+                            <div class="timeline-content">
+                                <h4><i class="fas fa-star"></i> Phase 2: Upskilling (Week 2-8)</h4>
+                                <p>Fill gaps and acquire new skills</p>
+                                <ul>
+                                    <li>Online courses (Udemy, Coursera)</li>
+                                    <li>Practice coding problems</li>
+                                    <li>Learn in-demand tools</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="timeline-step">
+                            <div class="timeline-icon-wrapper">
+                                <div class="timeline-icon"><i class="fas fa-magnifying-glass"></i></div>
+                            </div>
+                            <div class="timeline-content">
+                                <h4><i class="fas fa-star"></i> Phase 3: Active Job Search (Week 8+)</h4>
+                                <p>Apply strategically and network</p>
+                                <ul>
+                                    <li>Job portals (LinkedIn, Glassdoor)</li>
+                                    <li>LinkedIn networking</li>
+                                    <li>Attend job fairs</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="timeline-step">
+                            <div class="timeline-icon-wrapper">
+                                <div class="timeline-icon"><i class="fas fa-handshake"></i></div>
+                            </div>
+                            <div class="timeline-content">
+                                <h4><i class="fas fa-star"></i> Phase 4: Interview Success</h4>
+                                <p>Excel in interviews and negotiations</p>
+                                <ul>
+                                    <li>Mock interviews</li>
+                                    <li>Technical preparation</li>
+                                    <li>Salary negotiation</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showRoadmapDisplay(domain) {
+            // Hide domain selector
+            document.getElementById('domainSelectorView').style.display = 'none';
+            
+            // Hide all roadmap displays
+            document.querySelectorAll('.animated-roadmap').forEach(roadmap => {
+                roadmap.classList.remove('active');
+            });
+            
+            // Show selected roadmap
+            document.getElementById(`roadmap-display-${domain}`).classList.add('active');
+        }
+
+        function backToDomainSelector() {
+            // Show domain selector
+            document.getElementById('domainSelectorView').style.display = 'block';
+            
+            // Hide all roadmap displays
+            document.querySelectorAll('.animated-roadmap').forEach(roadmap => {
+                roadmap.classList.remove('active');
+            });
+        }
+
+        // Hamburger menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        if (hamburger) {
+            hamburger.addEventListener('click', () => {
+                navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+                hamburger.classList.toggle('active');
+            });
+        }
+    </script>
+</body>
+</html>

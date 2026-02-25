@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beginner Books - FUTURE GOAL HUB</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .books-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .books-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .books-header h1 {
+            font-size: 2.5rem;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .books-header p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        .back-to-learning {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-bottom: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .back-to-learning:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .book-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .book-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.2);
+        }
+
+        .book-card-image {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .book-card-content {
+            padding: 20px;
+        }
+
+        .book-card-content h3 {
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+
+        .book-author {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .book-message {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.05), rgba(139, 92, 246, 0.05));
+            padding: 12px;
+            border-left: 4px solid var(--primary-color);
+            border-radius: 4px;
+        }
+
+        .book-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .book-tag {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary-color);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .read-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .read-btn:hover {
+            transform: scale(1.02);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .books-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .books-header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i> FUTURE GOAL HUB
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="learning.html">Learn</a></li>
+            <li><a href="course.html">Courses</a></li>
+            <li><a href="index.html#roadmap">Roadmap</a></li>
+            <li><a href="index.html#guidance">Guidance</a></li>
+        </ul>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <div class="books-container">
+        <a href="learning.html" class="back-to-learning">
+            <i class="fas fa-arrow-left"></i> Back to Learning
+        </a>
+
+        <div class="books-header">
+            <h1><i class="fas fa-book-reader"></i> Beginner Books & Stories</h1>
+            <p>Explore carefully selected books with meaningful messages for beginners</p>
+        </div>
+
+        <div class="books-grid">
+            <!-- Book 1 -->
+            <div class="book-card">
+                <div class="book-card-image">📚</div>
+                <div class="book-card-content">
+                    <h3>The Boy Who Harnessed the Wind</h3>
+                    <div class="book-author"><i class="fas fa-user"></i> William Kamkwamba & Bryan Mealer</div>
+                    <div class="book-message">A true story about a boy who builds a windmill to save his village from famine. Teaches the importance of innovation, perseverance, and using knowledge to solve problems.</div>
+                    <div class="book-tags">
+                        <span class="book-tag">Inspiration</span>
+                        <span class="book-tag">True Story</span>
+                    </div>
+                    <button class="read-btn">Read Now</button>
+                </div>
+            </div>
+
+            <!-- Book 2 -->
+            <div class="book-card">
+                <div class="book-card-image">📖</div>
+                <div class="book-card-content">
+                    <h3>Charlotte's Web</h3>
+                    <div class="book-author"><i class="fas fa-user"></i> E.B. White</div>
+                    <div class="book-message">A beautiful story about friendship between a pig and a spider. Teaches the value of true friendship, sacrifice, and how words can make a lasting impact.</div>
+                    <div class="book-tags">
+                        <span class="book-tag">Friendship</span>
+                        <span class="book-tag">Classic</span>
+                    </div>
+                    <button class="read-btn">Read Now</button>
+                </div>
+            </div>
+
+            <!-- Book 3 -->
+            <div class="book-card">
+                <div class="book-card-image">🦁</div>
+                <div class="book-card-content">
+                    <h3>The Lion and the Mouse</h3>
+                    <div class="book-author"><i class="fas fa-user"></i> Aesop</div>
+                    <div class="book-message">An Aesop's fable teaching that kindness matters regardless of size, and that help can come from unexpected places. Shows the importance of mercy and gratitude.</div>
+                    <div class="book-tags">
+                        <span class="book-tag">Fable</span>
+                        <span class="book-tag">Kindness</span>
+                    </div>
+                    <button class="read-btn">Read Now</button>
+                </div>
+            </div>
+
+            <!-- Book 4 -->
+            <div class="book-card">
+                <div class="book-card-image">🎨</div>
+                <div class="book-card-content">
+                    <h3>The Tale of Despereaux</h3>
+                    <div class="book-author"><i class="fas fa-user"></i> Kate DiCamillo</div>
+                    <div class="book-message">A magical story about a mouse who loves a princess. Explores themes of love, forgiveness, and redemption. Shows that love can conquer all obstacles.</div>
+                    <div class="book-tags">
+                        <span class="book-tag">Fantasy</span>
+                        <span class="book-tag">Adventure</span>
+                    </div>
+                    <button class="read-btn">Read Now</button>
+                </div>
+            </div>
+
+            <!-- Book 5 -->
+            <div class="book-card">
+                <div class="book-card-image">🐢</div>
+                <div class="book-card-content">
+                    <h3>The Tortoise and the Hare</h3>
+                    <div class="book-author"><i class="fas fa-user"></i> Aesop</div>
+                    <div class="book-message">A classic fable about the race between a fast hare and a slow tortoise. Teaches that slow but consistent effort wins against natural talent without dedication.</div>
+                    <div class="book-tags">
+                        <span class="book-tag">Fable</span>
+                        <span class="book-tag">Perseverance</span>
+                    </div>
+                    <button class="read-btn">Read Now</button>
+                </div>
+            </div>
+
+            <!-- Book 6 -->
+            <div class="book-card">
+                <div class="book-card-image">🐕</div>
+                <div class="book-card-content">
+                    <h3>Where the Red Fern Grows</h3>
+                    <div class="book-author"><i class="fas fa-user"></i> Wilson Rawls</div>
+                    <div class="book-message">A touching story about a boy and his two hunting dogs. Teaches about unconditional love, loss, and how bonds we form with animals shape our character.</div>
+                    <div class="book-tags">
+                        <span class="book-tag">Emotion</span>
+                        <span class="book-tag">Love</span>
+                    </div>
+                    <button class="read-btn">Read Now</button>
+                </div>
+            </div>
+
+            <!-- Book 7 -->
+            <div class="book-card">
+                <div class="book-card-image">🌟</div>
+                <div class="book-card-content">
+                    <h3>The Pied Piper</h3>
+                    <div class="book-author"><i class="fas fa-user"></i> Robert Browning (Classic Folk Tale)</div>
+                    <div class="book-message">A famous tale about a mysterious pied piper who lures rats away from a city. Teaches about keeping promises and the consequences of not honoring deals.</div>
+                    <div class="book-tags">
+                        <span class="book-tag">Folk Tale</span>
+                        <span class="book-tag">Lesson</span>
+                    </div>
+                    <button class="read-btn">Read Now</button>
+                </div>
+            </div>
+
+            <!-- Book 8 -->
+            <div class="book-card">
+                <div class="book-card-image">🎒</div>
+                <div class="book-card-content">
+                    <h3>Diary of a Wimpy Kid</h3>
+                    <div class="book-author"><i class="fas fa-user"></i> Jeff Kinney</div>
+                    <div class="book-message">A funny and relatable story about middle school challenges. Teaches that everyone faces difficulties and that laughter and friendship help us cope with life's awkward moments.</div>
+                    <div class="book-tags">
+                        <span class="book-tag">Humor</span>
+                        <span class="book-tag">Coming-of-age</span>
+                    </div>
+                    <button class="read-btn">Read Now</button>
+                </div>
+            </div>
+
+            <!-- Book 9 -->
+            <div class="book-card">
+                <div class="book-card-image">🏔️</div>
+                <div class="book-card-content">
+                    <h3>Heidi</h3>
+                    <div class="book-author"><i class="fas fa-user"></i> Johanna Spyri</div>
+                    <div class="book-message">A classic about a young girl in the Swiss mountains. Explores themes of love, mountain life, and the healing power of nature and genuine human connections.</div>
+                    <div class="book-tags">
+                        <span class="book-tag">Classic</span>
+                        <span class="book-tag">Adventure</span>
+                    </div>
+                    <button class="read-btn">Read Now</button>
+                </div>
+            </div>
+
+            <!-- Book 10 -->
+            <div class="book-card">
+                <div class="book-card-image">🦊</div>
+                <div class="book-card-content">
+                    <h3>The Tale of Peter Rabbit</h3>
+                    <div class="book-author"><i class="fas fa-user"></i> Beatrix Potter</div>
+                    <div class="book-message">A charming story about a young rabbit who disobeys his mother. Teaches about listening to advice, consequences of misbehavior, and the importance of obedience.</div>
+                    <div class="book-tags">
+                        <span class="book-tag">Children's</span>
+                        <span class="book-tag">Lesson</span>
+                    </div>
+                    <button class="read-btn">Read Now</button>
+                </div>
+            </div>
+
+            <!-- Book 11 -->
+            <div class="book-card">
+                <div class="book-card-image">⭐</div>
+                <div class="book-card-content">
+                    <h3>Winnie-the-Pooh</h3>
+                    <div class="book-author"><i class="fas fa-user"></i> A.A. Milne</div>
+                    <div class="book-message">Magical stories of a bear and his friends in the Hundred Acre Wood. Each tale teaches about friendship, adventure, and the simple joys of life and imagination.</div>
+                    <div class="book-tags">
+                        <span class="book-tag">Fantasy</span>
+                        <span class="book-tag">Adventure</span>
+                    </div>
+                    <button class="read-btn">Read Now</button>
+                </div>
+            </div>
+
+            <!-- Book 12 -->
+            <div class="book-card">
+                <div class="book-card-image">🌸</div>
+                <div class="book-card-content">
+                    <h3>The Secret Garden</h3>
+                    <div class="book-author"><i class="fas fa-user"></i> Frances Hodgson Burnett</div>
+                    <div class="book-message">A transformative story about children who discover a hidden garden and find healing through nature. Teaches about personal growth, friendship, and the magic of nature's renewal.</div>
+                    <div class="book-tags">
+                        <span class="book-tag">Classic</span>
+                        <span class="book-tag">Transformation</span>
+                    </div>
+                    <button class="read-btn">Read Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 FUTURE GOAL HUB. All rights reserved. | Empowering Careers, Guiding Futures</p>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.read-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const bookTitle = this.closest('.book-card-content').querySelector('h3').textContent;
+                alert(`Great! "${bookTitle}" has been added to your reading list. Enjoy your reading journey! 📚`);
+            });
+        });
+    </script>
+</body>
+</html>

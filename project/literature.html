@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Literature & Stories - FUTURE GOAL HUB</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { font-family: Arial, sans-serif; background: linear-gradient(135deg, #f8f9ff 0%, #e8f0ff 100%); }
+        .container { max-width: 1100px; margin: 0 auto; padding: 30px 20px; }
+        .back-btn { display: inline-block; margin-bottom: 20px; padding: 10px 18px; background: white; color: #667eea; border-radius: 25px; text-decoration: none; box-shadow: 0 6px 18px rgba(102, 126, 234, 0.15); }
+        .header { text-align: center; margin-bottom: 40px; }
+        .header h1 { color: #333; font-size: 2.6em; margin-bottom: 10px; }
+        .header p { color: #555; font-size: 1em; }
+        
+        .selection-area { background: white; border-radius: 16px; padding: 30px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); margin-bottom: 30px; }
+        .lit-types { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-top: 20px; }
+        .lit-btn { padding: 16px; border-radius: 12px; border: 2px solid #e8eaf6; background: white; cursor: pointer; font-weight: 600; text-align: center; transition: all 0.3s ease; }
+        .lit-btn:hover { border-color: #667eea; background: #f5f7ff; transform: translateY(-3px); }
+        .lit-btn.selected { background: linear-gradient(135deg, #667eea, #764ba2); color: white; border-color: #667eea; }
+        
+        .content-area { display: none; }
+        .content-area.active { display: block; animation: slideUp 0.6s ease-out; }
+        
+        .resources-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; margin-top: 20px; }
+        
+        .pdf-card, .video-card { background: white; border-radius: 14px; padding: 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); transition: all 0.3s ease; }
+        .pdf-card:hover, .video-card:hover { transform: translateY(-8px); box-shadow: 0 15px 40px rgba(102, 126, 234, 0.15); }
+        
+        .pdf-icon { font-size: 2.5em; color: #ff6b6b; margin-bottom: 10px; }
+        .video-icon { font-size: 2.5em; color: #ff0000; margin-bottom: 10px; }
+        
+        .book-title { font-weight: 700; color: #333; margin-bottom: 8px; font-size: 1.1em; }
+        .book-desc { color: #555; font-size: 0.9em; margin-bottom: 12px; line-height: 1.5; }
+        
+        .btn { padding: 10px 16px; border-radius: 10px; border: none; cursor: pointer; font-weight: 600; text-decoration: none; display: inline-block; transition: all 0.3s ease; }
+        .btn-pdf { background: linear-gradient(135deg, #ff6b6b, #ff8e8e); color: white; }
+        .btn-pdf:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(255, 107, 107, 0.3); }
+        .btn-video { background: linear-gradient(135deg, #ff0000, #ff4444); color: white; }
+        .btn-video:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(255, 0, 0, 0.3); }
+        
+        .section-title { font-size: 1.4em; font-weight: 700; color: #333; margin-top: 30px; margin-bottom: 15px; border-bottom: 3px solid #667eea; padding-bottom: 10px; }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .lit-types { grid-template-columns: 1fr; }
+            .resources-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo"><i class="fas fa-graduation-cap"></i> FUTURE GOAL HUB</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="learning.html">Learn</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <a href="learning.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Learning</a>
+        
+        <div class="header">
+            <h1>📚 Literature & Stories</h1>
+            <p>Choose your preferred literature type and access curated PDFs and videos</p>
+        </div>
+
+        <div class="selection-area">
+            <h3>What type of literature interests you?</h3>
+            <div class="lit-types">
+                <button class="lit-btn" data-type="world">🌍 World Literature</button>
+                <button class="lit-btn" data-type="indian">🇮🇳 Indian Literature</button>
+                <button class="lit-btn" data-type="drama">🎭 Drama & Plays</button>
+            </div>
+        </div>
+
+        <!-- World Literature -->
+        <div class="content-area" id="world-content">
+            <h2 class="section-title">🌍 World Literature</h2>
+            
+            <h3 style="margin-top: 25px; color: #667eea;">📖 Books & PDFs</h3>
+            <div class="resources-row">
+                <div class="pdf-card">
+                    <div class="pdf-icon"><i class="fas fa-file-pdf"></i></div>
+                    <div class="book-title">Pride and Prejudice</div>
+                    <div class="book-desc">By Jane Austen - A timeless romance and social commentary</div>
+                    <a href="https://www.gutenberg.org/ebooks/1342" target="_blank" class="btn btn-pdf">
+                        <i class="fas fa-download"></i> Access PDF
+                    </a>
+                </div>
+                <div class="pdf-card">
+                    <div class="pdf-icon"><i class="fas fa-file-pdf"></i></div>
+                    <div class="book-title">1984</div>
+                    <div class="book-desc">By George Orwell - A dystopian masterpiece</div>
+                    <a href="https://archive.org/details/George_Orwell_1984/" target="_blank" class="btn btn-pdf">
+                        <i class="fas fa-download"></i> Access PDF
+                    </a>
+                </div>
+                <div class="pdf-card">
+                    <div class="pdf-icon"><i class="fas fa-file-pdf"></i></div>
+                    <div class="book-title">The Great Gatsby</div>
+                    <div class="book-desc">By F. Scott Fitzgerald - American literature classic</div>
+                    <a href="https://www.gutenberg.org/ebooks/4671" target="_blank" class="btn btn-pdf">
+                        <i class="fas fa-download"></i> Access PDF
+                    </a>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 25px; color: #667eea;">🎬 Video Summaries & Analysis</h3>
+            <div class="resources-row">
+                <div class="video-card">
+                    <div class="video-icon"><i class="fab fa-youtube"></i></div>
+                    <div class="book-title">Pride and Prejudice Summary</div>
+                    <div class="book-desc">Full book summary in 15 minutes</div>
+                    <a href="https://www.youtube.com/results?search_query=pride+and+prejudice+book+summary" target="_blank" class="btn btn-video">
+                        <i class="fab fa-youtube"></i> Watch Video
+                    </a>
+                </div>
+                <div class="video-card">
+                    <div class="video-icon"><i class="fab fa-youtube"></i></div>
+                    <div class="book-title">1984 Analysis</div>
+                    <div class="book-desc">Deep dive into Orwell's dystopian themes</div>
+                    <a href="https://www.youtube.com/results?search_query=1984+george+orwell+book+analysis" target="_blank" class="btn btn-video">
+                        <i class="fab fa-youtube"></i> Watch Video
+                    </a>
+                </div>
+                <div class="video-card">
+                    <div class="video-icon"><i class="fab fa-youtube"></i></div>
+                    <div class="book-title">Classic Literature Discussion</div>
+                    <div class="book-desc">Expert discussion on world classics</div>
+                    <a href="https://www.youtube.com/results?search_query=classic+world+literature+discussion" target="_blank" class="btn btn-video">
+                        <i class="fab fa-youtube"></i> Watch Video
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Indian Literature -->
+        <div class="content-area" id="indian-content">
+            <h2 class="section-title">🇮🇳 Indian Literature</h2>
+            
+            <h3 style="margin-top: 25px; color: #667eea;">📖 Books & PDFs</h3>
+            <div class="resources-row">
+                <div class="pdf-card">
+                    <div class="pdf-icon"><i class="fas fa-file-pdf"></i></div>
+                    <div class="book-title">Ramayana (Summary)</div>
+                    <div class="book-desc">Ancient Indian epic - Foundation of Hindu philosophy</div>
+                    <a href="https://www.gutenberg.org/ebooks/24869" target="_blank" class="btn btn-pdf">
+                        <i class="fas fa-download"></i> Access PDF
+                    </a>
+                </div>
+                <div class="pdf-card">
+                    <div class="pdf-icon"><i class="fas fa-file-pdf"></i></div>
+                    <div class="book-title">Mricchakatika</div>
+                    <div class="book-desc">By Sudraka - Classical Sanskrit drama</div>
+                    <a href="https://archive.org/details/mricchakatika_classical_play/" target="_blank" class="btn btn-pdf">
+                        <i class="fas fa-download"></i> Access PDF
+                    </a>
+                </div>
+                <div class="pdf-card">
+                    <div class="pdf-icon"><i class="fas fa-file-pdf"></i></div>
+                    <div class="book-title">Panchtantra Stories</div>
+                    <div class="book-desc">Ancient Indian fables and wisdom tales</div>
+                    <a href="https://www.gutenberg.org/ebooks/35399" target="_blank" class="btn btn-pdf">
+                        <i class="fas fa-download"></i> Access PDF
+                    </a>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 25px; color: #667eea;">🎬 Video Summaries & Analysis</h3>
+            <div class="resources-row">
+                <div class="video-card">
+                    <div class="video-icon"><i class="fab fa-youtube"></i></div>
+                    <div class="book-title">Ramayana Story</div>
+                    <div class="book-desc">Complete story told in simple English</div>
+                    <a href="https://www.youtube.com/results?search_query=ramayana+full+story+english" target="_blank" class="btn btn-video">
+                        <i class="fab fa-youtube"></i> Watch Video
+                    </a>
+                </div>
+                <div class="video-card">
+                    <div class="video-icon"><i class="fab fa-youtube"></i></div>
+                    <div class="book-title">Mahabharata Explained</div>
+                    <div class="book-desc">Ancient Indian epic explained in modern context</div>
+                    <a href="https://www.youtube.com/results?search_query=mahabharata+full+story+english" target="_blank" class="btn btn-video">
+                        <i class="fab fa-youtube"></i> Watch Video
+                    </a>
+                </div>
+                <div class="video-card">
+                    <div class="video-icon"><i class="fab fa-youtube"></i></div>
+                    <div class="book-title">Panchtantra Tales</div>
+                    <div class="book-desc">Stories from ancient Indian wisdom collection</div>
+                    <a href="https://www.youtube.com/results?search_query=panchtantra+stories+english" target="_blank" class="btn btn-video">
+                        <i class="fab fa-youtube"></i> Watch Video
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Drama & Plays -->
+        <div class="content-area" id="drama-content">
+            <h2 class="section-title">🎭 Drama & Plays</h2>
+            
+            <h3 style="margin-top: 25px; color: #667eea;">📖 Scripts & PDFs</h3>
+            <div class="resources-row">
+                <div class="pdf-card">
+                    <div class="pdf-icon"><i class="fas fa-file-pdf"></i></div>
+                    <div class="book-title">Romeo and Juliet</div>
+                    <div class="book-desc">By William Shakespeare - Timeless tragedy of love</div>
+                    <a href="https://www.gutenberg.org/ebooks/1513" target="_blank" class="btn btn-pdf">
+                        <i class="fas fa-download"></i> Access PDF
+                    </a>
+                </div>
+                <div class="pdf-card">
+                    <div class="pdf-icon"><i class="fas fa-file-pdf"></i></div>
+                    <div class="book-title">Hamlet</div>
+                    <div class="book-desc">By William Shakespeare - A tale of revenge and madness</div>
+                    <a href="https://www.gutenberg.org/ebooks/1524" target="_blank" class="btn btn-pdf">
+                        <i class="fas fa-download"></i> Access PDF
+                    </a>
+                </div>
+                <div class="pdf-card">
+                    <div class="pdf-icon"><i class="fas fa-file-pdf"></i></div>
+                    <div class="book-title">A Doll's House</div>
+                    <div class="book-desc">By Henrik Ibsen - Modern play on social issues</div>
+                    <a href="https://www.gutenberg.org/ebooks/2542" target="_blank" class="btn btn-pdf">
+                        <i class="fas fa-download"></i> Access PDF
+                    </a>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 25px; color: #667eea;">🎬 Video Performances & Analysis</h3>
+            <div class="resources-row">
+                <div class="video-card">
+                    <div class="video-icon"><i class="fab fa-youtube"></i></div>
+                    <div class="book-title">Romeo & Juliet Performance</div>
+                    <div class="book-desc">Full stage performance with professional actors</div>
+                    <a href="https://www.youtube.com/results?search_query=romeo+and+juliet+full+play+performance" target="_blank" class="btn btn-video">
+                        <i class="fab fa-youtube"></i> Watch Video
+                    </a>
+                </div>
+                <div class="video-card">
+                    <div class="video-icon"><i class="fab fa-youtube"></i></div>
+                    <div class="book-title">Hamlet Summary & Analysis</div>
+                    <div class="book-desc">Deep analysis of Shakespeare's masterpiece</div>
+                    <a href="https://www.youtube.com/results?search_query=hamlet+shakespeare+summary+analysis" target="_blank" class="btn btn-video">
+                        <i class="fab fa-youtube"></i> Watch Video
+                    </a>
+                </div>
+                <div class="video-card">
+                    <div class="video-icon"><i class="fab fa-youtube"></i></div>
+                    <div class="book-title">Modern Drama Discussion</div>
+                    <div class="book-desc">Contemporary plays and theatrical movements</div>
+                    <a href="https://www.youtube.com/results?search_query=modern+drama+plays+discussion" target="_blank" class="btn btn-video">
+                        <i class="fab fa-youtube"></i> Watch Video
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Handle literature type selection
+        document.querySelectorAll('.lit-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const type = this.dataset.type;
+                
+                // Update active button
+                document.querySelectorAll('.lit-btn').forEach(b => b.classList.remove('selected'));
+                this.classList.add('selected');
+                
+                // Show relevant content
+                document.querySelectorAll('.content-area').forEach(area => area.classList.remove('active'));
+                document.getElementById(type + '-content').classList.add('active');
+                
+                // Smooth scroll to content
+                setTimeout(() => {
+                    document.querySelector('.section-title').scrollIntoView({ behavior: 'smooth' });
+                }, 100);
+            });
+        });
+    </script>
+</body>
+</html>

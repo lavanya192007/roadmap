@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expert Guidance - FUTURE GOAL HUB</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Guidance Page Specific Styles */
+        .guidance-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 20px;
+        }
+
+        .guidance-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .guidance-header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .guidance-header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .guidance-header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .back-button-guidance {
+            display: inline-block;
+            margin-bottom: 30px;
+            padding: 12px 25px;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .back-button-guidance:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 7px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border: 2px solid white;
+            background: transparent;
+            color: white;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: white;
+            color: #667eea;
+        }
+
+        .experts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .expert-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            animation: slideUp 0.6s ease-out backwards;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .expert-card:nth-child(1) { animation-delay: 0.1s; }
+        .expert-card:nth-child(2) { animation-delay: 0.2s; }
+        .expert-card:nth-child(3) { animation-delay: 0.3s; }
+        .expert-card:nth-child(4) { animation-delay: 0.4s; }
+        .expert-card:nth-child(5) { animation-delay: 0.5s; }
+        .expert-card:nth-child(6) { animation-delay: 0.6s; }
+        .expert-card:nth-child(7) { animation-delay: 0.7s; }
+        .expert-card:nth-child(8) { animation-delay: 0.8s; }
+
+        .expert-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .expert-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .expert-image i {
+            font-size: 4em;
+            color: white;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        .expert-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #FFD700;
+            color: #333;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.75em;
+            font-weight: bold;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        .expert-content {
+            padding: 25px;
+        }
+
+        .expert-name {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        .expert-title {
+            font-size: 0.95em;
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 15px;
+            animation: slideDown 0.7s ease-out;
+        }
+
+        .expert-bio {
+            font-size: 0.9em;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        .expert-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+            animation: slideUp 0.7s ease-out;
+        }
+
+        .skill-badge {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.75em;
+            font-weight: 600;
+        }
+
+        .expert-contact {
+            display: flex;
+            gap: 12px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid #f0f0f0;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .contact-link {
+            flex: 1;
+            padding: 10px;
+            background: #f5f5f5;
+            border-radius: 8px;
+            text-align: center;
+            text-decoration: none;
+            color: #667eea;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.85em;
+        }
+
+        .contact-link:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .contact-link i {
+            margin-right: 5px;
+        }
+
+        .category-section-guidance {
+            margin-top: 50px;
+            text-align: center;
+            color: white;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .category-section-guidance h2 {
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .category-card-guidance {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 12px;
+            border: 2px solid white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: slideUp 0.6s ease-out backwards;
+            backdrop-filter: blur(10px);
+        }
+
+        .category-card-guidance:nth-child(1) { animation-delay: 0.1s; }
+        .category-card-guidance:nth-child(2) { animation-delay: 0.2s; }
+        .category-card-guidance:nth-child(3) { animation-delay: 0.3s; }
+        .category-card-guidance:nth-child(4) { animation-delay: 0.4s; }
+
+        .category-card-guidance:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .category-card-guidance i {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .category-card-guidance h3 {
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+
+        .category-card-guidance p {
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .guidance-header h1 {
+                font-size: 2em;
+            }
+
+            .experts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .filter-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i> FUTURE GOAL HUB
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="learning.html">Learn</a></li>
+            <li><a href="course.html">Courses</a></li>
+            <li><a href="work.html">Work</a></li>
+            <li><a href="index.html#roadmap">Roadmap</a></li>
+            <li><a href="index.html#guidance">Guidance</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Guidance Page -->
+    <div class="guidance-page">
+        <div class="guidance-container">
+            <a href="index.html" class="back-button-guidance">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </a>
+
+            <div class="guidance-header">
+                <h1>Expert Guidance & Mentorship</h1>
+                <p>Learn from industry professionals and successful alumni who have paved the way to success</p>
+            </div>
+
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterExperts('all')">All Experts</button>
+                <button class="filter-btn" onclick="filterExperts('industry')">Industry Professionals</button>
+                <button class="filter-btn" onclick="filterExperts('alumni')">Successful Alumni</button>
+            </div>
+
+            <div class="experts-grid" id="expertsGrid">
+                <!-- Industry Professionals -->
+                <div class="expert-card" data-category="industry">
+                    <div class="expert-image">
+                        <i class="fas fa-code"></i>
+                        <span class="expert-badge">Founder</span>
+                    </div>
+                    <div class="expert-content">
+                        <div class="expert-name">Rajesh Kumar</div>
+                        <div class="expert-title">Senior Software Architect | Tech Startup Founder</div>
+                        <div class="expert-bio">15+ years in software development. Founded two successful tech startups and mentors 50+ students annually.</div>
+                        <div class="expert-skills">
+                            <span class="skill-badge">Java</span>
+                            <span class="skill-badge">Cloud Architecture</span>
+                            <span class="skill-badge">Leadership</span>
+                        </div>
+                        <div class="expert-contact">
+                            <a href="mailto:rajesh@techstartup.com" class="contact-link">
+                                <i class="fas fa-envelope"></i> Email
+                            </a>
+                            <a href="https://linkedin.com" class="contact-link" target="_blank">
+                                <i class="fab fa-linkedin"></i> LinkedIn
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="expert-card" data-category="industry">
+                    <div class="expert-image" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+                        <i class="fas fa-brain"></i>
+                        <span class="expert-badge">Director</span>
+                    </div>
+                    <div class="expert-content">
+                        <div class="expert-name">Dr. Priya Sharma</div>
+                        <div class="expert-title">AI/ML Director | Research Institute</div>
+                        <div class="expert-bio">PhD in Computer Science. Leading AI research team with publications in top conferences. Expert in deep learning and neural networks.</div>
+                        <div class="expert-skills">
+                            <span class="skill-badge">AI/ML</span>
+                            <span class="skill-badge">Research</span>
+                            <span class="skill-badge">Python</span>
+                        </div>
+                        <div class="expert-contact">
+                            <a href="mailto:priya@research.org" class="contact-link">
+                                <i class="fas fa-envelope"></i> Email
+                            </a>
+                            <a href="https://linkedin.com" class="contact-link" target="_blank">
+                                <i class="fab fa-linkedin"></i> LinkedIn
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="expert-card" data-category="industry">
+                    <div class="expert-image" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                        <i class="fas fa-network-wired"></i>
+                        <span class="expert-badge">Manager</span>
+                    </div>
+                    <div class="expert-content">
+                        <div class="expert-name">Arun Verma</div>
+                        <div class="expert-title">Network Infrastructure Manager | Fortune 500 Company</div>
+                        <div class="expert-bio">12+ years managing large-scale networks for multinational corporations. Specialized in cybersecurity and cloud infrastructure.</div>
+                        <div class="expert-skills">
+                            <span class="skill-badge">Networking</span>
+                            <span class="skill-badge">Cybersecurity</span>
+                            <span class="skill-badge">Cloud</span>
+                        </div>
+                        <div class="expert-contact">
+                            <a href="mailto:arun@fortune500.com" class="contact-link">
+                                <i class="fas fa-envelope"></i> Email
+                            </a>
+                            <a href="https://linkedin.com" class="contact-link" target="_blank">
+                                <i class="fab fa-linkedin"></i> LinkedIn
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="expert-card" data-category="industry">
+                    <div class="expert-image" style="background: linear-gradient(135deg, #fa709a, #fee140);">
+                        <i class="fas fa-briefcase"></i>
+                        <span class="expert-badge">Executive</span>
+                    </div>
+                    <div class="expert-content">
+                        <div class="expert-name">Meera Gupta</div>
+                        <div class="expert-title">Product Manager | Tech Giant</div>
+                        <div class="expert-bio">10+ years in product development. Led teams that launched products used by millions. Passionate about mentoring young professionals.</div>
+                        <div class="expert-skills">
+                            <span class="skill-badge">Product Strategy</span>
+                            <span class="skill-badge">Team Leadership</span>
+                            <span class="skill-badge">User Analytics</span>
+                        </div>
+                        <div class="expert-contact">
+                            <a href="mailto:meera@techgiant.com" class="contact-link">
+                                <i class="fas fa-envelope"></i> Email
+                            </a>
+                            <a href="https://linkedin.com" class="contact-link" target="_blank">
+                                <i class="fab fa-linkedin"></i> LinkedIn
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Successful Alumni -->
+                <div class="expert-card" data-category="alumni">
+                    <div class="expert-image" style="background: linear-gradient(135deg, #a8edea, #fed6e3);">
+                        <i class="fas fa-star"></i>
+                        <span class="expert-badge">Alumni 2020</span>
+                    </div>
+                    <div class="expert-content">
+                        <div class="expert-name">Vikas Singh</div>
+                        <div class="expert-title">Full Stack Developer | Tech Startup Success Story</div>
+                        <div class="expert-bio">Started with internship, now leading 20+ engineers. Grew startup from 5 to 100+ employees in just 3 years. Available for mentoring.</div>
+                        <div class="expert-skills">
+                            <span class="skill-badge">Full Stack</span>
+                            <span class="skill-badge">Startups</span>
+                            <span class="skill-badge">Mentoring</span>
+                        </div>
+                        <div class="expert-contact">
+                            <a href="mailto:vikas@startupventure.com" class="contact-link">
+                                <i class="fas fa-envelope"></i> Email
+                            </a>
+                            <a href="https://linkedin.com" class="contact-link" target="_blank">
+                                <i class="fab fa-linkedin"></i> LinkedIn
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="expert-card" data-category="alumni">
+                    <div class="expert-image" style="background: linear-gradient(135deg, #ff9a56, #ff6a88);">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span class="expert-badge">Alumni 2019</span>
+                    </div>
+                    <div class="expert-content">
+                        <div class="expert-name">Anjali Desai</div>
+                        <div class="expert-title">Data Scientist | Analytics Company | IIT Grad</div>
+                        <div class="expert-bio">Graduated from IIT with distinction. Now leading data science team. Passionate about helping students crack coding interviews and data science roles.</div>
+                        <div class="expert-skills">
+                            <span class="skill-badge">Data Science</span>
+                            <span class="skill-badge">Python</span>
+                            <span class="skill-badge">ML</span>
+                        </div>
+                        <div class="expert-contact">
+                            <a href="mailto:anjali@analytics.com" class="contact-link">
+                                <i class="fas fa-envelope"></i> Email
+                            </a>
+                            <a href="https://linkedin.com" class="contact-link" target="_blank">
+                                <i class="fab fa-linkedin"></i> LinkedIn
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="expert-card" data-category="alumni">
+                    <div class="expert-image" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                        <i class="fas fa-rocket"></i>
+                        <span class="expert-badge">Alumni 2021</span>
+                    </div>
+                    <div class="expert-content">
+                        <div class="expert-name">Rohit Patel</div>
+                        <div class="expert-title">Senior DevOps Engineer | Cloud Platform Company</div>
+                        <div class="expert-bio">Recently promoted to senior engineer. Specializes in container orchestration and cloud infrastructure. Conducts free workshops regularly.</div>
+                        <div class="expert-skills">
+                            <span class="skill-badge">DevOps</span>
+                            <span class="skill-badge">Kubernetes</span>
+                            <span class="skill-badge">AWS</span>
+                        </div>
+                        <div class="expert-contact">
+                            <a href="mailto:rohit@cloudplatform.com" class="contact-link">
+                                <i class="fas fa-envelope"></i> Email
+                            </a>
+                            <a href="https://linkedin.com" class="contact-link" target="_blank">
+                                <i class="fab fa-linkedin"></i> LinkedIn
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="expert-card" data-category="alumni">
+                    <div class="expert-image" style="background: linear-gradient(135deg, #f5af19, #f12711);">
+                        <i class="fas fa-briefcase"></i>
+                        <span class="expert-badge">Alumni 2020</span>
+                    </div>
+                    <div class="expert-content">
+                        <div class="expert-name">Neha Chopra</div>
+                        <div class="expert-title">Product Consultant | Top Consulting Firm</div>
+                        <div class="expert-bio">Consultant with 4+ years experience helping startups scale. Available for career counseling and internship opportunities guidance.</div>
+                        <div class="expert-skills">
+                            <span class="skill-badge">Consulting</span>
+                            <span class="skill-badge">Strategy</span>
+                            <span class="skill-badge">Business</span>
+                        </div>
+                        <div class="expert-contact">
+                            <a href="mailto:neha@consulting.com" class="contact-link">
+                                <i class="fas fa-envelope"></i> Email
+                            </a>
+                            <a href="https://linkedin.com" class="contact-link" target="_blank">
+                                <i class="fab fa-linkedin"></i> LinkedIn
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Join Mentorship Section -->
+            <div class="category-section-guidance">
+                <h2>Join Our Mentorship Program</h2>
+                <p style="max-width: 700px; margin: 0 auto 30px; font-size: 1em;">Connect with industry experts and successful alumni to accelerate your career growth</p>
+                <div class="category-grid">
+                    <div class="category-card-guidance">
+                        <i class="fas fa-handshake"></i>
+                        <h3>1-on-1 Mentoring</h3>
+                        <p>Get personalized guidance from experts</p>
+                    </div>
+                    <div class="category-card-guidance">
+                        <i class="fas fa-video"></i>
+                        <h3>Weekly Sessions</h3>
+                        <p>Regular video calls and consultations</p>
+                    </div>
+                    <div class="category-card-guidance">
+                        <i class="fas fa-briefcase"></i>
+                        <h3>Job Assistance</h3>
+                        <p>Interview prep and placement help</p>
+                    </div>
+                    <div class="category-card-guidance">
+                        <i class="fas fa-network-wired"></i>
+                        <h3>Networking Events</h3>
+                        <p>Connect with industry professionals</p>
+                    </div>
+                </div>
+                <a href="contact.html" style="display: inline-block; background: white; color: #667eea; padding: 15px 40px; border-radius: 30px; font-weight: bold; text-decoration: none; transition: all 0.3s ease; margin-top: 20px;">
+                    <i class="fas fa-envelope"></i> Get Started Now
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function filterExperts(category) {
+            // Update active button
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Filter cards
+            const cards = document.querySelectorAll('.expert-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                    setTimeout(() => {
+                        card.style.animation = 'slideUp 0.6s ease-out forwards';
+                    }, 0);
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

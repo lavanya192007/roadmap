@@ -1,0 +1,2112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Details - FUTURE GOAL HUB</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .course-details-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .course-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 50px 30px;
+            border-radius: 15px;
+            margin-bottom: 50px;
+        }
+
+        .course-header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 30px;
+        }
+
+        .course-header-left h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .course-header-left p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .course-badge-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .course-detail-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+
+        .course-header-right {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+
+        .course-rating {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .course-price {
+            font-size: 2rem;
+            margin: 15px 0;
+            font-weight: 700;
+        }
+
+        .enroll-btn {
+            background: white;
+            color: var(--primary-color);
+            border: none;
+            padding: 15px 40px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .enroll-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .content-section {
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--text-dark);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title i {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+
+        .learning-outcomes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .outcome-card {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .outcome-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .outcome-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .curriculum {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .curriculum-item {
+            border-bottom: 1px solid var(--border-color);
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .curriculum-item:hover {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.05), rgba(139, 92, 246, 0.05));
+        }
+
+        .curriculum-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .curriculum-item h3 {
+            color: var(--text-dark);
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .curriculum-item-meta {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            display: flex;
+            gap: 15px;
+        }
+
+        .curriculum-item.active .curriculum-content {
+            display: block;
+        }
+
+        .curriculum-content {
+            display: none;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .curriculum-content ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .curriculum-content li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: var(--text-light);
+        }
+
+        .curriculum-content li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .registration-form {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin-top: 50px;
+        }
+
+        .registration-form h2 {
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .submit-btn {
+            background: white;
+            color: var(--primary-color);
+            border: none;
+            padding: 15px 40px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            transform: translateX(-5px);
+        }
+
+        @media (max-width: 768px) {
+            .course-header-content {
+                flex-direction: column;
+            }
+
+            .course-header-left h1 {
+                font-size: 1.8rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .learning-outcomes {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i> FUTURE GOAL HUB
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="learning.html">Learn</a></li>
+            <li><a href="course.html">Courses</a></li>
+            <li><a href="index.html#roadmap">Roadmap</a></li>
+            <li><a href="index.html#guidance">Guidance</a></li>
+        </ul>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <div class="course-details-container">
+        <a href="course.html" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Back to Courses
+        </a>
+
+        <!-- Course Header -->
+        <div class="course-header">
+            <div class="course-header-content">
+                <div class="course-header-left">
+                    <h1 id="courseTitle">Course Title</h1>
+                    <p id="courseDescription">Course description goes here</p>
+                    <div class="course-badge-group">
+                        <div class="course-detail-badge">
+                            <i class="fas fa-clock"></i>
+                            <span id="courseDuration">40 hours</span>
+                        </div>
+                        <div class="course-detail-badge">
+                            <i class="fas fa-signal"></i>
+                            <span id="courseBadge">Beginner</span>
+                        </div>
+                        <div class="course-detail-badge">
+                            <i class="fas fa-users"></i>
+                            <span>5,000+ Students</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-header-right">
+                    <div class="course-rating">
+                        <i class="fas fa-star"></i> <span id="courseRating">4.8</span>/5
+                    </div>
+                    <p>Based on 1,200+ reviews</p>
+                    <div class="course-price">Free</div>
+                    <button class="enroll-btn" id="quickEnrollBtn">Enroll Now</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Learning Outcomes Section -->
+        <section class="content-section">
+            <h2 class="section-title">
+                <i class="fas fa-trophy"></i> What You'll Learn
+            </h2>
+            <div class="learning-outcomes" id="learningOutcomes">
+                <!-- Outcomes will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Course Curriculum Section -->
+        <section class="content-section">
+            <h2 class="section-title">
+                <i class="fas fa-book-open"></i> Course Curriculum
+            </h2>
+            <div class="curriculum" id="curriculum">
+                <!-- Curriculum will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Course Requirements Section -->
+        <section class="content-section">
+            <h2 class="section-title">
+                <i class="fas fa-clipboard-list"></i> Requirements
+            </h2>
+            <div class="learning-outcomes">
+                <div class="outcome-card">
+                    <h3><i class="fas fa-check-circle"></i> Prerequisites</h3>
+                    <p id="prerequisites">No prior knowledge required. Open to all beginners.</p>
+                </div>
+                <div class="outcome-card">
+                    <h3><i class="fas fa-laptop"></i> Tools Required</h3>
+                    <p id="toolsRequired">A computer with internet connection and a text editor.</p>
+                </div>
+                <div class="outcome-card">
+                    <h3><i class="fas fa-graduation-cap"></i> Certification</h3>
+                    <p id="certification">Earn a certificate upon course completion.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Registration Form -->
+        <section class="registration-form">
+            <h2>Enroll in This Course</h2>
+            <form id="enrollmentForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fullName">Full Name *</label>
+                        <input type="text" id="fullName" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" required placeholder="Enter your email">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" required placeholder="Enter your phone number">
+                    </div>
+                    <div class="form-group">
+                        <label for="education">Education Level *</label>
+                        <select id="education" required>
+                            <option value="">Select your education level</option>
+                            <option value="12">Higher Secondary (Class 11-12)</option>
+                            <option value="ug">Undergraduate</option>
+                            <option value="pg">Postgraduate</option>
+                            <option value="working">Working Professional</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="experience">Your Experience with This Subject *</label>
+                    <select id="experience" required>
+                        <option value="">Select your experience level</option>
+                        <option value="none">No experience</option>
+                        <option value="basic">Basic knowledge</option>
+                        <option value="intermediate">Intermediate knowledge</option>
+                        <option value="advanced">Advanced knowledge</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label><input type="checkbox" id="terms" required> I agree to the Terms and Conditions</label>
+                </div>
+
+                <button type="submit" class="submit-btn">Complete Enrollment</button>
+            </form>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 FUTURE GOAL HUB. All rights reserved. | Empowering Careers, Guiding Futures</p>
+    </footer>
+
+    <script>
+        // Complete Course data structure for all 50+ courses
+        const courseDataMap = {
+            'c-programming': {
+                title: 'C Programming',
+                description: 'Learn fundamentals of programming, loops, arrays, pointers, and memory management.',
+                duration: '40 hours',
+                badge: 'Beginner',
+                rating: '4.8',
+                icon: 'fa-code',
+                outcomes: ['Master C programming fundamentals', 'Learn data structures and algorithms', 'Write efficient C programs', 'Understand memory management'],
+                curriculum: [
+                    { title: 'Module 1: Introduction to C', lessons: ['History of C', 'Setting up environment', 'Your first C program', 'Basic syntax and data types', 'Variables and constants'] },
+                    { title: 'Module 2: Control Structures', lessons: ['If-else statements', 'Switch cases', 'Loops (for, while, do-while)', 'Break and continue statements', 'Loop exercises'] },
+                    { title: 'Module 3: Arrays and Strings', lessons: ['One-dimensional arrays', 'Multi-dimensional arrays', 'String manipulation', 'Array operations', 'Character arrays'] },
+                    { title: 'Module 4: Functions', lessons: ['Function declaration and definition', 'Passing parameters', 'Return values', 'Recursive functions', 'Scope and lifetime'] },
+                    { title: 'Module 5: Pointers and Memory', lessons: ['Understanding pointers', 'Pointer operations', 'Dynamic memory allocation', 'Pointer arithmetic', 'Memory management'] },
+                    { title: 'Module 6: Project and Practice', lessons: ['Mini projects', 'Coding challenges', 'Code review', 'Final project', 'Debugging techniques'] }
+                ],
+                prerequisites: 'No prior programming experience needed',
+                toolsRequired: 'C compiler (GCC or Code::Blocks), Text editor or IDE',
+                certification: 'Certificate of completion with score'
+            },
+            'cpp-oop': {
+                title: 'C++ & OOP',
+                description: 'Understand OOP concepts, classes, objects, inheritance, STL, and advanced data structures.',
+                duration: '50 hours',
+                badge: 'Intermediate',
+                rating: '4.7',
+                icon: 'fa-cube',
+                outcomes: ['Master Object-Oriented Programming concepts', 'Learn C++ advanced features', 'Work with STL and templates', 'Build scalable applications'],
+                curriculum: [
+                    { title: 'Module 1: C++ Basics', lessons: ['Introduction to C++', 'Variables and data types', 'Operators', 'Control flow', 'Input/Output'] },
+                    { title: 'Module 2: Functions and Scope', lessons: ['Functions basics', 'Pass by value and reference', 'Function overloading', 'Recursion', 'Scope rules'] },
+                    { title: 'Module 3: OOP Fundamentals', lessons: ['Classes and objects', 'Constructors and destructors', 'Access modifiers', 'This pointer', 'Static members'] },
+                    { title: 'Module 4: Inheritance and Polymorphism', lessons: ['Single inheritance', 'Multiple inheritance', 'Virtual functions', 'Abstract classes', 'Polymorphic behavior'] },
+                    { title: 'Module 5: STL and Templates', lessons: ['Standard Template Library', 'Vectors and lists', 'Templates and generics', 'Exception handling', 'File I/O'] },
+                    { title: 'Module 6: Advanced Projects', lessons: ['Design patterns', 'Real-world projects', 'Performance optimization', 'Testing strategies', 'Final assignment'] }
+                ],
+                prerequisites: 'Knowledge of C programming',
+                toolsRequired: 'C++ compiler, Visual Studio or Code::Blocks, Git',
+                certification: 'Advanced C++ Certificate with project portfolio'
+            },
+            'java-fundamentals': {
+                title: 'Java Fundamentals',
+                description: 'Master object-oriented programming and build real-world applications with Java.',
+                duration: '45 hours',
+                badge: 'Intermediate',
+                rating: '4.9',
+                icon: 'fa-coffee',
+                outcomes: ['Master Java OOP concepts', 'Learn Java ecosystem and tools', 'Build web applications', 'Understand multithreading and concurrency'],
+                curriculum: [
+                    { title: 'Module 1: Java Basics', lessons: ['Java installation and setup', 'Variables and data types', 'Operators and expressions', 'Control statements', 'Arrays'] },
+                    { title: 'Module 2: OOP Concepts', lessons: ['Classes and objects', 'Constructors', 'Inheritance', 'Polymorphism', 'Abstraction and interfaces'] },
+                    { title: 'Module 3: Collections Framework', lessons: ['Lists, Sets, Maps', 'ArrayList and LinkedList', 'HashSet and HashMap', 'Streams and lambda expressions', 'Functional programming'] },
+                    { title: 'Module 4: Exception Handling', lessons: ['Try-catch-finally', 'Custom exceptions', 'Error handling strategies', 'Logging', 'Best practices'] },
+                    { title: 'Module 5: Multithreading', lessons: ['Thread basics', 'Creating threads', 'Synchronization', 'Thread communication', 'Executor framework'] },
+                    { title: 'Module 6: Real-world Applications', lessons: ['File handling', 'Database connectivity', 'Networking basics', 'Project development', 'Deployment'] }
+                ],
+                prerequisites: 'Basic programming knowledge',
+                toolsRequired: 'JDK, Eclipse or IntelliJ IDEA, Maven',
+                certification: 'Java Fundamentals Certificate'
+            },
+            'python-basics': {
+                title: 'Python Basics',
+                description: 'Learn Python fundamentals, data structures, and start your AI/ML journey.',
+                duration: '35 hours',
+                badge: 'Beginner',
+                rating: '4.8',
+                icon: 'fa-snake',
+                outcomes: ['Master Python syntax and fundamentals', 'Work with data structures', 'Write clean Python code', 'Ready for advanced Python topics'],
+                curriculum: [
+                    { title: 'Module 1: Python Basics', lessons: ['Python installation', 'Variables and data types', 'Basic operators', 'Input/Output operations', 'String manipulation'] },
+                    { title: 'Module 2: Control Flow', lessons: ['If-elif-else statements', 'For and while loops', 'Loop control statements', 'Nested loops', 'Loop optimization'] },
+                    { title: 'Module 3: Data Structures', lessons: ['Lists and tuples', 'Dictionaries and sets', 'List comprehension', 'Working with collections', 'Set operations'] },
+                    { title: 'Module 4: Functions and Modules', lessons: ['Creating functions', 'Parameters and arguments', 'Lambda functions', 'Importing modules', 'Creating modules'] },
+                    { title: 'Module 5: File Handling', lessons: ['Reading files', 'Writing to files', 'File operations', 'Exception handling', 'Context managers'] },
+                    { title: 'Module 6: Practice and Projects', lessons: ['Problem solving', 'Coding challenges', 'Mini projects', 'Debugging', 'Best practices'] }
+                ],
+                prerequisites: 'No programming experience required',
+                toolsRequired: 'Python interpreter, VS Code or PyCharm IDE',
+                certification: 'Certificate with badge and score'
+            },
+            'web-development': {
+                title: 'Web Development 101',
+                description: 'HTML, CSS, JavaScript fundamentals to build responsive modern websites.',
+                duration: '48 hours',
+                badge: 'Beginner',
+                rating: '4.9',
+                icon: 'fa-globe',
+                outcomes: ['Create responsive websites', 'Master HTML5 and CSS3', 'Learn JavaScript interactivity', 'Build a portfolio project'],
+                curriculum: [
+                    { title: 'Module 1: HTML Fundamentals', lessons: ['HTML basics', 'Semantic HTML', 'Forms and inputs', 'HTML5 features', 'Accessibility'] },
+                    { title: 'Module 2: CSS Styling', lessons: ['CSS selectors', 'Box model', 'Flexbox layout', 'CSS Grid', 'Responsive design', 'Animations'] },
+                    { title: 'Module 3: JavaScript Basics', lessons: ['Variables and data types', 'DOM manipulation', 'Event handling', 'ES6 features', 'Arrow functions'] },
+                    { title: 'Module 4: Advanced Topics', lessons: ['APIs and fetch', 'Local storage', 'Debugging', 'Performance optimization', 'Web best practices'] },
+                    { title: 'Module 5: Build a Website', lessons: ['Project planning', 'Responsive design', 'Performance tuning', 'Testing and debugging', 'Deployment'] },
+                    { title: 'Module 6: Portfolio and Next Steps', lessons: ['GitHub fundamentals', 'Version control workflow', 'Portfolio building', 'Interview preparation', 'Resources for learning'] }
+                ],
+                prerequisites: 'No prior knowledge needed',
+                toolsRequired: 'VS Code, Chrome browser, Git',
+                certification: 'Professional certificate with portfolio link'
+            },
+            'react-js': {
+                title: 'React & Modern JS',
+                description: 'Build dynamic single-page applications with React and advanced JavaScript concepts.',
+                duration: '50 hours',
+                badge: 'Advanced',
+                rating: '4.7',
+                icon: 'fa-react',
+                outcomes: ['Master React fundamentals', 'Build single-page applications', 'Manage state with Redux', 'Deploy React applications'],
+                curriculum: [
+                    { title: 'Module 1: React Fundamentals', lessons: ['Component basics', 'JSX syntax', 'Props and state', 'Event handling', 'Conditional rendering'] },
+                    { title: 'Module 2: Advanced JavaScript', lessons: ['ES6+ features', 'Async/await', 'Promises', 'Destructuring', 'Spread operator'] },
+                    { title: 'Module 3: Hooks and State Management', lessons: ['useState and useEffect', 'Custom hooks', 'Context API', 'Reducer pattern', 'Performance hooks'] },
+                    { title: 'Module 4: Routing and Forms', lessons: ['React Router', 'Navigation patterns', 'Form handling', 'Validation', 'Advanced routing'] },
+                    { title: 'Module 5: Advanced Patterns', lessons: ['Higher-order components', 'Render props', 'Code splitting', 'Error boundaries', 'Testing'] },
+                    { title: 'Module 6: Real Projects', lessons: ['Build a full SPA', 'API integration', 'Optimization techniques', 'Deployment to Vercel', 'Production best practices'] }
+                ],
+                prerequisites: 'JavaScript and web development fundamentals',
+                toolsRequired: 'Node.js, npm, VS Code, Create React App',
+                certification: 'Advanced React Certificate'
+            },
+            'nodejs-backend': {
+                title: 'Backend with Node.js',
+                description: 'Create scalable backend applications and RESTful APIs using Node.js and Express.',
+                duration: '55 hours',
+                badge: 'Advanced',
+                rating: '4.8',
+                icon: 'fa-server',
+                outcomes: ['Build RESTful APIs', 'Master Node.js and Express', 'Work with databases', 'Deploy scalable applications'],
+                curriculum: [
+                    { title: 'Module 1: Node.js Fundamentals', lessons: ['Node.js basics', 'Modules and npm', 'File system operations', 'Event-driven architecture', 'Streams and buffers'] },
+                    { title: 'Module 2: Express Framework', lessons: ['Express basics', 'Routing', 'Middleware', 'Error handling', 'Express best practices'] },
+                    { title: 'Module 3: RESTful APIs', lessons: ['API design principles', 'HTTP methods', 'Request/response handling', 'Status codes', 'API versioning'] },
+                    { title: 'Module 4: Database Integration', lessons: ['SQL basics', 'MongoDB', 'ORM and ODM', 'Database design', 'Query optimization'] },
+                    { title: 'Module 5: Authentication and Security', lessons: ['JWT authentication', 'Password hashing', 'CORS and security headers', 'Input validation', 'Rate limiting'] },
+                    { title: 'Module 6: Deployment and DevOps', lessons: ['Environment variables', 'Logging', 'Monitoring', 'Deployment to Heroku/AWS', 'CI/CD pipelines'] }
+                ],
+                prerequisites: 'JavaScript knowledge and web fundamentals',
+                toolsRequired: 'Node.js, npm, Postman, MongoDB/PostgreSQL',
+                certification: 'Backend Development Certificate'
+            },
+            'databases-sql': {
+                title: 'Databases & SQL',
+                description: 'Master SQL, database design, and work with MySQL and MongoDB for web applications.',
+                duration: '40 hours',
+                badge: 'Intermediate',
+                rating: '4.7',
+                icon: 'fa-database',
+                outcomes: ['Master SQL queries', 'Design database schemas', 'Work with MySQL and MongoDB', 'Optimize database performance'],
+                curriculum: [
+                    { title: 'Module 1: Database Fundamentals', lessons: ['Database concepts', 'Relational vs NoSQL', 'ACID properties', 'Database design process', 'ER diagrams'] },
+                    { title: 'Module 2: SQL Basics', lessons: ['CREATE and INSERT', 'SELECT queries', 'WHERE and filtering', 'UPDATE and DELETE', 'SQL syntax'] },
+                    { title: 'Module 3: Advanced SQL', lessons: ['JOINs and relations', 'Subqueries', 'Aggregation functions', 'GROUP BY and HAVING', 'Window functions'] },
+                    { title: 'Module 4: MySQL Practical', lessons: ['MySQL installation', 'Creating databases', 'Indexes and optimization', 'Views and stored procedures', 'Transaction handling'] },
+                    { title: 'Module 5: NoSQL with MongoDB', lessons: ['MongoDB basics', 'CRUD operations', 'Database design', 'Indexing', 'Aggregation pipeline'] },
+                    { title: 'Module 6: Real-world Projects', lessons: ['Database design project', 'Performance tuning', 'Backup and recovery', 'Security best practices', 'Final project'] }
+                ],
+                prerequisites: 'Basic programming knowledge',
+                toolsRequired: 'MySQL, MongoDB, MySQL Workbench, MongoDB Compass',
+                certification: 'Database Design and SQL Certificate'
+            },
+            'mobile-development': {
+                title: 'Mobile App Development',
+                description: 'Build native and cross-platform mobile applications with modern frameworks.',
+                duration: '60 hours',
+                badge: 'Advanced',
+                rating: '4.8',
+                icon: 'fa-mobile-alt',
+                outcomes: ['Build React Native and Flutter apps', 'Master mobile UI/UX', 'Deploy mobile applications', 'Handle mobile-specific challenges'],
+                curriculum: [
+                    { title: 'Module 1: Mobile Fundamentals', lessons: ['Native vs Cross-platform', 'Mobile OS basics', 'Android and iOS', 'App stores', 'Mobile performance'] },
+                    { title: 'Module 2: React Native Basics', lessons: ['React Native setup', 'Components and styling', 'Navigation', 'State management', 'Platform-specific code'] },
+                    { title: 'Module 3: Flutter Development', lessons: ['Dart basics', 'Flutter widgets', 'Layouts and navigation', 'State management', 'Animations'] },
+                    { title: 'Module 4: APIs and Networking', lessons: ['HTTP requests', 'JSON handling', 'REST APIs', 'WebSockets', 'Error handling'] },
+                    { title: 'Module 5: Database and Storage', lessons: ['SQLite', 'Firebase', 'Local storage', 'Caching strategies', 'Data persistence'] },
+                    { title: 'Module 6: Deployment and Optimization', lessons: ['App signing', 'Store submission', 'Performance optimization', 'Testing', 'Real-world projects'] }
+                ],
+                prerequisites: 'JavaScript/Dart knowledge and mobile basics',
+                toolsRequired: 'Android Studio, Xcode, Flutter SDK, VS Code',
+                certification: 'Mobile Development Certificate'
+            },
+            'devops-cicd': {
+                title: 'DevOps & CI/CD',
+                description: 'Learn Docker, Kubernetes, and continuous integration/deployment practices.',
+                duration: '45 hours',
+                badge: 'Advanced',
+                rating: '4.7',
+                icon: 'fa-cogs',
+                outcomes: ['Master Docker containerization', 'Learn Kubernetes orchestration', 'Implement CI/CD pipelines', 'Scale applications'],
+                curriculum: [
+                    { title: 'Module 1: DevOps Fundamentals', lessons: ['DevOps philosophy', 'Infrastructure as code', 'Automation', 'Monitoring', 'Culture'] },
+                    { title: 'Module 2: Docker Essentials', lessons: ['Containers basics', 'Docker images', 'Docker compose', 'Registry and repositories', 'Best practices'] },
+                    { title: 'Module 3: Kubernetes Basics', lessons: ['Kubernetes architecture', 'Pods and deployments', 'Services and networking', 'Storage', 'ConfigMaps and secrets'] },
+                    { title: 'Module 4: CI/CD Pipelines', lessons: ['Git workflows', 'Jenkins', 'GitHub Actions', 'Pipeline design', 'Automated testing'] },
+                    { title: 'Module 5: Monitoring and Logging', lessons: ['Prometheus', 'ELK stack', 'Alerting', 'Log aggregation', 'Performance monitoring'] },
+                    { title: 'Module 6: Cloud Deployment', lessons: ['AWS EC2', 'Kubernetes on cloud', 'Load balancing', 'Auto-scaling', 'Disaster recovery'] }
+                ],
+                prerequisites: 'Linux knowledge and programming basics',
+                toolsRequired: 'Docker, Kubernetes, Jenkins, Git, Cloud account',
+                certification: 'DevOps Engineer Certificate'
+            },
+            'git-version-control': {
+                title: 'Git & Version Control',
+                description: 'Master Git, GitHub, and collaborative development workflows.',
+                duration: '20 hours',
+                badge: 'Beginner',
+                rating: '4.9',
+                icon: 'fa-code-branch',
+                outcomes: ['Master Git commands', 'Collaborate using GitHub', 'Resolve merge conflicts', 'Practice Git workflows'],
+                curriculum: [
+                    { title: 'Module 1: Git Basics', lessons: ['Git installation', 'Repository creation', 'Commits and history', 'Branches', 'Tagging'] },
+                    { title: 'Module 2: Remote Repositories', lessons: ['GitHub setup', 'Push and pull', 'Forking', 'Pull requests', 'Remote tracking'] },
+                    { title: 'Module 3: Collaboration Workflows', lessons: ['Feature branches', 'Merge strategies', 'Rebase', 'Cherry-pick', 'Conflict resolution'] },
+                    { title: 'Module 4: Advanced Git', lessons: ['Stashing', 'Interactive rebase', 'Hooks', 'Submodules', 'GitHub best practices'] },
+                    { title: 'Module 5: Team Workflows', lessons: ['Git flow', 'GitHub flow', 'Code review', 'CI/CD integration', 'Documentation'] },
+                    { title: 'Module 6: Practice and Projects', lessons: ['Real projects', 'Contributing to open source', 'Best practices', 'Security', 'Troubleshooting'] }
+                ],
+                prerequisites: 'Basic command line knowledge',
+                toolsRequired: 'Git, GitHub account, Terminal/Command prompt',
+                certification: 'Git and Version Control Certificate'
+            },
+            'cybersecurity-basics': {
+                title: 'Cybersecurity Basics',
+                description: 'Learn security principles, encryption, and protect against common vulnerabilities.',
+                duration: '50 hours',
+                badge: 'Intermediate',
+                rating: '4.8',
+                icon: 'fa-shield-alt',
+                outcomes: ['Understand security principles', 'Learn encryption techniques', 'Protect against vulnerabilities', 'Security best practices'],
+                curriculum: [
+                    { title: 'Module 1: Security Fundamentals', lessons: ['CIA triad', 'Threat modeling', 'Risk assessment', 'Security policies', 'Compliance'] },
+                    { title: 'Module 2: Cryptography', lessons: ['Symmetric encryption', 'Asymmetric encryption', 'Hashing', 'Digital signatures', 'SSL/TLS'] },
+                    { title: 'Module 3: Common Vulnerabilities', lessons: ['SQL injection', 'XSS attacks', 'CSRF', 'Broken authentication', 'Insecure deserialization'] },
+                    { title: 'Module 4: Network Security', lessons: ['Firewalls', 'VPN', 'DDoS attacks', 'Network protocols', 'Intrusion detection'] },
+                    { title: 'Module 5: Application Security', lessons: ['Secure coding', 'Code review', 'SAST and DAST', 'Dependency management', 'Security testing'] },
+                    { title: 'Module 6: Incident Response', lessons: ['Security monitoring', 'Incident handling', 'Forensics', 'Recovery', 'Case studies'] }
+                ],
+                prerequisites: 'IT fundamentals and networking basics',
+                toolsRequired: 'Linux, Kali Linux, Burp Suite (free version), Wireshark',
+                certification: 'Cybersecurity Fundamentals Certificate'
+            },
+            'electronics-fundamentals': {
+                title: 'Electronics Fundamentals',
+                description: 'Learn basic circuits, resistors, capacitors, and electronic components.',
+                duration: '30 hours',
+                badge: 'Beginner',
+                rating: '4.7',
+                icon: 'fa-bolt',
+                outcomes: ['Understand electronic components', 'Design basic circuits', 'Learn circuit analysis', 'Troubleshoot electronics'],
+                curriculum: [
+                    { title: 'Module 1: Basic Concepts', lessons: ['Electricity fundamentals', 'Voltage and current', 'Resistance and Ohms law', 'Power', 'Circuit analysis'] },
+                    { title: 'Module 2: Passive Components', lessons: ['Resistors', 'Capacitors', 'Inductors', 'Component selection', 'Practical applications'] },
+                    { title: 'Module 3: Semiconductors', lessons: ['Diodes', 'Transistors', 'BJT and FET', 'Thyristors', 'MOSFETs'] },
+                    { title: 'Module 4: Basic Circuits', lessons: ['Rectifiers', 'Filters', 'Amplifiers', 'Oscillators', 'Regulators'] },
+                    { title: 'Module 5: Measurements', lessons: ['Multimeter usage', 'Oscilloscope', 'Signal analysis', 'Testing techniques', 'Debugging'] },
+                    { title: 'Module 6: Projects', lessons: ['Simple circuits', 'Breadboard projects', 'PCB basics', 'Final project', 'Real-world applications'] }
+                ],
+                prerequisites: 'No prior knowledge required',
+                toolsRequired: 'Multimeter, Breadboard, Component kit, Oscilloscope (optional)',
+                certification: 'Electronics Fundamentals Certificate'
+            },
+            'arduino-programming': {
+                title: 'Arduino Programming',
+                description: 'Program microcontrollers and create embedded systems with Arduino.',
+                duration: '35 hours',
+                badge: 'Beginner',
+                rating: '4.8',
+                icon: 'fa-microchip',
+                outcomes: ['Program Arduino boards', 'Build embedded projects', 'Work with sensors and actuators', 'Create IoT prototypes'],
+                curriculum: [
+                    { title: 'Module 1: Arduino Basics', lessons: ['Arduino board overview', 'Arduino IDE setup', 'Digital I/O', 'Analog I/O', 'Serial communication'] },
+                    { title: 'Module 2: Programming Fundamentals', lessons: ['C++ basics', 'Loops and conditionals', 'Functions', 'Arrays', 'Debugging'] },
+                    { title: 'Module 3: Sensors and Actuators', lessons: ['Digital sensors', 'Analog sensors', 'Temperature sensors', 'Motors and relays', 'LEDs and displays'] },
+                    { title: 'Module 4: Communication Protocols', lessons: ['I2C', 'SPI', 'UART', 'Wireless communication', 'Bluetooth'] },
+                    { title: 'Module 5: Advanced Topics', lessons: ['Interrupts', 'Timers', 'PWM', 'Memory management', 'Performance optimization'] },
+                    { title: 'Module 6: Projects', lessons: ['Weather station', 'Home automation', 'Robot car', 'Musical instrument', 'Real-time systems'] }
+                ],
+                prerequisites: 'Basic programming knowledge',
+                toolsRequired: 'Arduino board, USB cable, Breadboard, Component kit, Arduino IDE',
+                certification: 'Arduino Programming Certificate'
+            },
+            'iot-applications': {
+                title: 'IoT Applications',
+                description: 'Build Internet of Things solutions connecting devices and sensors.',
+                duration: '40 hours',
+                badge: 'Intermediate',
+                rating: '4.7',
+                icon: 'fa-wifi',
+                outcomes: ['Design IoT systems', 'Connect devices to cloud', 'Build smart applications', 'Deploy IoT solutions'],
+                curriculum: [
+                    { title: 'Module 1: IoT Fundamentals', lessons: ['IoT architecture', 'Protocol stack', 'Edge computing', 'Cloud integration', 'Industrial IoT'] },
+                    { title: 'Module 2: Hardware Platforms', lessons: ['Arduino variants', 'Raspberry Pi', 'ESP8266/ESP32', 'Sensors and actuators', 'Wireless modules'] },
+                    { title: 'Module 3: Connectivity', lessons: ['WiFi', 'Bluetooth', 'LoRaWAN', 'Cellular', 'Mesh networking'] },
+                    { title: 'Module 4: Cloud Platforms', lessons: ['AWS IoT', 'Azure IoT', 'Google Cloud IoT', 'MQTT brokers', 'Data processing'] },
+                    { title: 'Module 5: Security', lessons: ['Device authentication', 'Data encryption', 'Secure communication', 'Firmware updates', 'Privacy'] },
+                    { title: 'Module 6: Projects', lessons: ['Smart home systems', 'Industrial monitoring', 'Environmental tracking', 'Wearables', 'Deployment'] }
+                ],
+                prerequisites: 'Embedded systems and networking basics',
+                toolsRequired: 'IoT boards, Sensors, MQTT client, Cloud account, Serial monitor',
+                certification: 'IoT Applications Certificate'
+            },
+            'pcb-design': {
+                title: 'PCB Design',
+                description: 'Design professional PCBs using industry-standard tools like KiCAD.',
+                duration: '50 hours',
+                badge: 'Intermediate',
+                rating: '4.6',
+                icon: 'fa-layer-group',
+                outcomes: ['Design professional PCBs', 'Learn circuit schematics', 'Create layouts', 'Understand manufacturing'],
+                curriculum: [
+                    { title: 'Module 1: PCB Basics', lessons: ['PCB types and layers', 'Materials', 'Design rules', 'Manufacturing process', 'Terminology'] },
+                    { title: 'Module 2: Schematic Design', lessons: ['Component symbols', 'Circuit design', 'Design verification', 'Documentation', 'Best practices'] },
+                    { title: 'Module 3: PCB Layout', lessons: ['Routing rules', 'Trace design', 'Via placement', 'Ground planes', 'Signal integrity'] },
+                    { title: 'Module 4: KiCAD Software', lessons: ['KiCAD introduction', 'Schematic editor', 'PCB editor', 'Library management', 'Automation'] },
+                    { title: 'Module 5: Manufacturing Considerations', lessons: ['CAM files', 'Fabrication data', 'Assembly files', 'Cost optimization', 'Quality checks'] },
+                    { title: 'Module 6: Projects', lessons: ['Simple PCB design', 'Complex circuits', 'High-speed design', 'Power design', 'Professional projects'] }
+                ],
+                prerequisites: 'Electronics and circuit basics',
+                toolsRequired: 'KiCAD, Altium (trial) or Eagle, Design tools',
+                certification: 'PCB Design Certificate'
+            },
+            'embedded-systems': {
+                title: 'Embedded Systems',
+                description: 'Deep dive into embedded systems programming and real-time applications.',
+                duration: '60 hours',
+                badge: 'Advanced',
+                rating: '4.8',
+                icon: 'fa-chip',
+                outcomes: ['Master real-time operating systems', 'Develop embedded applications', 'Optimize for hardware', 'Handle real-world constraints'],
+                curriculum: [
+                    { title: 'Module 1: Embedded Basics', lessons: ['Microcontrollers vs processors', 'Real-time systems', 'Hardware abstraction', 'Bootloaders', 'Startup code'] },
+                    { title: 'Module 2: RTOS Concepts', lessons: ['Task scheduling', 'Context switching', 'Priority levels', 'Synchronization', 'Interrupt handling'] },
+                    { title: 'Module 3: FreeRTOS', lessons: ['FreeRTOS basics', 'Task creation', 'Semaphores', 'Queues', 'Timers and events'] },
+                    { title: 'Module 4: Driver Development', lessons: ['Device drivers', 'GPIO drivers', 'UART drivers', 'ADC/DAC drivers', 'SPI/I2C drivers'] },
+                    { title: 'Module 5: Memory Management', lessons: ['RAM optimization', 'Flash usage', 'DMA', 'Caching', 'Memory debugging'] },
+                    { title: 'Module 6: Real Projects', lessons: ['Industrial systems', 'Medical devices', 'Automotive systems', 'Testing and validation', 'Production ready code'] }
+                ],
+                prerequisites: 'C programming and embedded basics',
+                toolsRequired: 'ARM compiler, STM32 board, JTAG debugger, IDE',
+                certification: 'Embedded Systems Expert Certificate'
+            },
+            'robotics-basics': {
+                title: 'Robotics Basics',
+                description: 'Learn robotics principles and build autonomous robots.',
+                duration: '45 hours',
+                badge: 'Intermediate',
+                rating: '4.7',
+                icon: 'fa-robot',
+                outcomes: ['Understand robotics principles', 'Program autonomous robots', 'Work with ROS', 'Build mobile robots'],
+                curriculum: [
+                    { title: 'Module 1: Robotics Fundamentals', lessons: ['Robot types', 'Kinematics', 'Dynamics', 'Control systems', 'Sensors and actuators'] },
+                    { title: 'Module 2: Hardware Design', lessons: ['Mechanical systems', 'Motor control', 'Power systems', 'Chassis design', 'Integration'] },
+                    { title: 'Module 3: Sensors and Perception', lessons: ['Camera systems', 'LiDAR', 'Ultrasonic sensors', 'IMU', 'SLAM basics'] },
+                    { title: 'Module 4: ROS Introduction', lessons: ['ROS ecosystem', 'Nodes and topics', 'Messages and services', 'Package management', 'Simulation'] },
+                    { title: 'Module 5: Programming and Control', lessons: ['Path planning', 'Navigation', 'Object detection', 'Motion control', 'Autonomous behavior'] },
+                    { title: 'Module 6: Projects', lessons: ['Line following robot', 'Obstacle avoidance', 'Autonomous navigation', 'Manipulator arm', 'Drone basics'] }
+                ],
+                prerequisites: 'Python/C++ and electronics basics',
+                toolsRequired: 'Robot platform, ROS, Python/C++, Gazebo simulator',
+                certification: 'Robotics Fundamentals Certificate'
+            },
+            'fpga-programming': {
+                title: 'FPGA Programming',
+                description: 'Program FPGAs using VHDL and Verilog for high-performance computing.',
+                duration: '55 hours',
+                badge: 'Advanced',
+                rating: '4.7',
+                icon: 'fa-sitemap',
+                outcomes: ['Learn VHDL and Verilog', 'Design digital circuits', 'Optimize performance', 'Deploy on FPGAs'],
+                curriculum: [
+                    { title: 'Module 1: FPGA Fundamentals', lessons: ['FPGA architecture', 'LUTs and CLBs', 'DSP blocks', 'Memory blocks', 'Design tools'] },
+                    { title: 'Module 2: Verilog Basics', lessons: ['Verilog syntax', 'Modules and instantiation', 'Data types', 'Operators', 'Control structures'] },
+                    { title: 'Module 3: VHDL Basics', lessons: ['VHDL syntax', 'Entity and architecture', 'Libraries', 'Signals and variables', 'Concurrent statements'] },
+                    { title: 'Module 4: Digital Design', lessons: ['Combinatorial logic', 'Sequential logic', 'State machines', 'Pipelines', 'Optimization techniques'] },
+                    { title: 'Module 5: Advanced Topics', lessons: ['High-level synthesis', 'IP cores', 'Timing analysis', 'Power optimization', 'Debugging'] },
+                    { title: 'Module 6: Projects', lessons: ['Digital filters', 'Signal processors', 'Custom accelerators', 'Real-time processing', 'Production design'] }
+                ],
+                prerequisites: 'Digital logic and hardware design',
+                toolsRequired: 'Xilinx Vivado or Intel Quartus, FPGA board, Simulation tools',
+                certification: 'FPGA Design Expert Certificate'
+            },
+            'signal-processing': {
+                title: 'Signal Processing',
+                description: 'Digital and analog signal processing techniques for hardware applications.',
+                duration: '50 hours',
+                badge: 'Advanced',
+                rating: '4.6',
+                icon: 'fa-wave-square',
+                outcomes: ['Understand signal theory', 'Apply DSP techniques', 'Build signal processors', 'Optimize algorithms'],
+                curriculum: [
+                    { title: 'Module 1: Signal Fundamentals', lessons: ['Analog signals', 'Digital signals', 'Sampling theorem', 'Quantization', 'Aliasing'] },
+                    { title: 'Module 2: Fourier Analysis', lessons: ['Fourier series', 'Fourier transform', 'FFT algorithms', 'Frequency analysis', 'Spectral properties'] },
+                    { title: 'Module 3: Filters', lessons: ['Filter types', 'FIR filters', 'IIR filters', 'Filter design', 'Window functions'] },
+                    { title: 'Module 4: Advanced Techniques', lessons: ['Wavelets', 'Time-frequency analysis', 'Compression', 'Coding techniques', 'Adaptive processing'] },
+                    { title: 'Module 5: Implementation', lessons: ['DSP processors', 'FPGA implementation', 'Software optimization', 'Fixed-point arithmetic', 'Performance tuning'] },
+                    { title: 'Module 6: Applications', lessons: ['Audio processing', 'Image processing', 'Communication systems', 'Biomedical signals', 'Real-time systems'] }
+                ],
+                prerequisites: 'Mathematics, signal theory, and programming',
+                toolsRequired: 'MATLAB/Scilab, Python with SciPy, DSP tools',
+                certification: 'Signal Processing Certificate'
+            },
+            'constitutional-law': {
+                title: 'Constitutional Law Basics',
+                description: 'Understand the Constitution, fundamental rights, and governance principles.',
+                duration: '40 hours',
+                badge: 'Beginner',
+                rating: '4.8',
+                icon: 'fa-gavel',
+                outcomes: ['Understand constitutional framework', 'Learn fundamental rights', 'Understand sovereignty', 'Know governance structure'],
+                curriculum: [
+                    { title: 'Module 1: Constitution Basics', lessons: ['Constitutional history', 'Preamble', 'Fundamental rights', 'Fundamental duties', 'Directive principles'] },
+                    { title: 'Module 2: Framework of Government', lessons: ['Union government', 'State government', 'Local government', 'Division of powers', 'Checks and balances'] },
+                    { title: 'Module 3: Fundamental Rights', lessons: ['Right to equality', 'Right to freedom', 'Right to exploitation', 'Right to religious freedom', 'Cultural rights'] },
+                    { title: 'Module 4: Judicial System', lessons: ['Supreme Court', 'High Courts', 'District Courts', 'Judicial review', 'Writ jurisdiction'] },
+                    { title: 'Module 5: Electoral Process', lessons: ['Election commission', 'Voting process', 'Delimitation', 'Electoral disputes', 'Campaign regulations'] },
+                    { title: 'Module 6: Amendments and Reform', lessons: ['Constitutional amendments', 'Amendment procedures', 'Important amendments', 'Constitutional reforms', 'Case studies'] }
+                ],
+                prerequisites: 'No prior knowledge needed',
+                toolsRequired: 'Constitution text, Reference books, Case law databases',
+                certification: 'Constitutional Law Fundamentals Certificate'
+            },
+            'criminal-law': {
+                title: 'Criminal Law',
+                description: 'Study criminal offenses, punishments, and criminal procedure.',
+                duration: '45 hours',
+                badge: 'Intermediate',
+                rating: '4.7',
+                icon: 'fa-scale-balanced',
+                outcomes: ['Understand criminal offenses', 'Learn criminal procedure', 'Know punishment system', 'Analyze criminal cases'],
+                curriculum: [
+                    { title: 'Module 1: Criminal Law Fundamentals', lessons: ['Basic concepts', 'Actus reus and mens rea', 'Liability principles', 'Culpability', 'Defenses'] },
+                    { title: 'Module 2: Offenses Against Person', lessons: ['Murder', 'Culpable homicide', 'Rape and sexual offenses', 'Hurt and injury', 'Endangering life'] },
+                    { title: 'Module 3: Offenses Against Property', lessons: ['Theft', 'Robbery and dacoity', 'Criminal misappropriation', 'Cheating and fraud', 'Mischief'] },
+                    { title: 'Module 4: Public Safety Offenses', lessons: ['Forgery', 'Counterfeiting', 'Criminal intimidation', 'Rioting', 'Piracy and terrorism'] },
+                    { title: 'Module 5: Criminal Procedure', lessons: ['Investigation', 'Arrest and bail', 'Trial procedure', 'Evidence rules', 'Sentencing'] },
+                    { title: 'Module 6: Case Analysis', lessons: ['Landmark cases', 'Judicial interpretation', 'Recent trends', 'Procedural issues', 'Practical scenarios'] }
+                ],
+                prerequisites: 'Legal basics and constitutional knowledge',
+                toolsRequired: 'IPC text, Case law collections, Legal databases',
+                certification: 'Criminal Law Certificate'
+            },
+            'civil-law-contracts': {
+                title: 'Civil Law & Contracts',
+                description: 'Learn contract law, property rights, and civil procedures.',
+                duration: '40 hours',
+                badge: 'Intermediate',
+                rating: '4.8',
+                icon: 'fa-file-contract',
+                outcomes: ['Understand contract law', 'Learn property concepts', 'Know civil procedures', 'Analyze contracts'],
+                curriculum: [
+                    { title: 'Module 1: Contract Fundamentals', lessons: ['Definition and essentials', 'Offer and acceptance', 'Consideration', 'Capacity', 'Legality of objects'] },
+                    { title: 'Module 2: Contract Performance', lessons: ['Conditions and warranties', 'Performance and breach', 'Remedies', 'Indemnity', 'Guarantee'] },
+                    { title: 'Module 3: Special Contracts', lessons: ['Sale of goods', 'Bailment', 'Pledge', 'Agency', 'Partnership'] },
+                    { title: 'Module 4: Property Law', lessons: ['Ownership concepts', 'Transfer of property', 'Mortgages', 'Leases', 'Easements'] },
+                    { title: 'Module 5: Civil Procedure', lessons: ['Jurisdiction', 'Filing and pleadings', 'Evidence in civil cases', 'Discovery', 'Trial and judgment'] },
+                    { title: 'Module 6: Practical Application', lessons: ['Contract drafting', 'Case analysis', 'Dispute resolution', 'Arbitration', 'Recent judgments'] }
+                ],
+                prerequisites: 'Constitutional and legal basics',
+                toolsRequired: 'Legal texts, Contract templates, Case law databases',
+                certification: 'Civil Law and Contracts Certificate'
+            },
+            'corporate-law': {
+                title: 'Corporate Law',
+                description: 'Corporate governance, company law, and business regulations.',
+                duration: '50 hours',
+                badge: 'Advanced',
+                rating: '4.7',
+                icon: 'fa-building',
+                outcomes: ['Understand corporate structure', 'Learn company law', 'Know governance principles', 'Understand compliance'],
+                curriculum: [
+                    { title: 'Module 1: Company Fundamentals', lessons: ['Company types', 'Incorporation process', 'Memorandum and articles', 'Corporate personality', 'Lifting the veil'] },
+                    { title: 'Module 2: Governance Structure', lessons: ['Board of directors', 'Shareholders rights', 'General meetings', 'Powers and duties', 'Liabilities'] },
+                    { title: 'Module 3: Capital and Finance', lessons: ['Shares and debentures', 'Capital raising', 'Dividend policies', 'Borrowing powers', 'Financial disclosures'] },
+                    { title: 'Module 4: Mergers and Acquisitions', lessons: ['M&A process', 'Schemes of arrangement', 'Valuation', 'Due diligence', 'Integration'] },
+                    { title: 'Module 5: Compliance and Regulation', lessons: ['Corporate compliance', 'Statutory filings', 'Audit requirements', 'CSR', 'Risk management'] },
+                    { title: 'Module 6: Advanced Topics', lessons: ['Corporate restructuring', 'Insolvency', 'Takeover code', 'Listing regulations', 'Case studies'] }
+                ],
+                prerequisites: 'Civil and contract law knowledge',
+                toolsRequired: 'Companies Act, Corporate documents, Regulatory guidelines',
+                certification: 'Corporate Law Expert Certificate'
+            },
+            'intellectual-property': {
+                title: 'Intellectual Property Rights',
+                description: 'Patents, trademarks, copyrights, and intellectual property protection.',
+                duration: '35 hours',
+                badge: 'Intermediate',
+                rating: '4.8',
+                icon: 'fa-lightbulb',
+                outcomes: ['Understand IP concepts', 'Learn patent law', 'Know trademark and copyright', 'Protect IP rights'],
+                curriculum: [
+                    { title: 'Module 1: IP Fundamentals', lessons: ['Intellectual property concept', 'Types of IP', 'International frameworks', 'IP strategy', 'Enforcement'] },
+                    { title: 'Module 2: Patents', lessons: ['Patent eligibility', 'Patent search', 'Filing process', 'Patent examination', 'Patent maintenance'] },
+                    { title: 'Module 3: Trademarks', lessons: ['Trademark registration', 'Distinctiveness', 'Infringement', 'Domain names', 'Geographical indications'] },
+                    { title: 'Module 4: Copyright', lessons: ['Copyright protection', 'Types of works', 'Fair use', 'Digital rights', 'Copyright enforcement'] },
+                    { title: 'Module 5: Trade Secrets and Design', lessons: ['Trade secret protection', 'Design patents', 'Plant variety protection', 'Semiconductor IP', 'Licensing'] },
+                    { title: 'Module 6: Dispute Resolution', lessons: ['IP litigation', 'WIPO procedures', 'Infringement analysis', 'Damages', 'Case studies'] }
+                ],
+                prerequisites: 'Legal basics and constitutional knowledge',
+                toolsRequired: 'IP law texts, Patent databases, Trademark databases',
+                certification: 'Intellectual Property Rights Certificate'
+            },
+            'family-law': {
+                title: 'Family Law',
+                description: 'Marriage, divorce, inheritance, and family legal matters.',
+                duration: '38 hours',
+                badge: 'Intermediate',
+                rating: '4.7',
+                icon: 'fa-home',
+                outcomes: ['Understand family law', 'Learn marriage and divorce', 'Know succession law', 'Analyze family disputes'],
+                curriculum: [
+                    { title: 'Module 1: Marriage and Divorce', lessons: ['Marriage essentials', 'Divorce grounds', 'Maintenance', 'Guardianship', 'Adoption'] },
+                    { title: 'Module 2: Hindu Law', lessons: ['Joint family', 'Succession', 'Women property rights', 'Inheritance', 'Coparcenary'] },
+                    { title: 'Module 3: Religious Law', lessons: ['Islamic family law', 'Christian law', 'Parsi law', 'Secular laws', 'Dispute resolution'] },
+                    { title: 'Module 4: Inheritance and Succession', lessons: ['Succession laws', 'Testamentary succession', 'Intestate succession', 'Will execution', 'Probate'] },
+                    { title: 'Module 5: Children and Rights', lessons: ['Guardianship', 'Custody arrangements', 'Maintenance of children', 'Child protection', 'Adoption laws'] },
+                    { title: 'Module 6: Case Studies', lessons: ['Landmark judgments', 'Contemporary issues', 'Dispute resolution', 'Mediation', 'Practical scenarios'] }
+                ],
+                prerequisites: 'Legal and constitutional knowledge',
+                toolsRequired: 'Family law texts, Legal databases, Case law collections',
+                certification: 'Family Law Certificate'
+            },
+            'environmental-law': {
+                title: 'Environmental Law',
+                description: 'Environmental regulations, conservation laws, and sustainability.',
+                duration: '42 hours',
+                badge: 'Intermediate',
+                rating: '4.6',
+                icon: 'fa-leaf',
+                outcomes: ['Understand environmental law', 'Learn conservation principles', 'Know pollution control', 'Understand sustainability'],
+                curriculum: [
+                    { title: 'Module 1: Environmental Law Basics', lessons: ['Environmental movement', 'Legal framework', 'Constitutional provisions', 'International agreements', 'Principles'] },
+                    { title: 'Module 2: Pollution Control', lessons: ['Air pollution', 'Water pollution', 'Noise pollution', 'Standards and limits', 'Enforcement'] },
+                    { title: 'Module 3: Biodiversity', lessons: ['Wildlife protection', 'Forest conservation', 'Endangered species', 'Wetlands protection', 'Biodiversity Act'] },
+                    { title: 'Module 4: Climate and Energy', lessons: ['Climate action', 'Renewable energy', 'Carbon regulation', 'Energy efficiency', 'International protocols'] },
+                    { title: 'Module 5: Environmental Impact', lessons: ['EIA process', 'Case studies', 'Mitigation measures', 'Monitoring', 'Rehabilitation'] },
+                    { title: 'Module 6: Dispute Resolution', lessons: ['Green tribunal', 'Environmental litigation', 'Compensation', 'Remedies', 'Recent judgments'] }
+                ],
+                prerequisites: 'Legal basics and environmental awareness',
+                toolsRequired: 'Environmental law texts, Regulatory documents, Case law',
+                certification: 'Environmental Law Certificate'
+            },
+            'labour-law': {
+                title: 'Labour Law',
+                description: 'Employment rights, workplace regulations, and labor standards.',
+                duration: '40 hours',
+                badge: 'Intermediate',
+                rating: '4.8',
+                icon: 'fa-hard-hat',
+                outcomes: ['Understand labor laws', 'Know worker rights', 'Learn workplace regulations', 'Understand industrial relations'],
+                curriculum: [
+                    { title: 'Module 1: Labour Law Fundamentals', lessons: ['Employment relationship', 'Contract of employment', 'Worker classification', 'Rights and duties', 'Conditions of service'] },
+                    { title: 'Module 2: Working Conditions', lessons: ['Working hours', 'Wages and minimum wage', 'Rest periods', 'Holidays', 'Overtime regulations'] },
+                    { title: 'Module 3: Safety and Health', lessons: ['Occupational safety', 'Health standards', 'Hazard prevention', 'Accident procedures', 'Compensation'] },
+                    { title: 'Module 4: Termination and Disputes', lessons: ['Types of termination', 'Lay-off and retrenchment', 'Severance pay', 'Dispute settlement', 'Grievance procedures'] },
+                    { title: 'Module 5: Industrial Relations', lessons: ['Trade unions', 'Collective bargaining', 'Strike regulations', 'Lockout rules', 'Conciliation'] },
+                    { title: 'Module 6: Social Security', lessons: ['Provident fund', 'Gratuity', 'Insurance schemes', 'ESI', 'Welfare schemes'] }
+                ],
+                prerequisites: 'Legal basics',
+                toolsRequired: 'Labour law texts, Employment regulations, Case law databases',
+                certification: 'Labour Law Certificate'
+            },
+            'international-law': {
+                title: 'International Law',
+                description: 'Treaties, international relations, and cross-border legal issues.',
+                duration: '50 hours',
+                badge: 'Advanced',
+                rating: '4.7',
+                icon: 'fa-globe',
+                outcomes: ['Understand international law', 'Learn treaties and conventions', 'Know dispute resolution', 'Understand state relations'],
+                curriculum: [
+                    { title: 'Module 1: IL Fundamentals', lessons: ['Sources of IL', 'State and sovereignty', 'Legal personality', 'Treaty law', 'Customary law'] },
+                    { title: 'Module 2: State Relations', lessons: ['Diplomatic relations', 'Recognition', 'Immunity', 'Intervention', 'Neutrality'] },
+                    { title: 'Module 3: International Organizations', lessons: ['United Nations', 'Regional organizations', 'WHO', 'ILO', 'Specialized agencies'] },
+                    { title: 'Module 4: Law of the Sea', lessons: ['Maritime zones', 'Navigation rights', 'Seabed resources', 'Environmental protection', 'Piracy'] },
+                    { title: 'Module 5: Conflict of Laws', lessons: ['Choice of law', 'Jurisdiction', 'Recognition and enforcement', 'Arbitration', 'Forum shopping'] },
+                    { title: 'Module 6: Current Issues', lessons: ['International crimes', 'Human rights', 'Terrorism', 'Cyber warfare', 'Climate justice'] }
+                ],
+                prerequisites: 'Constitutional and legal knowledge',
+                toolsRequired: 'IL texts, UN documents, Treaty databases',
+                certification: 'International Law Certificate'
+            },
+            'cyber-law': {
+                title: 'Cyber Law',
+                description: 'Digital rights, data protection, and online legal issues.',
+                duration: '36 hours',
+                badge: 'Intermediate',
+                rating: '4.8',
+                icon: 'fa-shield-alt',
+                outcomes: ['Understand cyber law', 'Learn data protection', 'Know digital rights', 'Understand online offenses'],
+                curriculum: [
+                    { title: 'Module 1: Cyber Law Fundamentals', lessons: ['Digital assets', 'Online contracts', 'Electronic signatures', 'Digital evidence', 'Cyber governance'] },
+                    { title: 'Module 2: Data Protection', lessons: ['Privacy rights', 'Data collection', 'Consent requirements', 'GDPR basics', 'Data breach notification'] },
+                    { title: 'Module 3: Cyber Offenses', lessons: ['Hacking', 'Phishing', 'Identity theft', 'Cyberbullying', 'Revenge porn'] },
+                    { title: 'Module 4: E-Commerce', lessons: ['Online transactions', 'Consumer protection', 'Payment systems', 'Digital marketplaces', 'Liability'] },
+                    { title: 'Module 5: Intellectual Property', lessons: ['Online IP protection', 'Domain names', 'Website content', 'Digital rights', 'Cybersquatting'] },
+                    { title: 'Module 6: Enforcement and Remedies', lessons: ['Cyber police', 'Investigation process', 'Evidence handling', 'Prosecution', 'Case studies'] }
+                ],
+                prerequisites: 'Legal basics and IT awareness',
+                toolsRequired: 'Cyber law texts, IT Act sections, Case law databases',
+                certification: 'Cyber Law Certificate'
+            },
+            'world-history': {
+                title: 'World History',
+                description: 'Comprehensive world history from ancient to modern times.',
+                duration: '50 hours',
+                badge: 'Beginner',
+                rating: '4.8',
+                icon: 'fa-book-history',
+                outcomes: ['Understand world history', 'Learn historical events', 'Know major civilizations', 'Understand historical impact'],
+                curriculum: [
+                    { title: 'Module 1: Ancient World', lessons: ['Mesopotamia', 'Egypt', 'Indus Valley', 'Greece', 'Rome', 'China'] },
+                    { title: 'Module 2: Medieval Period', lessons: ['Islamic civilization', 'European Middle Ages', 'African kingdoms', 'Asian empires', 'Americas'] },
+                    { title: 'Module 3: Renaissance and Exploration', lessons: ['Renaissance beginning', 'Age of exploration', 'World trade', 'Colonial powers', 'Scientific revolution'] },
+                    { title: 'Module 4: Industrial and Revolutionary Era', lessons: ['Industrial revolution', 'American revolution', 'French revolution', 'Nationalism', 'Enlightenment'] },
+                    { title: 'Module 5: 19th-20th Century', lessons: ['Imperialism', 'World War I', 'Interwar period', 'World War II', 'Cold War'] },
+                    { title: 'Module 6: Modern Era', lessons: ['Decolonization', 'Post-war world', 'Globalization', 'Contemporary issues', 'Future trends'] }
+                ],
+                prerequisites: 'No prior knowledge needed',
+                toolsRequired: 'History texts, Maps, Documentary references',
+                certification: 'World History Certificate'
+            },
+            'indian-geography': {
+                title: 'Indian Geography',
+                description: 'Study Indian states, capitals, climate, and geographical features.',
+                duration: '35 hours',
+                badge: 'Beginner',
+                rating: '4.7',
+                icon: 'fa-map',
+                outcomes: ['Know Indian geography', 'Learn state facts', 'Understand climate zones', 'Know geographical features'],
+                curriculum: [
+                    { title: 'Module 1: India Overview', lessons: ['Location and boundaries', 'Area and population', 'Physiography', 'Borders', 'Union territories'] },
+                    { title: 'Module 2: Regional Geography', lessons: ['Northern plains', 'Deccan plateau', 'Coastal regions', 'Mountains', 'Island territories'] },
+                    { title: 'Module 3: States and Capitals', lessons: ['All 28 states', 'Union territories', 'Capitals and major cities', 'State boundaries', 'Administrative divisions'] },
+                    { title: 'Module 4: Climate and Weather', lessons: ['Monsoon patterns', 'Climate zones', 'Rainfall distribution', 'Seasonal variations', 'Climate change'] },
+                    { title: 'Module 5: Natural Resources', lessons: ['Forests and vegetation', 'Mineral resources', 'Water resources', 'Soil types', 'Agriculture zones'] },
+                    { title: 'Module 6: Advanced Topics', lessons: ['Urban geography', 'Strategic geography', 'Demographics', 'Economic geography', 'Case studies'] }
+                ],
+                prerequisites: 'No prior knowledge needed',
+                toolsRequired: 'Maps, Reference texts, Online resources',
+                certification: 'Indian Geography Certificate'
+            },
+            'world-geography': {
+                title: 'World Geography',
+                description: 'Continents, countries, capitals, and global geographical knowledge.',
+                duration: '45 hours',
+                badge: 'Beginner',
+                rating: '4.8',
+                icon: 'fa-globe',
+                outcomes: ['Understand world geography', 'Learn countries and capitals', 'Know continents', 'Understand global patterns'],
+                curriculum: [
+                    { title: 'Module 1: Earth and Maps', lessons: ['Latitude and longitude', 'Map projections', 'GPS and GIS', 'Scale and distance', 'Time zones'] },
+                    { title: 'Module 2: Continents and Oceans', lessons: ['Asia', 'Africa', 'Europe', 'Americas', 'Oceania', 'Polar regions', 'World oceans'] },
+                    { title: 'Module 3: Countries and Capitals', lessons: ['Country classification', 'All countries and capitals', 'Boundaries', 'Disputes', 'Microstates'] },
+                    { title: 'Module 4: Climate and Biomes', lessons: ['Climate classification', 'Tropical regions', 'Temperate zones', 'Arid areas', 'Biome distribution'] },
+                    { title: 'Module 5: Natural Resources', lessons: ['Energy resources', 'Mineral distribution', 'Agricultural zones', 'Biodiversity hotspots', 'Conservation areas'] },
+                    { title: 'Module 6: Global Issues', lessons: ['Population and migration', 'Urbanization', 'Climate change', 'Geopolitics', 'Sustainable development'] }
+                ],
+                prerequisites: 'No prior knowledge needed',
+                toolsRequired: 'World maps, Reference texts, Atlases',
+                certification: 'World Geography Certificate'
+            },
+            'current-affairs': {
+                title: 'Current Affairs 2024',
+                description: 'Latest national and international news and current events.',
+                duration: '40 hours',
+                badge: 'Intermediate',
+                rating: '4.9',
+                icon: 'fa-newspaper',
+                outcomes: ['Stay updated with current events', 'Understand global issues', 'Analyze news critically', 'Learn event analysis'],
+                curriculum: [
+                    { title: 'Module 1: Global Politics', lessons: ['International relations', 'Diplomatic developments', 'UN activities', 'Regional conflicts', 'Peace initiatives'] },
+                    { title: 'Module 2: National News', lessons: ['Government policies', 'Political developments', 'Administrative decisions', 'Elections', 'Legislation'] },
+                    { title: 'Module 3: Economy and Finance', lessons: ['Economic data', 'Market trends', 'Trade developments', 'Monetary policy', 'Stock market'] },
+                    { title: 'Module 4: Science and Technology', lessons: ['Research breakthroughs', 'Technology launches', 'Space missions', 'Innovation news', 'Awards'] },
+                    { title: 'Module 5: Sports and Culture', lessons: ['Major sporting events', 'Olympic games', 'Cultural festivals', 'Entertainment', 'Arts and literature'] },
+                    { title: 'Module 6: Analysis Skills', lessons: ['News analysis', 'Connecting events', 'Impact assessment', 'Opinion writing', 'Mock interviews'] }
+                ],
+                prerequisites: 'No prior knowledge needed',
+                toolsRequired: 'News websites, Current affair magazines, Online sources',
+                certification: 'Current Affairs Certificate'
+            },
+            'indian-polity': {
+                title: 'Indian Polity',
+                description: 'Indian Constitution, government structure, and political system.',
+                duration: '40 hours',
+                badge: 'Beginner',
+                rating: '4.8',
+                icon: 'fa-landmark',
+                outcomes: ['Understand Indian political system', 'Learn Constitution', 'Know government functions', 'Understand electoral system'],
+                curriculum: [
+                    { title: 'Module 1: Constitutional Framework', lessons: ['Constitution overview', 'Preamble', 'Fundamental rights', 'Part III to IV', 'Directive principles'] },
+                    { title: 'Module 2: Legislative System', lessons: ['Lok Sabha', 'Rajya Sabha', 'Legislative process', 'Parliamentary privileges', 'Sessions'] },
+                    { title: 'Module 3: Executive System', lessons: ['Presidency', 'Prime Minister', 'Cabinet', 'Civil service', 'Executive functions'] },
+                    { title: 'Module 4: Judicial System', lessons: ['Supreme Court', 'High Courts', 'Judiciary role', 'Judicial review', 'Landmark cases'] },
+                    { title: 'Module 5: Federal Structure', lessons: ['Division of powers', 'Union and states', 'Concurrent list', 'State autonomy', 'Federalism'] },
+                    { title: 'Module 6: Elections and Amendments', lessons: ['Election commission', 'Voting process', 'Electoral reforms', 'Constitutional amendments', 'Recent changes'] }
+                ],
+                prerequisites: 'No prior knowledge needed',
+                toolsRequired: 'Constitution text, Reference books, Case law',
+                certification: 'Indian Polity Certificate'
+            },
+            'world-politics': {
+                title: 'World Politics',
+                description: 'International relations, diplomacy, and global politics.',
+                duration: '45 hours',
+                badge: 'Intermediate',
+                rating: '4.7',
+                icon: 'fa-handshake',
+                outcomes: ['Understand international relations', 'Learn diplomacy', 'Know global conflicts', 'Understand geopolitics'],
+                curriculum: [
+                    { title: 'Module 1: International Relations', lessons: ['IR theory', 'Realism', 'Liberalism', 'Constructivism', 'Global system'] },
+                    { title: 'Module 2: Diplomacy and Negotiation', lessons: ['Diplomatic relations', 'Treaties and protocols', 'Negotiation strategies', 'Consensus building', 'Summit talks'] },
+                    { title: 'Module 3: Major Powers', lessons: ['USA', 'China', 'Russia', 'India', 'European powers', 'Power dynamics'] },
+                    { title: 'Module 4: Global Issues', lessons: ['Terrorism', 'Cyber threats', 'Nuclear proliferation', 'Pandemics', 'Climate change', 'Inequality'] },
+                    { title: 'Module 5: Regional Conflicts', lessons: ['Middle East', 'South Asia', 'East Asia', 'Africa', 'Latin America', 'Europe'] },
+                    { title: 'Module 6: Institutions and Cooperation', lessons: ['United Nations', 'Regional organizations', 'Trade agreements', 'Alliances', 'Future order'] }
+                ],
+                prerequisites: 'General knowledge about world politics',
+                toolsRequired: 'Political analysis texts, News sources, Reference materials',
+                certification: 'World Politics Certificate'
+            },
+            'ancient-indian-history': {
+                title: 'Ancient Indian History',
+                description: 'Mauryan, Mughal, and ancient kingdoms of India.',
+                duration: '50 hours',
+                badge: 'Intermediate',
+                rating: '4.8',
+                icon: 'fa-scroll',
+                outcomes: ['Understand ancient Indian history', 'Learn major dynasties', 'Know cultural achievements', 'Understand political evolution'],
+                curriculum: [
+                    { title: 'Module 1: Vedic Period', lessons: ['Vedic civilization', 'Rigveda to Atharvaveda', 'Vedic society', 'Development', 'Later Vedic period'] },
+                    { title: 'Module 2: Mauryan Empire', lessons: ['Chandragupta', 'Ashoka', 'Administration', 'Extent', 'Decline', 'Art and culture'] },
+                    { title: 'Module 3: Classical Period', lessons: ['Gupta Empire', 'Harsha', 'Regional kingdoms', 'Administration', 'Golden age'] },
+                    { title: 'Module 4: Medieval Period', lessons: ['Rajput kingdoms', 'Islamic rulers', 'Delhi Sultanate', 'Mughal Empire', 'Portuguese and Europeans'] },
+                    { title: 'Module 5: Mughal Era', lessons: ['Babar', 'Akbar', 'Jahangir', 'Shah Jahan', 'Aurangzeb', 'Decline'] },
+                    { title: 'Module 6: Cultural Heritage', lessons: ['Architecture', 'Literature and arts', 'Science and technology', 'Religious movements', 'Social structure'] }
+                ],
+                prerequisites: 'General history awareness',
+                toolsRequired: 'History texts, Maps, Reference materials',
+                certification: 'Ancient Indian History Certificate'
+            },
+            'sports-olympics': {
+                title: 'Sports & Olympics',
+                description: 'International sports, Olympic games, and sports records.',
+                duration: '25 hours',
+                badge: 'Beginner',
+                rating: '4.6',
+                icon: 'fa-medal',
+                outcomes: ['Learn Olympic history', 'Know sports organizations', 'Learn world records', 'Understand sports governance'],
+                curriculum: [
+                    { title: 'Module 1: Olympic History', lessons: ['Ancient Olympics', 'Modern Olympics', 'Olympic movement', 'IOC', 'Olympic philosophy'] },
+                    { title: 'Module 2: Summer Olympics', lessons: ['Sports covered', 'Medalists', 'Records', 'Venues', 'Notable moments'] },
+                    { title: 'Module 3: Winter Olympics', lessons: ['Winter sports', 'Medalists', 'Records', 'Venues', 'Memorable events'] },
+                    { title: 'Module 4: World Records', lessons: ['Track and field', 'Swimming', 'Weightlifting', 'Badminton', 'Chess', 'Other sports'] },
+                    { title: 'Module 5: Sports Organizations', lessons: ['International federations', 'National associations', 'Anti-doping', 'Sports law', 'Governance'] },
+                    { title: 'Module 6: Indian Sports', lessons: ['Indian athletes', 'Sportspersons achievements', 'Medal records', 'Rising stars', 'Sports policy'] }
+                ],
+                prerequisites: 'No prior knowledge needed',
+                toolsRequired: 'Sports databases, Olympic websites, Reference materials',
+                certification: 'Sports and Olympics Certificate'
+            },
+            'science-discovery': {
+                title: 'Science & Discovery',
+                description: 'Great scientific discoveries and contributions of famous scientists.',
+                duration: '40 hours',
+                badge: 'Beginner',
+                rating: '4.8',
+                icon: 'fa-flask',
+                outcomes: ['Know great scientists', 'Understand discoveries', 'Learn scientific breakthroughs', 'Understand impact on society'],
+                curriculum: [
+                    { title: 'Module 1: Physics Revolution', lessons: ['Newton', 'Einstein', 'Quantum mechanics', 'Relativity', 'Modern physics'] },
+                    { title: 'Module 2: Chemistry Discoveries', lessons: ['Mendeleev', 'Periodic table', 'Atomic theory', 'Chemical bonds', 'Reactions'] },
+                    { title: 'Module 3: Biology and Medicine', lessons: ['Darwin', 'Genetics', 'Vaccination', 'Antibiotics', 'Modern medicine'] },
+                    { title: 'Module 4: Tech Innovations', lessons: ['Electricity', 'Telegraph', 'Radio', 'Television', 'Computing'] },
+                    { title: 'Module 5: Space Exploration', lessons: ['Astronomy', 'Space travel', 'Moon landing', 'Satellites', 'Future missions'] },
+                    { title: 'Module 6: Contemporary Science', lessons: ['AI and robotics', 'Biotechnology', 'Nanotechnology', 'Renewable energy', 'Emerging fields'] }
+                ],
+                prerequisites: 'No prior knowledge needed',
+                toolsRequired: 'Science texts, Documentaries, Reference materials',
+                certification: 'Science and Discovery Certificate'
+            },
+            'world-culture-heritage': {
+                title: 'World Culture & Heritage',
+                description: 'UNESCO heritage sites, cultural practices, and world monuments.',
+                duration: '35 hours',
+                badge: 'Intermediate',
+                rating: '4.7',
+                icon: 'fa-landmark',
+                outcomes: ['Know UNESCO sites', 'Understand cultural diversity', 'Learn heritage preservation', 'Understand monuments'],
+                curriculum: [
+                    { title: 'Module 1: Heritage Concept', lessons: ['UNESCO criteria', 'Heritage sites', 'Protection', 'Preservation', 'Challenge'] },
+                    { title: 'Module 2: Architectural Marvels', lessons: ['Pyramids', 'Taj Mahal', 'Great Wall', 'Colosseum', 'Angkor Wat'] },
+                    { title: 'Module 3: Cultural Sites', lessons: ['Sacred sites', 'Archaeological sites', 'Route heritage', 'Cultural landscapes', 'Living cultures'] },
+                    { title: 'Module 4: Indian Heritage', lessons: ['Temple architecture', 'Mughal monuments', 'Forts and palaces', 'Sacred sites', 'Living practices'] },
+                    { title: 'Module 5: World Cultures', lessons: ['African traditions', 'Asian practices', 'European heritage', 'American cultures', 'Indigenous peoples'] },
+                    { title: 'Module 6: Modern Challenges', lessons: ['Conservation', 'Climate impact', 'Tourism pressure', 'Cultural change', 'Sustainable tourism'] }
+                ],
+                prerequisites: 'No prior knowledge needed',
+                toolsRequired: 'UNESCO websites, Travel guides, Reference materials',
+                certification: 'World Culture and Heritage Certificate'
+            },
+            'space-astronomy': {
+                title: 'Space & Astronomy',
+                description: 'Solar system, stars, planets, and space exploration.',
+                duration: '30 hours',
+                badge: 'Beginner',
+                rating: '4.8',
+                icon: 'fa-star',
+                outcomes: ['Understand solar system', 'Learn about planets', 'Know space missions', 'Understand astrobiology'],
+                curriculum: [
+                    { title: 'Module 1: Astronomy Basics', lessons: ['Universe scale', 'Celestial mechanics', 'Constellations', 'Observation tools', 'Light years'] },
+                    { title: 'Module 2: Solar System', lessons: ['Sun', 'Planets', 'Moons', 'Asteroids', 'Comets', 'Kuiper belt'] },
+                    { title: 'Module 3: Stars and Galaxies', lessons: ['Star properties', 'Star lifecycle', 'Milky Way', 'Galaxies', 'Clusters'] },
+                    { title: 'Module 4: Space Exploration', lessons: ['Space programs', 'Satellites', 'Rovers', 'Moon missions', 'Mars exploration'] },
+                    { title: 'Module 5: Black Holes and Phenomena', lessons: ['Black holes', 'Neutron stars', 'Supernovae', 'Pulsars', 'Gravitational waves'] },
+                    { title: 'Module 6: Astrobiology', lessons: ['Habitable zone', 'Exoplanets', 'Search for life', 'Future exploration', 'Space colonization'] }
+                ],
+                prerequisites: 'No prior knowledge needed',
+                toolsRequired: 'Telescopes, Planetarium software, Reference materials',
+                certification: 'Space and Astronomy Certificate'
+            },
+            'economics-101': {
+                title: 'Economics 101',
+                description: 'Basic economics, market systems, and economic principles.',
+                duration: '42 hours',
+                badge: 'Intermediate',
+                rating: '4.7',
+                icon: 'fa-chart-line',
+                outcomes: ['Understand economic principles', 'Learn market systems', 'Know GDP and inflation', 'Understand business cycles'],
+                curriculum: [
+                    { title: 'Module 1: Economic Fundamentals', lessons: ['Scarcity and choice', 'Production possibility', 'Economic systems', 'GDP and growth', 'Development indicators'] },
+                    { title: 'Module 2: Microeconomics', lessons: ['Demand and supply', 'Price mechanism', 'Elasticity', 'Consumer behavior', 'Producer theory'] },
+                    { title: 'Module 3: Macroeconomics', lessons: ['National Income', 'Employment', 'Inflation', 'Monetary policy', 'Fiscal policy'] },
+                    { title: 'Module 4: Market Structures', lessons: ['Perfect competition', 'Monopoly', 'Oligopoly', 'Monopolistic competition', 'Market failure'] },
+                    { title: 'Module 5: International Economics', lessons: ['International trade', 'Exchange rates', 'Balance of payments', 'Trade agreements', 'Globalization'] },
+                    { title: 'Module 6: Indian Economy', lessons: ['Indian economic structure', 'Liberalization', 'Growth factors', 'Challenges', 'Future prospects'] }
+                ],
+                prerequisites: 'No prior knowledge needed',
+                toolsRequired: 'Economics texts, Data sources, Reference materials',
+                certification: 'Economics Fundamentals Certificate'
+            },
+            'indian-symbols': {
+                title: 'Indian National Symbols',
+                description: 'National anthem, emblem, flag, and symbols of India.',
+                duration: '15 hours',
+                badge: 'Beginner',
+                rating: '4.9',
+                icon: 'fa-flag-india',
+                outcomes: ['Know Indian symbols', 'Understand national pride', 'Learn constitution basis', 'Understanding significance'],
+                curriculum: [
+                    { title: 'Module 1: Tricolor Flag', lessons: ['Flag history', 'Flag colors', 'Ashoka chakra', 'Flag rules', 'Hoisting procedures'] },
+                    { title: 'Module 2: National Anthem', lessons: ['Anthem text', 'Composer', 'History', 'Protocol', 'Significance'] },
+                    { title: 'Module 3: Emblem', lessons: ['Emblem design', 'Lion capital', 'Script', 'Meaning', 'Official use'] },
+                    { title: 'Module 4: Other Symbols', lessons: ['National song', 'National sport', 'National bird', 'National animal', 'National flower'] },
+                    { title: 'Module 5: Cultural Symbols', lessons: ['Ancient symbols', 'Hindu significance', 'Modern interpretation', 'Global recognition', 'Pride'] },
+                    { title: 'Module 6: Constitutional Basis', lessons: ['Articles related', 'Constitutional mandate', 'Respect for symbols', 'Legal provisions', 'Amendments'] }
+                ],
+                prerequisites: 'No prior knowledge needed',
+                toolsRequired: 'Constitution text, Historical references, Documentary resources',
+                certification: 'Indian National Symbols Certificate'
+            },
+            'awards-recognition': {
+                title: 'Awards & Recognition',
+                description: 'Nobel Prize, Bharat Ratna, and major international awards.',
+                duration: '20 hours',
+                badge: 'Beginner',
+                rating: '4.8',
+                icon: 'fa-trophy',
+                outcomes: ['Know major world awards', 'Learn about recipients', 'Understand significance', 'Know Indian awardees'],
+                curriculum: [
+                    { title: 'Module 1: Nobel Prizes', lessons: ['Nobel history', 'Prize categories', 'Nobel physics', 'Nobel chemistry', 'Nobel medicine and literature'] },
+                    { title: 'Module 2: Indian Nobel Laureates', lessons: ['Tagore', 'CV Raman', 'Homi Bhabha', 'Green Revolution', 'Contemporary awardees'] },
+                    { title: 'Module 3: Bharat Ratna', lessons: ['Award criteria', 'Recipients list', 'First Awardee', 'Recent winners', 'Significance'] },
+                    { title: 'Module 4: Military and Civilian Awards', lessons: ['Paramvir Chakra', 'Ashoka Chakra', 'Padma awards', 'National awards', 'Categories'] },
+                    { title: 'Module 5: International Awards', lessons: ['Oscars', 'Grammy', 'World Film Festival', 'Sports awards', 'Literature awards'] },
+                    { title: 'Module 6: Recognition Systems', lessons: ['Award process', 'Nomination criteria', 'Jury selection', 'Transparency', 'Controversy'] }
+                ],
+                prerequisites: 'No prior knowledge needed',
+                toolsRequired: 'Award databases, Biography materials, Reference sources',
+                certification: 'Awards and Recognition Certificate'
+            },
+            'world-organizations': {
+                title: 'World Organizations',
+                description: 'UN, NATO, World Bank, IMF, and international organizations.',
+                duration: '35 hours',
+                badge: 'Intermediate',
+                rating: '4.7',
+                icon: 'fa-building',
+                outcomes: ['Know international organizations', 'Understand functions', 'Learn membership', 'Understand global governance'],
+                curriculum: [
+                    { title: 'Module 1: United Nations', lessons: ['UN history', 'UN structure', 'Security Council', 'General Assembly', 'Specialized agencies'] },
+                    { title: 'Module 2: NATO and Military', lessons: ['NATO formation', 'Member countries', 'NATO operations', 'WTO', 'Peacekeeping forces'] },
+                    { title: 'Module 3: Economic Organizations', lessons: ['World Bank', 'IMF', 'ADB', 'WTO', 'Trade blocs'] },
+                    { title: 'Module 4: Regional Organizations', lessons: ['EU', 'ASEAN', 'African Union', 'OPEC', 'BRICS'] },
+                    { title: 'Module 5: Specialized Agencies', lessons: ['WHO', 'UNESCO', 'ILO', 'UNHCR', 'UNICEF'] },
+                    { title: 'Module 6: India and Global Bodies', lessons: ['UN member', 'SC seat', 'Organization membership', 'Participation', 'Future role'] }
+                ],
+                prerequisites: 'General knowledge of international affairs',
+                toolsRequired: 'Organization websites, Charter documents, Reference materials',
+                certification: 'World Organizations Certificate'
+            },
+            'environmental-science': {
+                title: 'Environmental Science Basics',
+                description: 'Ecosystem, biosphere, and environmental principles.',
+                duration: '40 hours',
+                badge: 'Beginner',
+                rating: '4.8',
+                icon: 'fa-leaf',
+                outcomes: ['Understand ecosystems', 'Learn environmental cycles', 'Know pollution impact', 'Understand human impact'],
+                curriculum: [
+                    { title: 'Module 1: Environmental Foundations', lessons: ['Environment concept', 'Biosphere layers', 'Energy flow', 'Nutrient cycling', 'Trophic levels'] },
+                    { title: 'Module 2: Ecosystems', lessons: ['Biotic and abiotic', 'Biodiversity', 'Ecosystem services', 'Biomes', 'Habitats'] },
+                    { title: 'Module 3: Climate System', lessons: ['Climate formation', 'Weather vs climate', 'Climate zones', 'Seasonal patterns', 'Atmospheric processes'] },
+                    { title: 'Module 4: Water and Soil', lessons: ['Hydrological cycle', 'Water resource', 'Soil formation', 'Soil properties', 'Soil conservation'] },
+                    { title: 'Module 5: Human Impact', lessons: ['Resource use', 'Pollution sources', 'Habitat loss', 'Climate change', 'Unsustainability'] },
+                    { title: 'Module 6: Conservation', lessons: ['Protected areas', 'Wildlife management', 'Restoration', 'Sustainable practices', 'Green initiatives'] }
+                ],
+                prerequisites: 'No prior knowledge needed',
+                toolsRequired: 'Environmental texts, Maps, Video resources',
+                certification: 'Environmental Science Certificate'
+            },
+            'climate-change': {
+                title: 'Climate Change & Global Warming',
+                description: 'Climate science, greenhouse effect, and mitigation strategies.',
+                duration: '45 hours',
+                badge: 'Intermediate',
+                rating: '4.8',
+                icon: 'fa-temperature-hot',
+                outcomes: ['Understand climate science', 'Learn global warming evidence', 'Know impact on ecosystems', 'Understand mitigation strategies'],
+                curriculum: [
+                    { title: 'Module 1: Climate Science', lessons: ['Greenhouse effect', 'GHG gases', 'Radiative forcing', 'Climate sensitivity', 'Temperature records'] },
+                    { title: 'Module 2: Climate Evidence', lessons: ['Ice cores', 'Tree rings', 'Sea level rise', 'Arctic melting', 'Observational data'] },
+                    { title: 'Module 3: Climate Impacts', lessons: ['Extreme weather', 'Ocean impacts', 'Terrestrial ecosystems', 'Agriculture effect', 'Human health'] },
+                    { title: 'Module 4: Climate Models', lessons: ['Model types', 'Projections', 'Uncertainty', 'Regional impacts', 'Scenarios'] },
+                    { title: 'Module 5: Mitigation Strategies', lessons: ['Renewable energy', 'Efficiency improvements', 'Carbon capture', 'Policies', 'International agreements'] },
+                    { title: 'Module 6: Adaptation and Actions', lessons: ['Adaptation strategies', 'Resilience building', 'Individual actions', 'Corporate responsibility', 'Future outlook'] }
+                ],
+                prerequisites: 'Basic environmental awareness',
+                toolsRequired: 'Climate data, Research papers, IPCC reports',
+                certification: 'Climate Change Certificate'
+            },
+            'biodiversity-conservation': {
+                title: 'Biodiversity & Conservation',
+                description: 'Species diversity, endangered species, and conservation efforts.',
+                duration: '42 hours',
+                badge: 'Intermediate',
+                rating: '4.7',
+                icon: 'fa-trees',
+                outcomes: ['Understand biodiversity', 'Know endangered species', 'Learn conservation strategies', 'Understand extinction risk'],
+                curriculum: [
+                    { title: 'Module 1: Biodiversity Concept', lessons: ['Species diversity', 'Genetic diversity', 'Ecosystem diversity', 'Hotspots', 'Endemism'] },
+                    { title: 'Module 2: Taxonomy', lessons: ['Kingdom classification', 'Plants and animals', 'Microorganisms', 'Evolutionary tree', 'Speciation'] },
+                    { title: 'Module 3: Threatened Species', lessons: ['IUCN Red List', 'Endangered species', 'Critically endangered', 'India species', 'Global status'] },
+                    { title: 'Module 4: Extinction Causes', lessons: ['Habitat loss', 'Pollution', 'Hunting and poaching', 'Invasive species', 'Climate change'] },
+                    { title: 'Module 5: Conservation Strategies', lessons: ['Protected areas', 'Wildlife sanctuaries', 'Breeding programs', 'Legal protection', 'Community involvement'] },
+                    { title: 'Module 6: India Conservation', lessons: ['Indian biodiversity', 'Project Tiger', 'Elephant corridors', 'Marine reserves', 'Recent initiatives'] }
+                ],
+                prerequisites: 'Environmental science basics',
+                toolsRequired: 'IUCN databases, Conservation research, Reference materials',
+                certification: 'Biodiversity and Conservation Certificate'
+            },
+            'pollution-control': {
+                title: 'Pollution Control',
+                description: 'Air, water, soil pollution causes, effects, and prevention.',
+                duration: '40 hours',
+                badge: 'Intermediate',
+                rating: '4.7',
+                icon: 'fa-smog',
+                outcomes: ['Understand pollution types', 'Learn health effects', 'Know control measures', 'Understand regulations'],
+                curriculum: [
+                    { title: 'Module 1: Air Pollution', lessons: ['Pollutants', 'Sources', 'Health effects', 'Air quality index', 'Indoor air quality'] },
+                    { title: 'Module 2: Water Pollution', lessons: ['Water pollutants', 'Point and nonpoint sources', 'Aquatic impact', 'Drinking water', 'Wastewater treatment'] },
+                    { title: 'Module 3: Soil and Noise', lessons: ['Soil contaminants', 'Soil degradation', 'Noise sources', 'Sound levels', 'Health impacts'] },
+                    { title: 'Module 4: Control Technologies', lessons: ['Air purification', 'Water treatment', 'Waste management', 'Industrial controls', 'Emission standards'] },
+                    { title: 'Module 5: Regulations', lessons: ['Air Act', 'Water Act', 'Pollution board', 'Standards', 'Penalties'] },
+                    { title: 'Module 6: Implementation', lessons: ['Industrial compliance', 'Monitoring', 'Reporting', 'Best practices', 'Success stories'] }
+                ],
+                prerequisites: 'Environmental science basics',
+                toolsRequired: 'Monitoring data, Regulatory documents, Technical materials',
+                certification: 'Pollution Control Certificate'
+            },
+            'renewable-energy': {
+                title: 'Renewable Energy',
+                description: 'Solar, wind, hydro, and sustainable energy solutions.',
+                duration: '45 hours',
+                badge: 'Intermediate',
+                rating: '4.8',
+                icon: 'fa-sun',
+                outcomes: ['Understand renewable technologies', 'Learn energy generation', 'Know implementation', 'Understand sustainability'],
+                curriculum: [
+                    { title: 'Module 1: Energy Basics', lessons: ['Energy types', 'Consumption patterns', 'Energy transition', 'Fossil fuels', 'Renewable potential'] },
+                    { title: 'Module 2: Solar Energy', lessons: ['Solar radiation', 'Photovoltaics', 'Solar thermal', 'System design', 'Installation'] },
+                    { title: 'Module 3: Wind Energy', lessons: ['Wind resource', 'Wind turbines', 'Farm design', 'Grid integration', 'Offshore wind'] },
+                    { title: 'Module 4: Hydro and Other', lessons: ['Hydropower', 'Geothermal', 'Tidal and wave', 'Biomass', 'Hydrogen energy'] },
+                    { title: 'Module 5: Energy Storage', lessons: ['Battery systems', 'Thermal storage', 'Mechanical storage', 'Smart grids', 'Grid stability'] },
+                    { title: 'Module 6: Implementation and Policy', lessons: ['Cost analysis', 'Incentives', 'Power policies', 'Global initiatives', 'India renewable targets'] }
+                ],
+                prerequisites: 'Physics and energy basics',
+                toolsRequired: 'Technical manuals, Design software, Resource assessment tools',
+                certification: 'Renewable Energy Certificate'
+            },
+            'waste-management': {
+                title: 'Waste Management',
+                description: 'Waste disposal, recycling, and circular economy principles.',
+                duration: '30 hours',
+                badge: 'Beginner',
+                rating: '4.6',
+                icon: 'fa-recycle',
+                outcomes: ['Understand waste types', 'Learn disposal methods', 'Know recycling', 'Understand circular economy'],
+                curriculum: [
+                    { title: 'Module 1: Waste Fundamentals', lessons: ['Waste generation', 'Waste types', 'Characteristics', 'Hazardous waste', 'E-waste'] },
+                    { title: 'Module 2: Waste Disposal', lessons: ['Landfilling', 'Incineration', 'Composting', 'Anaerobic digestion', 'Pyrolysis'] },
+                    { title: 'Module 3: Recycling', lessons: ['Recycling process', 'Materials recovery', 'Plastic recycling', 'Metal recycling', 'Glass and paper'] },
+                    { title: 'Module 4: Circular Economy', lessons: ['Circular model', 'Reduce reuse recycle', 'Design for environment', 'Producer responsibility', 'Zero waste'] },
+                    { title: 'Module 5: Special Wastes', lessons: ['Medical waste', 'Industrial waste', 'Construction waste', 'Agricultural waste', 'Handling'] },
+                    { title: 'Module 6: Management Systems', lessons: ['SWM plans', 'Community programs', 'Technology', 'Cost analysis', 'Success models'] }
+                ],
+                prerequisites: 'No prior knowledge needed',
+                toolsRequired: 'Waste management texts, Case studies, Reference materials',
+                certification: 'Waste Management Certificate'
+            },
+            'water-resources': {
+                title: 'Water Resources',
+                description: 'Water cycle, conservation, and sustainable water management.',
+                duration: '38 hours',
+                badge: 'Intermediate',
+                rating: '4.7',
+                icon: 'fa-water',
+                outcomes: ['Understand water resources', 'Learn conservation', 'Know management strategies', 'Understand water security'],
+                curriculum: [
+                    { title: 'Module 1: Water Cycle', lessons: ['Hydrological cycle', 'Precipitation', 'Evaporation', 'Runoff', 'Groundwater'] },
+                    { title: 'Module 2: Water Resources', lessons: ['Surface water', 'Groundwater', 'Freshwater sources', 'Saline water', 'Ice and snow'] },
+                    { title: 'Module 3: Water Availability', lessons: ['Global distribution', 'Regional variations', 'Seasonal changes', 'Climate impact', 'Projections'] },
+                    { title: 'Module 4: Water Demand', lessons: ['Agriculture', 'Industry', 'Domestic use', 'Competition', 'Efficiency'] },
+                    { title: 'Module 5: Conservation Strategies', lessons: ['Water harvesting', 'Drip irrigation', 'Water reuse', 'Pollution prevention', 'Protection'] },
+                    { title: 'Module 6: Management and Policy', lessons: ['Water governance', 'Interstate allocation', 'Transboundary waters', 'River treaties', 'Future water security'] }
+                ],
+                prerequisites: 'Environmental science basics',
+                toolsRequired: 'Water data, Hydrological models, Reference materials',
+                certification: 'Water Resources Certificate'
+            },
+            'sustainable-development': {
+                title: 'Sustainable Development',
+                description: 'SDGs, sustainable practices, and green development.',
+                duration: '50 hours',
+                badge: 'Advanced',
+                rating: '4.8',
+                icon: 'fa-globe-asia',
+                outcomes: ['Understand SDGs', 'Learn sustainable practices', 'Know green development', 'Understand implementation'],
+                curriculum: [
+                    { title: 'Module 1: SDG Framework', lessons: ['The 17 SDGs', 'Goals and targets', 'Indicators', 'Integration', 'Leave no one behind'] },
+                    { title: 'Module 2: Economic Sustainability', lessons: ['Inclusive growth', 'Decent work', 'Economic development', 'Innovation', 'Infrastructure'] },
+                    { title: 'Module 3: Social Sustainability', lessons: ['Poverty elimination', 'Health and education', 'Gender equality', 'Social inclusion', 'Justice'] },
+                    { title: 'Module 4: Environmental Sustainability', lessons: ['Climate action', 'Biodiversity', 'Land management', 'Ocean conservation', 'Resource management'] },
+                    { title: 'Module 5: Implementation Tools', lessons: ['Sustainable practices', 'Green technologies', 'Governance', 'Finance mechanisms', 'Partnerships'] },
+                    { title: 'Module 6: Monitoring and Evaluation', lessons: ['SDG tracking', 'Progress assessment', 'Data sources', 'Challenges', 'Future prospects'] }
+                ],
+                prerequisites: 'Environmental and development awareness',
+                toolsRequired: 'UN SDG resources, Report databases, Technical materials',
+                certification: 'Sustainable Development Expert Certificate'
+            },
+            'urban-ecology': {
+                title: 'Urban Ecology',
+                description: 'Urban ecosystems, green cities, and environmental planning.',
+                duration: '40 hours',
+                badge: 'Intermediate',
+                rating: '4.7',
+                icon: 'fa-city',
+                outcomes: ['Understand urban ecosystems', 'Learn green city planning', 'Know urban agriculture', 'Understand environmental challenges'],
+                curriculum: [
+                    { title: 'Module 1: Urban Ecosystems', lessons: ['Urban environment', 'Urban heat island', 'Urban biodiversity', 'Wildlife in cities', 'Ecological networks'] },
+                    { title: 'Module 2: Green Spaces', lessons: ['Parks and gardens', 'Green roofs', 'Vertical gardens', 'Street trees', 'Urban forests'] },
+                    { title: 'Module 3: Water Management', lessons: ['Urban water cycle', 'Stormwater management', 'Watershed', 'Water pollution', 'Conservation'] },
+                    { title: 'Module 4: Urban Agriculture', lessons: ['Community gardens', 'Rooftop farming', 'Aquaponics', 'Vertical farming', 'Food security'] },
+                    { title: 'Module 5: Green City Planning', lessons: ['Sustainable design', 'Public transport', 'Walkability', 'Mixed-use development', 'Green building'] },
+                    { title: 'Module 6: Case Studies', lessons: ['Global examples', 'Indian cities', 'Success factors', 'Implementation', 'Future cities'] }
+                ],
+                prerequisites: 'Environmental science and urban awareness',
+                toolsRequired: 'Urban planning texts, City maps, Case studies',
+                certification: 'Urban Ecology Certificate'
+            },
+            'communication-skills': {
+                title: 'Communication Skills',
+                description: 'Improve verbal and written communication for professional success.',
+                duration: '25 hours',
+                badge: 'Beginner',
+                rating: '4.6',
+                icon: 'fa-comments',
+                outcomes: ['Master communication basics', 'Learn presentation skills', 'Improve writing', 'Enhance professional interaction'],
+                curriculum: [
+                    { title: 'Module 1: Communication Fundamentals', lessons: ['Communication process', 'Verbal communication', 'Nonverbal communication', 'Active listening', 'Feedback'] },
+                    { title: 'Module 2: Written Communication', lessons: ['Business writing', 'Email etiquette', 'Report writing', 'Clarity and structure', 'Grammar and style'] },
+                    { title: 'Module 3: Presentation Skills', lessons: ['Presentation planning', 'Slide design', 'Delivery techniques', 'Audience engagement', 'Confidence building'] },
+                    { title: 'Module 4: Interpersonal Communication', lessons: ['Empathy', 'Conflict resolution', 'Negotiation basics', 'Influence and persuasion', 'Building relationships'] },
+                    { title: 'Module 5: Digital Communication', lessons: ['Video conferencing', 'Virtual presentation', 'Digital etiquette', 'Social media communication', 'Remote collaboration'] },
+                    { title: 'Module 6: Practice and Application', lessons: ['Presentation practice', 'Writing exercises', 'Mock interviews', 'Real-world scenarios', 'Continuous improvement'] }
+                ],
+                prerequisites: 'No prior knowledge needed',
+                toolsRequired: 'Communication texts, Presentation tools, Recording software',
+                certification: 'Communication Skills Certificate'
+            },
+            'leadership-teamwork': {
+                title: 'Leadership & Teamwork',
+                description: 'Develop leadership qualities and master team collaboration.',
+                duration: '30 hours',
+                badge: 'Intermediate',
+                rating: '4.7',
+                icon: 'fa-handshake',
+                outcomes: ['Develop leadership qualities', 'Master team dynamics', 'Learn conflict resolution', 'Build high-performing teams'],
+                curriculum: [
+                    { title: 'Module 1: Leadership Fundamentals', lessons: ['Leadership styles', 'Traits and behaviors', 'Self-awareness', 'Vision and mission', 'Motivation'] },
+                    { title: 'Module 2: Team Dynamics', lessons: ['Team formation', 'Roles and responsibilities', 'Psychological safety', 'Trust building', 'Cohesion'] },
+                    { title: 'Module 3: Decision Making', lessons: ['Types of decisions', 'Decision-making process', 'Problem solving', 'Critical thinking', 'Ethical decisions'] },
+                    { title: 'Module 4: Conflict Resolution', lessons: ['Conflict causes', 'Conflict styles', 'Negotiation', 'Mediation', 'Resolution strategies'] },
+                    { title: 'Module 5: Performance Management', lessons: ['Performance setting', 'Feedback', 'Coaching', 'Development', 'Evaluation'] },
+                    { title: 'Module 6: Leadership Development', lessons: ['Self-leadership', 'Emotional intelligence', 'Adaptability', 'Continuous learning', 'Mentoring'] }
+                ],
+                prerequisites: 'No prior knowledge needed',
+                toolsRequired: 'Leadership books, Case studies, Assessment tools',
+                certification: 'Leadership and Teamwork Certificate'
+            },
+            'time-management': {
+                title: 'Time Management',
+                description: 'Learn effective techniques to manage your time and boost productivity.',
+                duration: '20 hours',
+                badge: 'Beginner',
+                rating: '4.8',
+                icon: 'fa-brain',
+                outcomes: ['Manage time effectively', 'Boost productivity', 'Reduce procrastination', 'Achieve goals'],
+                curriculum: [
+                    { title: 'Module 1: Time Management Basics', lessons: ['Time analysis', 'Priority setting', 'Planning', 'Scheduling', 'Time blocks'] },
+                    { title: 'Module 2: Productivity Techniques', lessons: ['Pomodoro technique', 'Time boxing', 'GTD method', 'Kanban', 'Energy management'] },
+                    { title: 'Module 3: Overcoming Obstacles', lessons: ['Procrastination', 'Distractions', 'Multitasking myth', 'Perfectionism', 'Overload'] },
+                    { title: 'Module 4: Digital Tools', lessons: ['Task management apps', 'Calendar tools', 'Automation', 'Email management', 'Notification control'] },
+                    { title: 'Module 5: Work-Life Balance', lessons: ['Boundaries', 'Rest and recovery', 'Burnout prevention', 'Health and wellness', 'Values alignment'] },
+                    { title: 'Module 6: Implementation', lessons: ['Personal system', 'Routines and habits', 'Tracking progress', 'Continuous improvement', 'Lifestyle design'] }
+                ],
+                prerequisites: 'No prior knowledge needed',
+                toolsRequired: 'Productivity apps, Planning tools, Reference materials',
+                certification: 'Time Management Certificate'
+            },
+            'emotional-intelligence': {
+                title: 'Emotional Intelligence',
+                description: 'Understanding emotions and improving interpersonal relationships.',
+                duration: '28 hours',
+                badge: 'Intermediate',
+                rating: '4.7',
+                icon: 'fa-heart',
+                outcomes: ['Develop emotional awareness', 'Improve relationships', 'Manage emotions effectively', 'Build social skills'],
+                curriculum: [
+                    { title: 'Module 1: EI Fundamentals', lessons: ['EI concept', 'Four domains', 'Self-awareness', 'EI vs IQ', 'Brain science'] },
+                    { title: 'Module 2: Self-Awareness', lessons: ['Emotions recognition', 'Triggers', 'Patterns', 'Strengths and weaknesses', 'Self-assessment'] },
+                    { title: 'Module 3: Self-Management', lessons: ['Emotional regulation', 'Stress management', 'Resilience', 'Motivation', 'Growth mindset'] },
+                    { title: 'Module 4: Social Awareness', lessons: ['Empathy', 'Perspective taking', 'Social cues', 'Cultural sensitivity', 'Organizational awareness'] },
+                    { title: 'Module 5: Relationship Management', lessons: ['Communication', 'Influence', 'Conflict resolution', 'Collaboration', 'Inspiration'] },
+                    { title: 'Module 6: Application', lessons: ['Personal growth', 'Career success', 'Leadership', 'Team effectiveness', 'Life satisfaction'] }
+                ],
+                prerequisites: 'No prior knowledge needed',
+                toolsRequired: 'EI texts, Self-assessment tools, Coaching materials',
+                certification: 'Emotional Intelligence Certificate'
+            },
+            'critical-thinking': {
+                title: 'Critical Thinking',
+                description: 'Problem-solving and analytical thinking skills.',
+                duration: '32 hours',
+                badge: 'Intermediate',
+                rating: '4.8',
+                icon: 'fa-lightbulb',
+                outcomes: ['Develop critical thinking', 'Master problem-solving', 'Learn analytical skills', 'Make better decisions'],
+                curriculum: [
+                    { title: 'Module 1: CT Fundamentals', lessons: ['Critical thinking concept', 'Importance', 'Skills development', 'Logic basics', 'Reasoning types'] },
+                    { title: 'Module 2: Logical Reasoning', lessons: ['Deductive reasoning', 'Inductive reasoning', 'Analogical reasoning', 'Fallacies', 'Arguments analysis'] },
+                    { title: 'Module 3: Problem Solving', lessons: ['Problem definition', 'Analysis', 'Solution generation', 'Evaluation', 'Implementation'] },
+                    { title: 'Module 4: Information Evaluation', lessons: ['Source credibility', 'Bias detection', 'Fact checking', 'Evidence assessment', 'Assumptions'] },
+                    { title: 'Module 5: Decision Making', lessons: ['Decision frameworks', 'Trade-offs', 'Risk assessment', 'Uncertainty handling', 'Ethical considerations'] },
+                    { title: 'Module 6: Application and Practice', lessons: ['Case analysis', 'Real-world problems', 'Policy evaluation', 'Project thinking', 'Continuous improvement'] }
+                ],
+                prerequisites: 'No prior knowledge needed',
+                toolsRequired: 'Logic texts, Problem sets, Analytical tools',
+                certification: 'Critical Thinking Certificate'
+            },
+            'presentation-skills': {
+                title: 'Presentation Skills',
+                description: 'Master public speaking and presentation techniques.',
+                duration: '22 hours',
+                badge: 'Beginner',
+                rating: '4.7',
+                icon: 'fa-presentation',
+                outcomes: ['Master presentation design', 'Improve public speaking', 'Engage audiences', 'Build confidence'],
+                curriculum: [
+                    { title: 'Module 1: Presentation Basics', lessons: ['Presentation types', 'Audience analysis', 'Content structure', 'Key message', 'Objective setting'] },
+                    { title: 'Module 2: Content Development', lessons: ['Research and data', 'Story telling', 'Examples and case studies', 'Statistics', 'Slide content'] },
+                    { title: 'Module 3: Slide Design', lessons: ['Design principles', 'Layout', 'Colors and fonts', 'Images and charts', 'Animation'] },
+                    { title: 'Module 4: Delivery Techniques', lessons: ['Voice modulation', 'Body language', 'Eye contact', 'Pacing', 'Confidence'] },
+                    { title: 'Module 5: Audience Engagement', lessons: ['Interaction techniques', 'Q&A handling', 'Managing difficult audiences', 'Feedback', 'Participation'] },
+                    { title: 'Module 6: Practice and Feedback', lessons: ['Rehearsal techniques', 'Recording and review', 'Feedback incorporation', 'Continuous improvement', 'Presentation events'] }
+                ],
+                prerequisites: 'No prior knowledge needed',
+                toolsRequired: 'Presentation software, Video recorder, Feedback forms',
+                certification: 'Presentation Skills Certificate'
+            },
+            'negotiation-skills': {
+                title: 'Negotiation Skills',
+                description: 'Win-win negotiations and conflict resolution.',
+                duration: '35 hours',
+                badge: 'Advanced',
+                rating: '4.8',
+                icon: 'fa-handshake',
+                outcomes: ['Master negotiation techniques', 'Learn conflict resolution', 'Build win-win outcomes', 'Improve persuasion'],
+                curriculum: [
+                    { title: 'Module 1: Negotiation Fundamentals', lessons: ['Negotiation concept', 'Types of negotiation', 'Negotiators roles', 'Styles', 'Cultural differences'] },
+                    { title: 'Module 2: Preparation', lessons: ['Information gathering', 'BATNA development', 'Interests vs positions', 'Target setting', 'Strategy development'] },
+                    { title: 'Module 3: Negotiation Process', lessons: ['Opening', 'Information exchange', 'Proposal and counter', 'Give and take', 'Closure'] },
+                    { title: 'Module 4: Tactics and Strategies', lessons: ['Anchoring', 'Concessions', 'Deadlock breaking', 'Pressure management', 'Ethical tactics'] },
+                    { title: 'Module 5: Difficult Situations', lessons: ['Aggressive negotiators', 'Stalled negotiations', 'Multiple parties', 'Cultural barriers', 'Emotions'] },
+                    { title: 'Module 6: Advanced Topics', lessons: ['Integrative negotiation', 'Mediation', 'Team negotiation', 'Online negotiation', 'Case studies'] }
+                ],
+                prerequisites: 'Communication and interpersonal skills',
+                toolsRequired: 'Negotiation texts, Case studies, Simulation tools',
+                certification: 'Negotiation Skills Expert Certificate'
+            },
+            'python-data-science': {
+                title: 'Python for Data Science',
+                description: 'Python libraries: NumPy, Pandas for data analysis.',
+                duration: '45 hours',
+                badge: 'Beginner',
+                rating: '4.9',
+                icon: 'fa-python',
+                outcomes: ['Master NumPy and Pandas', 'Analyze data efficiently', 'Create data pipelines', 'Visualize insights'],
+                curriculum: [
+                    { title: 'Module 1: Python for Data Science', lessons: ['Python setup', 'Jupyter notebooks', 'Libraries overview', 'Data types', 'Environment setup'] },
+                    { title: 'Module 2: NumPy Essentials', lessons: ['Arrays creation', 'Array operations', 'Mathematical operations', 'Broadcasting', 'File I/O'] },
+                    { title: 'Module 3: Pandas Fundamentals', lessons: ['DataFrames', 'Series', 'Data loading', 'Data cleaning', 'Data manipulation'] },
+                    { title: 'Module 4: Data Exploration', lessons: ['Descriptive statistics', 'Data profiling', 'Missing data', 'Outlier detection', 'Data quality'] },
+                    { title: 'Module 5: Data Transformation', lessons: ['Filtering', 'Grouping', 'Aggregation', 'Pivoting', 'Reshaping'] },
+                    { title: 'Module 6: Real Projects', lessons: ['E-commerce analysis', 'Financial data', 'Healthcare data', 'Report generation', 'End-to-end project'] }
+                ],
+                prerequisites: 'Python basics',
+                toolsRequired: 'Python, Jupyter, NumPy, Pandas, Matplotlib',
+                certification: 'Python for Data Science Certificate'
+            },
+            'machine-learning': {
+                title: 'Machine Learning Basics',
+                description: 'Supervised and unsupervised learning algorithms.',
+                duration: '50 hours',
+                badge: 'Intermediate',
+                rating: '4.8',
+                icon: 'fa-brain',
+                outcomes: ['Understand ML algorithms', 'Build predictive models', 'Learn supervised learning', 'Understand unsupervised learning'],
+                curriculum: [
+                    { title: 'Module 1: ML Fundamentals', lessons: ['ML concept', 'Types of learning', 'Supervised vs unsupervised', 'Training and testing', 'Overfitting'] },
+                    { title: 'Module 2: Supervised Learning', lessons: ['Linear regression', 'Logistic regression', 'Decision trees', 'Random forests', 'SVM'] },
+                    { title: 'Module 3: Unsupervised Learning', lessons: ['Clustering basics', 'K-means', 'Hierarchical clustering', 'Dimensionality reduction', 'PCA'] },
+                    { title: 'Module 4: Model Evaluation', lessons: ['Metrics', 'Cross-validation', 'Confusion matrix', 'ROC curve', 'Model selection'] },
+                    { title: 'Module 5: Feature Engineering', lessons: ['Feature selection', 'Feature scaling', 'Handle missing data', 'Encoding', 'Interaction terms'] },
+                    { title: 'Module 6: Real Applications', lessons: ['Classification problems', 'Regression problems', 'Clustering analysis', 'Real-world projects', 'Deployment basics'] }
+                ],
+                prerequisites: 'Python and statistics basics',
+                toolsRequired: 'Python, scikit-learn, Jupyter, Pandas',
+                certification: 'Machine Learning Certificate'
+            },
+            'deep-learning': {
+                title: 'Deep Learning',
+                description: 'Neural networks, CNN, RNN, and deep learning frameworks.',
+                duration: '60 hours',
+                badge: 'Advanced',
+                rating: '4.8',
+                icon: 'fa-neural-network',
+                outcomes: ['Understand neural networks', 'Learn CNN and RNN', 'Master deep learning frameworks', 'Build deep learning models'],
+                curriculum: [
+                    { title: 'Module 1: Neural Networks Basics', lessons: ['Perceptron', 'Activation functions', 'Loss functions', 'Backpropagation', 'Optimization'] },
+                    { title: 'Module 2: Feedforward Networks', lessons: ['Network architecture', 'Hidden layers', 'Initialization', 'Training dynamics', 'Regularization'] },
+                    { title: 'Module 3: CNNs for Images', lessons: ['Convolution operation', 'Pooling', 'Convolutional layers', 'Image classification', 'Transfer learning'] },
+                    { title: 'Module 4: RNNs for Sequences', lessons: ['Sequence modeling', 'LSTM', 'GRU', 'Sequence to sequence', 'Attention mechanism'] },
+                    { title: 'Module 5: Deep Learning Frameworks', lessons: ['TensorFlow basics', 'Keras API', 'PyTorch', 'Model building', 'Training loop'] },
+                    { title: 'Module 6: Advanced Applications', lessons: ['Computer vision', 'NLP', 'Generative models', 'Deployment', 'Real-world projects'] }
+                ],
+                prerequisites: 'Machine learning and Python advanced',
+                toolsRequired: 'TensorFlow/PyTorch, Jupyter, GPU (optional), CUDA',
+                certification: 'Deep Learning Expert Certificate'
+            },
+            'data-visualization': {
+                title: 'Data Visualization',
+                description: 'Matplotlib, Seaborn, and Tableau for visualizations.',
+                duration: '30 hours',
+                badge: 'Beginner',
+                rating: '4.7',
+                icon: 'fa-chart-bar',
+                outcomes: ['Master visualization libraries', 'Create effective charts', 'Tell stories with data', 'Use Tableau professionally'],
+                curriculum: [
+                    { title: 'Module 1: Visualization Fundamentals', lessons: ['Chart types', 'Color theory', 'Design principles', 'Dos and don\'ts', 'Audience consideration'] },
+                    { title: 'Module 2: Matplotlib', lessons: ['Basic plots', 'Customization', 'Subplots', 'Annotations', 'Saving figures'] },
+                    { title: 'Module 3: Seaborn Advanced', lessons: ['Statistical plots', 'Multi-plot grids', 'Color palettes', 'Figure aesthetics', 'Complex visualizations'] },
+                    { title: 'Module 4: Interactive Visualizations', lessons: ['Plotly', 'Bokeh', 'Interactive features', 'Dashboards', 'Web integration'] },
+                    { title: 'Module 5: Tableau Professional', lessons: ['Tableau interface', 'Data connection', 'Calculations', 'Dashboards', 'Publishing'] },
+                    { title: 'Module 6: Real Projects', lessons: ['Business dashboards', 'Data storytelling', 'Report creation', 'Presentation prep', 'Portfolio projects'] }
+                ],
+                prerequisites: 'Python basics and data analysis',
+                toolsRequired: 'Python, Matplotlib, Seaborn, Tableau (trial), Jupyter',
+                certification: 'Data Visualization Certificate'
+            },
+            'statistics-data-science': {
+                title: 'Statistics for Data Science',
+                description: 'Probability, regression, and statistical analysis.',
+                duration: '40 hours',
+                badge: 'Intermediate',
+                rating: '4.8',
+                icon: 'fa-chart-line',
+                outcomes: ['Master probability theory', 'Learn statistical methods', 'Understand hypothesis testing', 'Apply regression analysis'],
+                curriculum: [
+                    { title: 'Module 1: Probability Basics', lessons: ['Probability theory', 'Distributions', 'Conditional probability', 'Bayes theorem', 'Law of large numbers'] },
+                    { title: 'Module 2: Descriptive Statistics', lessons: ['Mean and median', 'Variance and std dev', 'Skewness and kurtosis', 'Correlation', 'Data visualization'] },
+                    { title: 'Module 3: Inferential Statistics', lessons: ['Sampling', 'Confidence intervals', 'Hypothesis testing', 'T-tests', 'ANOVA'] },
+                    { title: 'Module 4: Regression Analysis', lessons: ['Linear regression', 'Multiple regression', 'Logistic regression', 'Model diagnostics', 'Predictions'] },
+                    { title: 'Module 5: Advanced Techniques', lessons: ['Time series', 'Survival analysis', 'Bayesian statistics', 'Experimental design', 'Power analysis'] },
+                    { title: 'Module 6: Applications', lessons: ['A/B testing', 'Clinical trials', 'Survey analysis', 'Quality control', 'Real projects'] }
+                ],
+                prerequisites: 'Mathematics and Python basics',
+                toolsRequired: 'Python, SciPy, NumPy, R (optional), Jupyter',
+                certification: 'Statistics for Data Science Certificate'
+            },
+            'ai-nlp': {
+                title: 'AI & NLP',
+                description: 'Natural Language Processing and AI applications.',
+                duration: '55 hours',
+                badge: 'Advanced',
+                rating: '4.8',
+                icon: 'fa-comment-dots',
+                outcomes: ['Understand NLP concepts', 'Learn language models', 'Build NLP applications', 'Master text processing'],
+                curriculum: [
+                    { title: 'Module 1: NLP Fundamentals', lessons: ['Language processing', 'Tokenization', 'Lemmatization', 'POS tagging', 'Named entity recognition'] },
+                    { title: 'Module 2: Text Features', lessons: ['Bag of words', 'TF-IDF', 'Word embeddings', 'Word2Vec', 'GloVe and FastText'] },
+                    { title: 'Module 3: NLP Algorithms', lessons: ['Text classification', 'Sentiment analysis', 'Topic modeling', 'Clustering', 'Text similarity'] },
+                    { title: 'Module 4: Deep Learning for NLP', lessons: ['RNNs for text', 'LSTM', 'Attention mechanisms', 'Transformers', 'BERT'] },
+                    { title: 'Module 5: Language Models', lessons: ['GPT', 'Fine-tuning', 'Transfer learning', 'Few-shot learning', 'Prompt engineering'] },
+                    { title: 'Module 6: AI Applications', lessons: ['Chatbots', 'Machine translation', 'Question answering', 'Summarization', 'Deployment'] }
+                ],
+                prerequisites: 'Deep learning and Python advanced',
+                toolsRequired: 'NLTK, SpaCy, PyTorch, Transformers library, Jupyter',
+                certification: 'AI & NLP Expert Certificate'
+            },
+            'big-data': {
+                title: 'Big Data Analytics',
+                description: 'Hadoop, Spark, and big data technologies.',
+                duration: '55 hours',
+                badge: 'Advanced',
+                rating: '4.7',
+                icon: 'fa-database',
+                outcomes: ['Understand big data concepts', 'Learn Hadoop and Spark', 'Process large datasets', 'Build scalable pipelines'],
+                curriculum: [
+                    { title: 'Module 1: Big Data Fundamentals', lessons: ['Big data concepts', '3Vs of big data', 'Data sources', 'Challenges', 'Technologies'] },
+                    { title: 'Module 2: Hadoop Ecosystem', lessons: ['HDFS', 'MapReduce', 'Hadoop architecture', 'Cluster setup', 'Data processing'] },
+                    { title: 'Module 3: Apache Spark', lessons: ['Spark overview', 'RDDs', 'DataFrames', 'SQL', 'Performance tuning'] },
+                    { title: 'Module 4: Distributed Computing', lessons: ['Parallel processing', 'Data partitioning', 'Shuffle and sort', 'Fault tolerance', 'Optimization'] },
+                    { title: 'Module 5: Data Pipeline', lessons: ['ETL process', 'Data ingestion', 'Stream processing', 'Workflow orchestration', 'Quality assurance'] },
+                    { title: 'Module 6: Real Applications', lessons: ['Log analysis', 'Real-time analytics', 'Recommendation systems', 'Deployment', 'Cloud platforms'] }
+                ],
+                prerequisites: 'Distributed systems and programming knowledge',
+                toolsRequired: 'Hadoop, Spark, Scala/Python, Hive, Kafka',
+                certification: 'Big Data Analytics Certificate'
+            },
+            'predictive-modeling': {
+                title: 'Predictive Modeling',
+                description: 'Build predictive models and forecasting solutions.',
+                duration: '50 hours',
+                badge: 'Advanced',
+                rating: '4.8',
+                icon: 'fa-crystal-ball',
+                outcomes: ['Build predictive models', 'Master forecasting', 'Learn model selection', 'Optimize predictions'],
+                curriculum: [
+                    { title: 'Module 1: Predictive Modeling Basics', lessons: ['Prediction concept', 'Model types', 'Training process', 'Validation', 'Generalization'] },
+                    { title: 'Module 2: Regression Models', lessons: ['Linear regression', 'Polynomial', 'Ridge and Lasso', 'Elastic net', 'Model comparison'] },
+                    { title: 'Module 3: Classification Models', lessons: ['Logistic regression', 'Decision trees', 'Ensemble methods', 'SVM', 'Naive Bayes'] },
+                    { title: 'Module 4: Ensemble Techniques', lessons: ['Bagging', 'Boosting', 'Stacking', 'Voting', 'Advanced ensembles'] },
+                    { title: 'Module 5: Forecasting', lessons: ['Time series basics', 'ARIMA', 'Seasonal models', 'LSTM forecasting', 'Ensemble forecasting'] },
+                    { title: 'Module 6: Production Deployment', lessons: ['Model serialization', 'Model serving', 'API creation', 'Monitoring', 'Retraining strategies'] }
+                ],
+                prerequisites: 'Machine learning and statistics',
+                toolsRequired: 'Python, scikit-learn, XGBoost, statsmodels, Flask/FastAPI',
+                certification: 'Predictive Modeling Certificate'
+            },
+            'computer-vision': {
+                title: 'Computer Vision',
+                description: 'Image processing, object detection, and face recognition.',
+                duration: '55 hours',
+                badge: 'Advanced',
+                rating: '4.7',
+                icon: 'fa-eye',
+                outcomes: ['Master image processing', 'Learn object detection', 'Implement face recognition', 'Build vision applications'],
+                curriculum: [
+                    { title: 'Module 1: Image Processing', lessons: ['Image basics', 'Filters', 'Edge detection', 'Color spaces', 'Morphological operations'] },
+                    { title: 'Module 2: Feature Detection', lessons: ['Corner detection', 'Edge detection', 'SIFT and SURF', 'Feature matching', 'Image descriptors'] },
+                    { title: 'Module 3: Object Detection', lessons: ['R-CNN', 'YOLO', 'SSD', 'Faster R-CNN', 'Model comparison'] },
+                    { title: 'Module 4: Classification and Segmentation', lessons: ['Image classification', 'Semantic segmentation', 'Instance segmentation', 'FCN', 'U-Net'] },
+                    { title: 'Module 5: Face and Advanced', lessons: ['Face detection', 'Face recognition', 'Face alignment', 'Emotion detection', 'GAN applications'] },
+                    { title: 'Module 6: Real Applications', lessons: ['Security systems', 'Medical imaging', 'Autonomous vehicles', 'Retail analytics', 'Deployment'] }
+                ],
+                prerequisites: 'Deep learning and Python advanced',
+                toolsRequired: 'OpenCV, PyTorch, TensorFlow, CUDA, Jupyter',
+                certification: 'Computer Vision Expert Certificate'
+            },
+            'time-series': {
+                title: 'Time Series Analysis',
+                description: 'Analyze and forecast time-dependent data.',
+                duration: '40 hours',
+                badge: 'Intermediate',
+                rating: '4.8',
+                icon: 'fa-chart-area',
+                outcomes: ['Understand time series', 'Learn forecasting', 'Apply ARIMA models', 'Build time series pipelines'],
+                curriculum: [
+                    { title: 'Module 1: Time Series Fundamentals', lessons: ['Time series concept', 'Components', 'Stationarity', 'Autocorrelation', 'Trend and seasonality'] },
+                    { title: 'Module 2: Exploratory Analysis', lessons: ['Time plots', 'Autocorrelation plots', 'Decomposition', 'Seasonal patterns', 'Anomalies'] },
+                    { title: 'Module 3: Classical Methods', lessons: ['Moving average', 'Exponential smoothing', 'Holt-Winters', 'ARIMA', 'SARIMA'] },
+                    { title: 'Module 4: Advanced Techniques', lessons: ['VAR models', 'GARCH models', 'State space models', 'Kalman filter', 'Bayesian methods'] },
+                    { title: 'Module 5: Deep Learning for TS', lessons: ['LSTM models', 'CNN-LSTM hybrid', 'Attention mechanisms', 'Transformers', 'Sequence to sequence'] },
+                    { title: 'Module 6: Applications', lessons: ['Stock price forecasting', 'Demand forecasting', 'Anomaly detection', 'Real-time forecasting', 'Production deployment'] }
+                ],
+                prerequisites: 'Statistics and Python advanced',
+                toolsRequired: 'Python, statsmodels, PyTorch, Jupyter, TensorFlow',
+                certification: 'Time Series Analysis Certificate'
+            },
+            'sql-data-analysis': {
+                title: 'SQL for Data Analysis',
+                description: 'Advanced SQL querying and data manipulation.',
+                duration: '35 hours',
+                badge: 'Beginner',
+                rating: '4.9',
+                icon: 'fa-database',
+                outcomes: ['Master advanced SQL', 'Perform complex queries', 'Optimize SQL', 'Extract insights from data'],
+                curriculum: [
+                    { title: 'Module 1: SQL Review', lessons: ['SELECT basics', 'WHERE filtering', 'ORDER BY sorting', 'Aggregate functions', 'Basic operations'] },
+                    { title: 'Module 2: Multiple Tables', lessons: ['INNER JOIN', 'LEFT JOIN', 'RIGHT JOIN', 'FULL JOIN', 'Self JOINs'] },
+                    { title: 'Module 3: Advanced Queries', lessons: ['Subqueries', 'CTEs', 'Window functions', 'Recursive queries', 'Complex logic'] },
+                    { title: 'Module 4: Data Transformation', lessons: ['CASE statements', 'String functions', 'Date functions', 'Aggregations', 'Pivoting'] },
+                    { title: 'Module 5: Performance', lessons: ['Index usage', 'Query execution plans', 'Optimization', 'Partitioning', 'Best practices'] },
+                    { title: 'Module 6: Analysis Projects', lessons: ['Business analytics', 'Customer analysis', 'Sales reports', 'Cohort analysis', 'Real datasets'] }
+                ],
+                prerequisites: 'SQL basics and database knowledge',
+                toolsRequired: 'SQL database (PostgreSQL/MySQL), Query tools, Jupyter',
+                certification: 'SQL Data Analysis Certificate'
+            },
+            'aptitude-reasoning': {
+                title: 'Aptitude & Reasoning',
+                description: 'Logical reasoning and quantitative skills for placements.',
+                duration: '60 hours',
+                badge: 'Intensive',
+                rating: '4.9',
+                icon: 'fa-calculator',
+                outcomes: ['Master logical reasoning', 'Learn quantitative skills', 'Improve speed and accuracy', 'Pass aptitude tests'],
+                curriculum: [
+                    { title: 'Module 1: Logical Reasoning', lessons: ['Syllogism', 'Analogy', 'Classification', 'Series and patterns', 'Odd one out'] },
+                    { title: 'Module 2: Quantitative Aptitude', lessons: ['Number systems', 'Arithmetic', 'Algebra', 'Geometry', 'Mensuration'] },
+                    { title: 'Module 3: Data Interpretation', lessons: ['Tables', 'Graphs', 'Pie charts', 'Bar graphs', 'Data analysis'] },
+                    { title: 'Module 4: Problem Solving', lessons: ['Time and work', 'Time and distance', 'Profit and loss', 'Percentages', 'Ratio and proportion'] },
+                    { title: 'Module 5: Advanced Topics', lessons: ['Probability', 'Permutation combination', 'Logical puzzles', 'Blood relations', 'Direction sense'] },
+                    { title: 'Module 6: Practice and Exams', lessons: ['Mock tests', 'Speed practice', 'Error analysis', 'Strategy', 'Real exam simulation'] }
+                ],
+                prerequisites: 'Class 12 mathematics',
+                toolsRequired: 'Practice materials, Mock test platforms, Timer',
+                certification: 'Aptitude and Reasoning Mastery Certificate'
+            },
+            'interview-preparation': {
+                title: 'Interview Preparation',
+                description: 'Technical and HR interviews with mock sessions.',
+                duration: '35 hours',
+                badge: 'Intensive',
+                rating: '4.8',
+                icon: 'fa-person-booth',
+                outcomes: ['Ace technical interviews', 'Master HR rounds', 'Practice mock interviews', 'Get placement ready'],
+                curriculum: [
+                    { title: 'Module 1: Interview Basics', lessons: ['Interview types', 'Process overview', 'Preparation timeline', 'Common mistakes', 'Psychology'] },
+                    { title: 'Module 2: Technical Interview', lessons: ['Coding questions', 'Data structures', 'Algorithms', 'System design', 'Explanation skills'] },
+                    { title: 'Module 3: HR Interview', lessons: ['Common HR questions', 'Behavioral questions', 'STAR method', 'Conflict resolution', 'Storytelling'] },
+                    { title: 'Module 4: Company Specific', lessons: ['Research company', 'Role requirements', 'Industry knowledge', 'Key players', 'Culture fit'] },
+                    { title: 'Module 5: Communication', lessons: ['Body language', 'Voice modulation', 'Eye contact', 'Confidence', 'Handling pressure'] },
+                    { title: 'Module 6: Mock and Practice', lessons: ['Mock interview 1', 'Feedback session', 'Mock interview 2', 'Refinement', 'Final preparation'] }
+                ],
+                prerequisites: 'Technical knowledge and subject preparation',
+                toolsRequired: 'Video recording, Feedback forms, Interview simulators',
+                certification: 'Interview Preparation Excellence Certificate'
+            },
+            'resume-building': {
+                title: 'Resume Building',
+                description: 'Create impressive resume and LinkedIn profile.',
+                duration: '15 hours',
+                badge: 'Beginner',
+                rating: '4.7',
+                icon: 'fa-file-alt',
+                outcomes: ['Create ATS-friendly resume', 'Optimize LinkedIn profile', 'Build personal brand', 'Attract recruiters'],
+                curriculum: [
+                    { title: 'Module 1: Resume Basics', lessons: ['Resume format', 'Structure', 'ATS optimization', 'Keywords', 'Length and layout'] },
+                    { title: 'Module 2: Content Writing', lessons: ['Professional summary', 'Experience description', 'Skills section', 'Education', 'Achievements'] },
+                    { title: 'Module 3: Formatting and Design', lessons: ['Templates', 'Fonts and spacing', 'Colors', 'Visual elements', 'Professionalism'] },
+                    { title: 'Module 4: LinkedIn Optimization', lessons: ['Profile setup', 'Professional photo', 'Headline writing', 'About section', 'Experience details'] },
+                    { title: 'Module 5: Personal Branding', lessons: ['Brand positioning', 'Portfolio', 'Achievements showcase', 'Certifications', 'Social proof'] },
+                    { title: 'Module 6: Distribution Strategy', lessons: ['LinkedIn networking', 'Job applications', 'Recruiter outreach', 'Follow-up', 'Tracking'] }
+                ],
+                prerequisites: 'No prior knowledge needed',
+                toolsRequired: 'Resume templates, LinkedIn account, Design tools',
+                certification: 'Resume and LinkedIn Optimization Certificate'
+            },
+            'group-discussion': {
+                title: 'Group Discussion Skills',
+                description: 'Master group discussion and communication in GDs.',
+                duration: '20 hours',
+                badge: 'Intermediate',
+                rating: '4.7',
+                icon: 'fa-users',
+                outcomes: ['Lead group discussions', 'Improve communication', 'Build confidence', 'Score high in GD round'],
+                curriculum: [
+                    { title: 'Module 1: GD Fundamentals', lessons: ['GD concept', 'Evaluation criteria', 'Types of GD', 'Duration and format', 'Mock setup'] },
+                    { title: 'Module 2: Speaking Skills', lessons: ['Clear expression', 'Pace and tone', 'Vocabulary', 'Grammar', 'Fluency'] },
+                    { title: 'Module 3: Content Skills', lessons: ['Research ability', 'Relevant points', 'Examples', 'Statistics', 'Knowledge depth'] },
+                    { title: 'Module 4: Participation', lessons: ['Taking initiative', 'Turn-taking', 'Interruption handling', 'Supporting ideas', 'Disagreement technique'] },
+                    { title: 'Module 5: Group Dynamics', lessons: ['Active listening', 'Cooperation', 'Conflict management', 'Team spirit', 'Energy levels'] },
+                    { title: 'Module 6: Practice Sessions', lessons: ['Mock GD 1', 'Feedback', 'Mock GD 2', 'Improvement areas', 'Final mock'] }
+                ],
+                prerequisites: 'Communication skills',
+                toolsRequired: 'Video recording, Feedback forms, GD topics',
+                certification: 'Group Discussion Mastery Certificate'
+            },
+            'coding-preparation': {
+                title: 'Coding Preparation',
+                description: 'Data structures and algorithms for coding interviews.',
+                duration: '50 hours',
+                badge: 'Advanced',
+                rating: '4.8',
+                icon: 'fa-code',
+                outcomes: ['Master data structures', 'Learn algorithms', 'Solve coding problems', 'Pass coding interviews'],
+                curriculum: [
+                    { title: 'Module 1: Arrays and Strings', lessons: ['Array operations', 'String manipulation', 'Sorting algorithms', 'Searching', 'Two pointer technique'] },
+                    { title: 'Module 2: Linked Lists', lessons: ['Linked list structure', 'Operations', 'Stack and queue', 'Circular lists', 'Problems'] },
+                    { title: 'Module 3: Trees and Graphs', lessons: ['Tree structure', 'Traversal', 'BST', 'Graph basics', 'Graph algorithms'] },
+                    { title: 'Module 4: Hash and Heap', lessons: ['Hash tables', 'Hash collision', 'Min heap and max heap', 'Priority queue', 'Applications'] },
+                    { title: 'Module 5: Algorithm Techniques', lessons: ['Dynamic programming', 'Greedy', 'Backtracking', 'Divide and conquer', 'Sliding window'] },
+                    { title: 'Module 6: Interview Prep', lessons: ['Problem solving strategy', 'Code optimization', 'Edge cases', 'Mock coding', 'Real interview problems'] }
+                ],
+                prerequisites: 'Programming language proficiency',
+                toolsRequired: 'LeetCode, GeeksforGeeks, IDE, Practice platform',
+                certification: 'Coding Interview Expert Certificate'
+            },
+            'soft-skills-placement': {
+                title: 'Soft Skills for Placement',
+                description: 'Personality development and professional etiquette.',
+                duration: '25 hours',
+                badge: 'Intermediate',
+                rating: '4.8',
+                icon: 'fa-handshake',
+                outcomes: ['Develop personality', 'Master professional etiquette', 'Improve confidence', 'Get job ready'],
+                curriculum: [
+                    { title: 'Module 1: Personality Development', lessons: ['Self-awareness', 'Confidence building', 'Positive attitude', 'Self-discipline', 'Goal setting'] },
+                    { title: 'Module 2: Professional Etiquette', lessons: ['Workplace behavior', 'Dress code', 'Email etiquette', 'Punctuality', 'Respect'] },
+                    { title: 'Module 3: Communication in Workplace', lessons: ['Formal communication', 'Feedback acceptance', 'Conflict resolution', 'Team communication', 'Documentation'] },
+                    { title: 'Module 4: Stress Management', lessons: ['Stress handling', 'Work-life balance', 'Time management', 'Coping strategies', 'Wellness'] },
+                    { title: 'Module 5: Team Dynamics', lessons: ['Collaboration', 'Team work', 'Leadership', 'Mentoring', 'Motivation'] },
+                    { title: 'Module 6: Ready for Work', lessons: ['First day in job', 'Meeting expectations', 'Performance', 'Career growth', 'Continuous learning'] }
+                ],
+                prerequisites: 'No prior knowledge needed',
+                toolsRequired: 'Workshop materials, Self-reflection tools, Feedback forms',
+                certification: 'Soft Skills for Placement Certificate'
+            }
+        };
+
+        // Get course from URL parameter
+        function getCourseFromURL() {
+            const params = new URLSearchParams(window.location.search);
+            return params.get('course') || 'c-programming';
+        }
+
+        // Load course data
+        function loadCourseData() {
+            const courseId = getCourseFromURL();
+            const course = courseDataMap[courseId];
+
+            if (!course) {
+                document.body.innerHTML = '<h1>Course not found</h1>';
+                return;
+            }
+
+            // Populate header
+            document.getElementById('courseTitle').textContent = course.title;
+            document.getElementById('courseDescription').textContent = course.description;
+            document.getElementById('courseDuration').textContent = course.duration;
+            document.getElementById('courseBadge').textContent = course.badge;
+            document.getElementById('courseRating').textContent = course.rating;
+
+            // Populate learning outcomes
+            const outcomesContainer = document.getElementById('learningOutcomes');
+            course.outcomes.forEach(outcome => {
+                const card = document.createElement('div');
+                card.className = 'outcome-card';
+                card.innerHTML = `
+                    <h3><i class="fas fa-check-circle"></i> ${outcome}</h3>
+                `;
+                outcomesContainer.appendChild(card);
+            });
+
+            // Populate curriculum
+            const curriculumContainer = document.getElementById('curriculum');
+            course.curriculum.forEach((module, index) => {
+                const item = document.createElement('div');
+                item.className = 'curriculum-item';
+                item.innerHTML = `
+                    <div class="curriculum-item-header">
+                        <div>
+                            <h3>Module ${index + 1}: ${module.title}</h3>
+                            <div class="curriculum-item-meta">
+                                <span><i class="fas fa-video"></i> 4-5 hours</span>
+                                <span><i class="fas fa-tasks"></i> 4-5 lessons</span>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="curriculum-content">
+                        <ul>
+                            ${module.lessons.map(lesson => `<li>${lesson}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+                item.addEventListener('click', function() {
+                    this.classList.toggle('active');
+                });
+                curriculumContainer.appendChild(item);
+            });
+
+            // Populate requirements
+            document.getElementById('prerequisites').textContent = course.prerequisites;
+            document.getElementById('toolsRequired').textContent = course.toolsRequired;
+            document.getElementById('certification').textContent = course.certification;
+        }
+
+        // Handle enrollment form submission
+        document.getElementById('enrollmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const fullName = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            
+            alert(`🎉 Congratulations ${fullName}!\n\nYou have successfully enrolled in the course!\n\nA confirmation email has been sent to ${email}.\n\nGet ready to start learning! 📚`);
+            
+            // Reset form
+            this.reset();
+        });
+
+        // Quick enroll buttons
+        document.getElementById('quickEnrollBtn').addEventListener('click', function() {
+            document.querySelector('.registration-form').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Load course on page load
+        window.addEventListener('load', loadCourseData);
+    </script>
+</body>
+</html>

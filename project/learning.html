@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn Essential Skills - FUTURE GOAL HUB</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i> FUTURE GOAL HUB
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="course.html">Courses</a></li>
+            <li><a href="index.html#roadmap">Roadmap</a></li>
+            <li><a href="index.html#guidance">Guidance</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Learning Skills Section -->
+    <section class="learning-skills-section" id="learning">
+        <h2>Learn Essential Skills</h2>
+        <p class="section-subtitle">Master Reading, Writing, and Speaking to excel in your career</p>
+        
+        <div class="skills-selector">
+            <button class="skill-btn active" data-skill="reading">
+                <i class="fas fa-book"></i>
+                Reading
+            </button>
+            <button class="skill-btn" data-skill="writing">
+                <i class="fas fa-pen-fancy"></i>
+                Writing
+            </button>
+            <button class="skill-btn" data-skill="speaking">
+                <i class="fas fa-microphone"></i>
+                Speaking
+            </button>
+        </div>
+
+        <!-- Reading Section -->
+        <div class="skill-content" id="reading-content">
+            <div class="skill-header">
+                <h3><i class="fas fa-book"></i> Reading Mastery</h3>
+                <p>Improve your reading comprehension and speed. Learn from beginner to advanced level materials.</p>
+            </div>
+
+            <div class="resource-tabs">
+                <button class="tab-btn active" data-tab="beginner">Beginners</button>
+                <button class="tab-btn" data-tab="intermediate">Intermediate</button>
+                <button class="tab-btn" data-tab="advanced">Advanced</button>
+            </div>
+
+            <div class="resources-grid">
+                <!-- Beginner Resources -->
+                <div class="tab-content active" id="beginner-reading">
+                    <div class="resource-card">
+                        <div class="resource-icon"><i class="fas fa-star"></i></div>
+                        <h4>Reading Basics</h4>
+                        <p>Learn fundamental reading techniques and vocabulary building</p>
+                        <ul>
+                            <li>Simple English Stories</li>
+                            <li>Phonetic Practice</li>
+                            <li>Word Recognition</li>
+                        </ul>
+                        <a href="alphabet.html" class="resource-link">Start Learning</a>
+                    </div>
+
+                    <div class="resource-card">
+                        <div class="resource-icon"><i class="fas fa-book-reader"></i></div>
+                        <h4>Graded Readers</h4>
+                        <p>Easy-to-read books designed for beginners</p>
+                        <ul>
+                            <li>Oxford Read and Imagine</li>
+                            <li>Cambridge Young Learners</li>
+                            <li>Penguin Readers</li>
+                        </ul>
+                        <a href="books.html" class="resource-link">Explore Books</a>
+                    </div>
+
+                    <div class="resource-card">
+                        <div class="resource-icon"><i class="fas fa-laptop"></i></div>
+                        <h4>Literature basic</h4>
+                        <p>Engaging stories to build reading habits</p>
+                        <ul>
+                            <li>World literature for beginners</li>
+                            <li>Indian literature</li>
+                            <li>Picture Books</li>
+                        </ul>
+                        <a href="literature.html" class="resource-link">Start Reading</a>
+                    </div>
+                </div>
+
+                <!-- Intermediate Resources -->
+                <div class="tab-content" id="intermediate-reading">
+                    <div class="resource-card">
+                        <div class="resource-icon"><i class="fas fa-chart-line"></i></div>
+                        <h4>News Articles</h4>
+                        <p>Learn from current events and diverse topics</p>
+                        <ul>
+                            <li>BBC Learning English</li>
+                            <li>The Guardian Simplified</li>
+                            <li>Medium Articles</li>
+                        </ul>
+                        <a href="news.html" class="resource-link">Read News</a>
+                    </div>
+
+                    <div class="resource-card">
+                        <div class="resource-icon"><i class="fas fa-book"></i></div>
+                        <h4>Young Adult Novels</h4>
+                        <p>Engaging stories with moderate vocabulary</p>
+                        <ul>
+                            <li>Percy Jackson Series</li>
+                            <li>The Hunger Games</li>
+                            <li>Dairy of a Wimpy Kid</li>
+                        </ul>
+                        <a href="#" class="resource-link">Browse Books</a>
+                    </div>
+
+                    <div class="resource-card">
+                        <div class="resource-icon"><i class="fas fa-feather-alt"></i></div>
+                        <h4>Blog Posts</h4>
+                        <p>Learn from real-world content creators</p>
+                        <ul>
+                            <li>Medium.com</li>
+                            <li>Dev.to (Tech blogs)</li>
+                            <li>Personal Blogs</li>
+                        </ul>
+                        <a href="#" class="resource-link">Explore Blogs</a>
+                    </div>
+                </div>
+
+                <!-- Advanced Resources -->
+                <div class="tab-content" id="advanced-reading">
+                    <div class="resource-card">
+                        <div class="resource-icon"><i class="fas fa-book-skull"></i></div>
+                        <h4>Classic Literature</h4>
+                        <p>Master complex narratives and sophisticated language</p>
+                        <ul>
+                            <li>Pride and Prejudice - Jane Austen</li>
+                            <li>1984 - George Orwell</li>
+                            <li>To Kill a Mockingbird</li>
+                        </ul>
+                        <a href="#" class="resource-link">Read Classics</a>
+                    </div>
+
+                    <div class="resource-card">
+                        <div class="resource-icon"><i class="fas fa-microscope"></i></div>
+                        <h4>Academic Papers</h4>
+                        <p>Develop critical reading and analytical skills</p>
+                        <ul>
+                            <li>Research Papers</li>
+                            <li>White Papers</li>
+                            <li>Journal Articles</li>
+                        </ul>
+                        <a href="#" class="resource-link">Access Papers</a>
+                    </div>
+
+                    <div class="resource-card">
+                        <div class="resource-icon"><i class="fas fa-brain"></i></div>
+                        <h4>Complex Non-Fiction</h4>
+                        <p>In-depth knowledge on specialized topics</p>
+                        <ul>
+                            <li>Sapiens - Yuval Noah Harari</li>
+                            <li>Thinking Fast and Slow</li>
+                            <li>The Selfish Gene</li>
+                        </ul>
+                        <a href="#" class="resource-link">Discover Books</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Writing Section -->
+        <div class="skill-content" id="writing-content" style="display: none;">
+            <div class="skill-header">
+                <h3><i class="fas fa-pen-fancy"></i> Writing Mastery</h3>
+                <p>Improve your writing skills with comprehensive tips and techniques.</p>
+            </div>
+
+            <div class="tips-container">
+                <div class="tip-card">
+                    <div class="tip-badge">1</div>
+                    <h4>Grammar Fundamentals</h4>
+                    <ul>
+                        <li>Subject-verb agreement</li>
+                        <li>Correct use of articles (a, an, the)</li>
+                        <li>Tenses and their usage</li>
+                        <li>Punctuation rules</li>
+                        <li>Common mistakes to avoid</li>
+                    </ul>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-badge">2</div>
+                    <h4>Sentence Structure</h4>
+                    <ul>
+                        <li>Simple, compound, and complex sentences</li>
+                        <li>Active vs passive voice</li>
+                        <li>Varying sentence length for emphasis</li>
+                        <li>Parallel structure</li>
+                        <li>Avoiding run-on and fragment sentences</li>
+                    </ul>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-badge">3</div>
+                    <h4>Paragraph Development</h4>
+                    <ul>
+                        <li>Topic sentences and supporting details</li>
+                        <li>Logical flow and transitions</li>
+                        <li>Unity and coherence</li>
+                        <li>Conclusion strategies</li>
+                        <li>Paragraph length guidelines</li>
+                    </ul>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-badge">4</div>
+                    <h4>Essay Writing</h4>
+                    <ul>
+                        <li>Thesis statement creation</li>
+                        <li>Outlining techniques</li>
+                        <li>Introduction strategies</li>
+                        <li>Body paragraph development</li>
+                        <li>Conclusion techniques</li>
+                    </ul>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-badge">5</div>
+                    <h4>Editing & Revision</h4>
+                    <ul>
+                        <li>Self-editing checklist</li>
+                        <li>Proofreading strategies</li>
+                        <li>Feedback incorporation</li>
+                        <li>Style and tone consistency</li>
+                        <li>Final polish techniques</li>
+                    </ul>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-badge">6</div>
+                    <h4>Business Writing</h4>
+                    <ul>
+                        <li>Professional email etiquette</li>
+                        <li>Report writing</li>
+                        <li>Formal letter writing</li>
+                        <li>Resume and cover letter</li>
+                        <li>Clarity and conciseness</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="resource-section">
+                <h4>Writing Practice Tools</h4>
+                <div class="tools-grid">
+                    <div class="tool-card">
+                        <i class="fas fa-spell-check"></i>
+                        <h5>Grammarly</h5>
+                        <p>AI-powered writing assistant</p>
+                    </div>
+                    <div class="tool-card">
+                        <i class="fas fa-keyboard"></i>
+                        <h5>Hemingway Editor</h5>
+                        <p>Clarity and readability</p>
+                    </div>
+                    <div class="tool-card">
+                        <i class="fas fa-pen-nib"></i>
+                        <h5>Google Docs</h5>
+                        <p>Free writing and collaboration</p>
+                    </div>
+                    <div class="tool-card">
+                        <i class="fas fa-book-open"></i>
+                        <h5>Medium</h5>
+                        <p>Publish and share writing</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Speaking Section -->
+        <div class="skill-content" id="speaking-content" style="display: none;">
+            <div class="skill-header">
+                <h3><i class="fas fa-microphone"></i> Speaking Mastery</h3>
+                <p>Build confidence and fluency in speaking through tips and tutorials.</p>
+            </div>
+
+            <div class="tips-container">
+                <div class="tip-card">
+                    <div class="tip-badge">1</div>
+                    <h4>Pronunciation & Accent</h4>
+                    <ul>
+                        <li>Phonetic alphabet basics</li>
+                        <li>Vowel and consonant sounds</li>
+                        <li>Stress and intonation</li>
+                        <li>Reducing your accent</li>
+                        <li>Mouth positioning exercises</li>
+                    </ul>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-badge">2</div>
+                    <h4>Fluency Building</h4>
+                    <ul>
+                        <li>Speaking without hesitation</li>
+                        <li>Vocabulary expansion</li>
+                        <li>Filler word reduction</li>
+                        <li>Confidence building</li>
+                        <li>Daily practice routines</li>
+                    </ul>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-badge">3</div>
+                    <h4>Conversation Skills</h4>
+                    <ul>
+                        <li>Active listening techniques</li>
+                        <li>Asking clarifying questions</li>
+                        <li>Engaging dialogue starters</li>
+                        <li>Turn-taking in conversation</li>
+                        <li>Handling pauses gracefully</li>
+                    </ul>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-badge">4</div>
+                    <h4>Public Speaking</h4>
+                    <ul>
+                        <li>Overcoming stage fright</li>
+                        <li>Speech structure and delivery</li>
+                        <li>Using body language effectively</li>
+                        <li>Presentation skills</li>
+                        <li>Handling Q&A sessions</li>
+                    </ul>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-badge">5</div>
+                    <h4>Vocabulary in Context</h4>
+                    <ul>
+                        <li>Idioms and phrases</li>
+                        <li>Phrasal verbs mastery</li>
+                        <li>Common expressions</li>
+                        <li>Situational vocabulary</li>
+                        <li>Synonym usage</li>
+                    </ul>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-badge">6</div>
+                    <h4>Interview Speaking</h4>
+                    <ul>
+                        <li>Common interview questions</li>
+                        <li>STAR method for answers</li>
+                        <li>Stress management</li>
+                        <li>Professional tone</li>
+                        <li>Negotiation skills</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="resource-section">
+                <h4>Top Tutorial Channels & Resources</h4>
+                <div class="tutorials-grid">
+                    <div class="tutorial-card">
+                        <div class="tutorial-icon"><i class="fab fa-youtube"></i></div>
+                        <h5>English Speeches</h5>
+                        <p>Learn from famous speeches and TED talks</p>
+                        <a href="https://www.youtube.com/user/TEDtalksDirector" target="_blank" class="tutorial-link">Watch Videos</a>
+                    </div>
+                    <div class="tutorial-card">
+                        <div class="tutorial-icon"><i class="fab fa-youtube"></i></div>
+                        <h5>Rachel's English</h5>
+                        <p>American English pronunciation and conversation</p>
+                        <a href="https://www.youtube.com/user/rachelsenglish" target="_blank" class="tutorial-link">Learn Now</a>
+                    </div>
+                    <div class="tutorial-card">
+                        <div class="tutorial-icon"><i class="fab fa-youtube"></i></div>
+                        <h5>English Addict</h5>
+                        <p>British English and advanced speaking</p>
+                        <a href="https://www.youtube.com/results?search_query=english+addict+speaking" target="_blank" class="tutorial-link">Subscribe</a>
+                    </div>
+                    <div class="tutorial-card">
+                        <div class="tutorial-icon"><i class="fas fa-headphones"></i></div>
+                        <h5>Podcasts</h5>
+                        <p>Learn while commuting - The English We Speak, 6 Minute English</p>
+                        <a href="https://www.youtube.com/results?search_query=6+minute+english" target="_blank" class="tutorial-link">Listen Now</a>
+                    </div>
+                    <div class="tutorial-card">
+                        <div class="tutorial-icon"><i class="fas fa-comments"></i></div>
+                        <h5>Language Exchange</h5>
+                        <p>Practice with native speakers - Tandem, HelloTalk</p>
+                        <a href="#" class="tutorial-link">Find Partner</a>
+                    </div>
+                    <div class="tutorial-card">
+                        <div class="tutorial-icon"><i class="fas fa-graduation-cap"></i></div>
+                        <h5>Online Courses</h5>
+                        <p>Structured learning - Udemy, Coursera, Skillshare</p>
+                        <a href="#" class="tutorial-link">Enroll Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 FUTURE GOAL HUB. All rights reserved. | Empowering Careers, Guiding Futures</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

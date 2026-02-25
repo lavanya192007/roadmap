@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Stories - FUTURE GOAL HUB</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .stories-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .stories-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .stories-header h1 {
+            font-size: 2.5rem;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .back-to-learning {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .stories-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .story-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .story-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.2);
+        }
+
+        .story-illustration {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .story-card-content {
+            padding: 20px;
+        }
+
+        .story-card-content h3 {
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .story-level {
+            display: inline-block;
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary-color);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .story-description {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .read-story-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .read-story-btn:hover {
+            transform: scale(1.02);
+        }
+
+        /* Story View Modal */
+        .story-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .story-modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .story-view {
+            background: white;
+            border-radius: 15px;
+            max-width: 700px;
+            width: 100%;
+            padding: 40px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: scaleIn 0.3s ease-out;
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .close-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            float: right;
+            font-weight: 600;
+        }
+
+        .story-view h2 {
+            clear: both;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            margin-top: 20px;
+        }
+
+        .story-text {
+            color: var(--text-light);
+            line-height: 1.8;
+            font-size: 1.05rem;
+            margin-bottom: 30px;
+        }
+
+        .grammar-quiz {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 30px;
+        }
+
+        .quiz-question {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+        }
+
+        .quiz-options {
+            display: grid;
+            gap: 12px;
+        }
+
+        .quiz-option {
+            background: white;
+            border: 2px solid var(--border-color);
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--primary-color);
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .quiz-option.selected {
+            border-color: var(--primary-color);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .quiz-option.correct {
+            border-color: #10b981;
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .quiz-option.incorrect {
+            border-color: #ef4444;
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .submit-quiz-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .submit-quiz-btn:hover {
+            transform: scale(1.02);
+        }
+
+        .feedback {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.success {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+            border-left: 4px solid #10b981;
+        }
+
+        .feedback.error {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border-left: 4px solid #ef4444;
+        }
+
+        .inspiration-quote {
+            margin-top: 20px;
+            padding: 15px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));
+            border-radius: 8px;
+            font-style: italic;
+            color: var(--primary-color);
+            text-align: center;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stories-list {
+                grid-template-columns: 1fr;
+            }
+
+            .story-view {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i> FUTURE GOAL HUB
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="learning.html">Learn</a></li>
+            <li><a href="course.html">Courses</a></li>
+            <li><a href="index.html#roadmap">Roadmap</a></li>
+            <li><a href="index.html#guidance">Guidance</a></li>
+        </ul>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <div class="stories-container">
+        <a href="learning.html" class="back-to-learning">
+            <i class="fas fa-arrow-left"></i> Back to Learning
+        </a>
+
+        <div class="stories-header">
+            <h1><i class="fas fa-book-open"></i> Simple Stories & Reading Practice</h1>
+            <p>Learn grammar and English through engaging stories with interactive questions</p>
+        </div>
+
+        <div class="stories-list" id="storiesList">
+            <!-- Stories will be populated by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Story Modal -->
+    <div class="story-modal" id="storyModal">
+        <div class="story-view" id="storyView">
+            <button class="close-btn" id="closeBtn">Close</button>
+            <div id="storyContent"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 FUTURE GOAL HUB. All rights reserved. | Empowering Careers, Guiding Futures</p>
+    </footer>
+
+    <script>
+        // Stories data
+        const storiesData = [
+            {
+                id: 1,
+                title: 'The Ant and the Grasshopper',
+                level: 'Beginner',
+                description: 'A tale about hard work and preparation',
+                emoji: '🐜',
+                text: `One summer day, an Ant was carrying a grain of wheat to his house when he met a Grasshopper. The Grasshopper was singing happily and playing music.
+
+"Why are you working so hard on such a beautiful day?" asked the Grasshopper. "Why don't you relax and enjoy the weather?"
+
+"I am preparing for winter," replied the Ant. "I must collect food before the cold season comes."
+
+The Grasshopper laughed. "There is plenty of food everywhere! Winter is far away. Come and sing with me!"
+
+But the Ant continued working. Day after day, the Ant collected food while the Grasshopper played.
+
+When winter came, the Grasshopper had no food and suffered from hunger. The Ant had a warm house filled with food.`,
+                quiz: {
+                    question: 'What was the Ant doing on the summer day?',
+                    options: [
+                        'Playing music',
+                        'Collecting food for winter',
+                        'Sleeping',
+                        'Swimming'
+                    ],
+                    correct: 1
+                },
+                lesson: 'This story teaches us about planning ahead and the importance of hard work.'
+            },
+            {
+                id: 2,
+                title: 'The Lion and the Mouse',
+                level: 'Beginner',
+                description: 'Kindness matters regardless of size',
+                emoji: '🦁',
+                text: `A mighty Lion was sleeping in the forest when a little Mouse ran across his face and woke him up. The angry Lion caught the Mouse and prepared to kill him.
+
+"Please forgive me!" cried the Mouse. "I didn't mean to wake you. If you let me go, I promise I will help you someday!"
+
+The Lion thought this was funny. How could such a small creature help him? But he let the Mouse go anyway.
+
+Many days later, the Lion was caught in a hunter's net. He roared loudly, but no one could help him. The Mouse heard the roar and came running. With his sharp teeth, the Mouse chewed the rope and freed the Lion.
+
+"Thank you, my friend!" said the Lion. "You were right. Size doesn't matter. Your kindness saved me!"`,
+                quiz: {
+                    question: 'What did the Mouse do to help the Lion?',
+                    options: [
+                        'Brought him food',
+                        'Chewed the rope and freed him',
+                        'Called for help',
+                        'Dug a hole'
+                    ],
+                    correct: 1
+                },
+                lesson: 'This story teaches that kindness and gratitude are important, and help can come from unexpected places.'
+            },
+            {
+                id: 3,
+                title: 'The Tortoise and the Hare',
+                level: 'Beginner',
+                description: 'Slow and steady wins the race',
+                emoji: '🐢',
+                text: `The fast Hare and the slow Tortoise decided to have a race. All the animals gathered to watch.
+
+"This will be easy for me!" boasted the Hare. "I will win without any effort!"
+
+The Tortoise said nothing. He simply got ready for the race.
+
+When the race started, the Hare ran very fast and soon reached the middle of the course. Feeling confident, he decided to take a nap under a cool tree while the Tortoise kept walking slowly but steadily.
+
+When the Hare woke up, he was shocked! The Tortoise was almost at the finish line. The Hare ran as fast as he could, but by then it was too late. The Tortoise had already won the race!
+
+"I may be slow," said the Tortoise, "but I never gave up. That's why I won."`,
+                quiz: {
+                    question: 'Why did the Tortoise win the race?',
+                    options: [
+                        'He was faster than the Hare',
+                        'He never gave up and kept moving',
+                        'Everyone helped him',
+                        'He didn't have to sleep'
+                    ],
+                    correct: 1
+                },
+                lesson: 'This story teaches that persistence and dedication are more important than natural talent.'
+            },
+            {
+                id: 4,
+                title: 'The Boy Who Cried Wolf',
+                level: 'Beginner',
+                description: 'Honesty is important',
+                emoji: '🐺',
+                text: `A young boy was looking after sheep in the fields. He got bored and decided to play a trick on the villagers.
+
+"Wolf! Wolf! A wolf is attacking the sheep!" he cried loudly.
+
+The villagers ran up the hill to help him, but there was no wolf. The boy laughed at them.
+
+The next day, the boy cried wolf again. Once more, the villagers came running, but it was another trick.
+
+Days later, a real wolf came and attacked the sheep. "Wolf! Wolf! Please help me!" cried the boy. But this time, no one came. The villagers thought he was lying again.
+
+The boy lost all his sheep because no one trusted him anymore.`,
+                quiz: {
+                    question: 'What did the boy lose because he lied?',
+                    options: [
+                        'His home',
+                        'His friends',
+                        'His sheep',
+                        'His courage'
+                    ],
+                    correct: 2
+                },
+                lesson: 'This story teaches that honesty is important and that lying damages trust.'
+            },
+            {
+                id: 5,
+                title: 'The Generous Tree',
+                level: 'Beginner',
+                description: 'The joy of giving',
+                emoji: '🌳',
+                text: `There was an old tree in the middle of a forest. A young boy loved to play under this tree every day. He would sit on its branches, eat its apples, and sleep beneath its shade.
+
+"Come back when you grow up," said the tree with love.
+
+Years passed. The boy grew into a man. When he returned, the tree asked, "What did you need?"
+
+"I need money to build a house," said the man sadly. The tree gave him her branches so he could sell them. "Now you can build your house," said the tree happily.
+
+More years passed. The man returned again. "What do you need now?" asked the tree.
+
+"I need a boat to sail the world," said the man. The tree gave him her trunk. With tears in her eyes, she could no longer stand, but she was happy.
+
+Many years later, the old man returned. The tree had nothing left but her roots. "I have nothing to give you anymore," said the tree, her voice weak.
+
+The old man sat on the wooden stump and smiled. "I only need a place to rest. You have given me everything I ever wanted. Sitting with you is enough."`,
+                quiz: {
+                    question: 'Why did the tree give everything to the boy?',
+                    options: [
+                        'The boy forced her',
+                        'Because she loved him',
+                        'It was a punishment',
+                        'The boy paid her'
+                    ],
+                    correct: 1
+                },
+                lesson: 'This story teaches the importance of generosity, love, and the joy that comes from giving.'
+            }
+        ];
+
+        // Inspirational quotes for wrong answers
+        const inspirationQuotes = [
+            "Every mistake is a step towards learning! 📚",
+            "Don't give up! You're doing great! 💪",
+            "Keep trying, success comes with effort! 🌟",
+            "Mistakes help us grow stronger! 🚀",
+            "You're on the right path, keep going! ✨",
+            "Learning is a journey, not a destination! 🎯"
+        ];
+
+        // Success messages for correct answers
+        const successMessages = [
+            "Excellent! You got it right! 🎉",
+            "Perfect answer! Keep it up! ⭐",
+            "Amazing! You understand well! 🌟",
+            "Fantastic! Well done! 🏆",
+            "Brilliant! That's correct! 💫"
+        ];
+
+        // Populate stories list
+        function populateStories() {
+            const storiesList = document.getElementById('storiesList');
+            storiesData.forEach(story => {
+                const storyCard = document.createElement('div');
+                storyCard.className = 'story-card';
+                storyCard.innerHTML = `
+                    <div class="story-illustration">${story.emoji}</div>
+                    <div class="story-card-content">
+                        <span class="story-level">${story.level}</span>
+                        <h3>${story.title}</h3>
+                        <p class="story-description">${story.description}</p>
+                        <button class="read-story-btn" data-story-id="${story.id}">Read Story</button>
+                    </div>
+                `;
+                storiesList.appendChild(storyCard);
+                
+                storyCard.querySelector('.read-story-btn').addEventListener('click', () => {
+                    showStory(story);
+                });
+            });
+        }
+
+        // Show story in modal
+        function showStory(story) {
+            const storyContent = document.getElementById('storyContent');
+            storyContent.innerHTML = `
+                <h2>${story.title}</h2>
+                <p class="story-text">${story.text.split('\n\n').join('</p><p class="story-text">')}</p>
+                
+                <div class="grammar-quiz">
+                    <div class="quiz-question">${story.quiz.question}</div>
+                    <div class="quiz-options" id="quizOptions">
+                        ${story.quiz.options.map((option, index) => `
+                            <div class="quiz-option" data-index="${index}">${option}</div>
+                        `).join('')}
+                    </div>
+                    <button class="submit-quiz-btn" id="submitQuiz">Check Answer</button>
+                    <div class="feedback" id="feedback"></div>
+                </div>
+                
+                <div style="margin-top: 20px; padding: 15px; background: rgba(99, 102, 241, 0.05); border-radius: 8px;">
+                    <strong>📖 Lesson:</strong> ${story.lesson}
+                </div>
+            `;
+            
+            // Add event listeners to quiz options
+            const options = document.querySelectorAll('.quiz-option');
+            let selectedIndex = null;
+            
+            options.forEach(option => {
+                option.addEventListener('click', function() {
+                    options.forEach(o => o.classList.remove('selected'));
+                    this.classList.add('selected');
+                    selectedIndex = parseInt(this.getAttribute('data-index'));
+                });
+            });
+            
+            // Add event listener to submit button
+            document.getElementById('submitQuiz').addEventListener('click', () => {
+                if (selectedIndex === null) {
+                    alert('Please select an answer!');
+                    return;
+                }
+                
+                const feedback = document.getElementById('feedback');
+                feedback.classList.add('show');
+                
+                if (selectedIndex === story.quiz.correct) {
+                    feedback.classList.remove('error');
+                    feedback.classList.add('success');
+                    feedback.innerHTML = `
+                        <div><strong>${successMessages[Math.floor(Math.random() * successMessages.length)]}</strong></div>
+                    `;
+                    options[selectedIndex].classList.add('correct');
+                    document.getElementById('submitQuiz').disabled = true;
+                } else {
+                    feedback.classList.remove('success');
+                    feedback.classList.add('error');
+                    feedback.innerHTML = `
+                        <div><strong>Not quite right, but keep learning!</strong></div>
+                        <div class="inspiration-quote">"${inspirationQuotes[Math.floor(Math.random() * inspirationQuotes.length)]}"</div>
+                    `;
+                    options[selectedIndex].classList.add('incorrect');
+                    options[story.quiz.correct].classList.add('correct');
+                }
+            });
+            
+            // Show modal
+            document.getElementById('storyModal').classList.add('active');
+        }
+
+        // Close modal
+        document.getElementById('closeBtn').addEventListener('click', () => {
+            document.getElementById('storyModal').classList.remove('active');
+        });
+
+        // Close modal when clicking outside
+        document.getElementById('storyModal').addEventListener('click', (e) => {
+            if (e.target.id === 'storyModal') {
+                document.getElementById('storyModal').classList.remove('active');
+            }
+        });
+
+        // Populate stories on page load
+        window.addEventListener('load', populateStories);
+    </script>
+</body>
+</html>
